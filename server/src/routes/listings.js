@@ -66,7 +66,7 @@ const SORTS = {
   largest: { estServings: -1 },
 };
 
-const escapeRegex = (s) => s.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escapeRegex = (s) => s.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 
 async function loadListing(id) {
   const listing = await Listing.findById(id);

@@ -24,7 +24,6 @@ export default defineConfig({
         'no-console': 'off',
         'quality/no-array-filter-map': 'off',
         'typescript/use-unknown-in-catch-callback-variable': 'off',
-        'unicorn/prefer-string-raw': 'off',
       },
     },
   ],
