@@ -30,11 +30,5 @@ export default defineConfig({
         'no-console': 'off',
       },
     },
-    {
-      files: ['**/server/src/**'],
-      rules: {
-        '@nkzw/no-instanceof': 'off',
-      },
-    },
   ],
 });

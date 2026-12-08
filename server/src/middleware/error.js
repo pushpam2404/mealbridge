@@ -1,12 +1,14 @@
 import mongoose from 'mongoose';
 import { HttpError } from '../utils/httpError.js';
 
+const { CastError } = mongoose.Error;
+
 export function notFoundHandler(req, _res, next) {
   next(new HttpError(404, `No route for ${req.method} ${req.originalUrl}`));
 }
 
 export function errorHandler(err, _req, res, _next) {
-  if (err instanceof mongoose.Error.CastError) {
+  if (err instanceof CastError) {
     err = new HttpError(400, `Invalid ${err.path}`);
   } else if (err?.code === 11_000) {
     err = new HttpError(409, 'An account with this email already exists', { email: 'Already registered' });
