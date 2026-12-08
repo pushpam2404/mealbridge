@@ -5,7 +5,6 @@ export function notFoundHandler(req, _res, next) {
   next(new HttpError(404, `No route for ${req.method} ${req.originalUrl}`));
 }
 
-// eslint-disable-next-line no-unused-vars
 export function errorHandler(err, _req, res, _next) {
   if (err instanceof mongoose.Error.CastError) {
     err = new HttpError(400, `Invalid ${err.path}`);

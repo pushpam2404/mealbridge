@@ -16,7 +16,7 @@
     "test": "vitest run",
     "start": "node --env-file-if-exists=.env server/server.js",
     "dev:memory": "concurrently -n api,web -c green,cyan \"node server/scripts/seed-local.js\" \"npm:dev:web\"",
-    "lint": "npm --prefix client run lint"
+    "lint": "npm --prefix client run lint && PATH=\"$(pwd)/client/node_modules/.bin:$PATH\" oxlint -c client/oxlint.config.ts server/src"
   },
   "license": "MIT",
   "dependencies": {
