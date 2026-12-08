@@ -62,7 +62,7 @@ function ContactLine({ person }) {
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
       <span className="font-semibold">{person.organization || person.name}</span>
       {person.phone && (
-        <a href={`tel:${person.phone.replace(/\s/g, '')}`} className="inline-flex items-center gap-1 font-medium text-leaf hover:underline">
+        <a href={`tel:${person.phone.replaceAll(/\s/g, '')}`} className="inline-flex items-center gap-1 font-medium text-leaf hover:underline">
           <Phone className="size-3.5" aria-hidden />
           {person.phone}
         </a>

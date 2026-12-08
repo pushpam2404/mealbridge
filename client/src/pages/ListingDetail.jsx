@@ -24,7 +24,7 @@ function Contact({ title, person }) {
       {person.organization && <p className="text-sm text-ink-soft">{person.name}</p>}
       <div className="mt-3 flex flex-col gap-1.5 text-sm">
         {person.phone && (
-          <a className="flex items-center gap-2 font-medium text-leaf hover:underline" href={`tel:${person.phone.replace(/\s/g, '')}`}>
+          <a className="flex items-center gap-2 font-medium text-leaf hover:underline" href={`tel:${person.phone.replaceAll(/\s/g, '')}`}>
             <Phone className="size-4" aria-hidden />
             {person.phone}
           </a>
