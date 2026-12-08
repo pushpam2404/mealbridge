@@ -58,10 +58,11 @@ export function fmtAgo(d, now = Date.now()) {
   return `${Math.round(hours / 24)} days ago`;
 }
 
+const pad = (n) => String(n).padStart(2, '0');
+
 // datetime-local inputs need local time without a timezone suffix.
 export function toLocalInput(d) {
   const date = new Date(d);
-  const pad = (n) => String(n).padStart(2, '0');
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 

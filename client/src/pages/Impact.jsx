@@ -9,15 +9,16 @@ import { useTitle } from '../hooks/useTitle';
 
 const TOKENS = ['--chart', '--ink', '--ink-soft', '--line', '--surface', '--surface-2'];
 
+const readTokens = () => {
+  const css = getComputedStyle(document.documentElement);
+  return Object.fromEntries(TOKENS.map((t) => [t.slice(2), css.getPropertyValue(t).trim()]));
+};
+
 // SVG attributes can't read CSS variables, so resolve them and re-read when the theme flips.
 function useTokens() {
-  const read = () => {
-    const css = getComputedStyle(document.documentElement);
-    return Object.fromEntries(TOKENS.map((t) => [t.slice(2), css.getPropertyValue(t).trim()]));
-  };
-  const [tokens, setTokens] = useState(read);
+  const [tokens, setTokens] = useState(readTokens);
   useEffect(() => {
-    const obs = new MutationObserver(() => setTokens(read()));
+    const obs = new MutationObserver(() => setTokens(readTokens()));
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     return () => obs.disconnect();
   }, []);
