@@ -12,8 +12,8 @@ export const sessionHint = {
   },
   set(on) {
     try {
-      if (on) {localStorage.setItem(HINT_KEY, '1');}
-      else {localStorage.removeItem(HINT_KEY);}
+      if (on) { localStorage.setItem(HINT_KEY, '1'); }
+      else { localStorage.removeItem(HINT_KEY); }
       localStorage.removeItem('mb-token'); // older versions kept the token here
     } catch {
       /* storage unavailable: the cookie still works for this tab */
@@ -31,7 +31,7 @@ class ApiError extends Error {
 
 async function request(method, path, body) {
   const headers = { Accept: 'application/json' };
-  if (body !== undefined) {headers['Content-Type'] = 'application/json';}
+  if (body !== undefined) { headers['Content-Type'] = 'application/json'; }
 
   let res;
   try {
@@ -40,9 +40,9 @@ async function request(method, path, body) {
     throw new ApiError(0, 'Could not reach MealBridge. Check your connection and try again.');
   }
 
-  if (res.status === 204) {return null;}
+  if (res.status === 204) { return null; }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) {throw new ApiError(res.status, data.error ?? `Request failed (${res.status})`, data.fields);}
+  if (!res.ok) { throw new ApiError(res.status, data.error ?? `Request failed (${res.status})`, data.fields); }
   return data;
 }
 

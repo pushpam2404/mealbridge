@@ -8,7 +8,7 @@ export function AuthProvider({ children }) {
   const [ready, setReady] = useState(() => !sessionHint.get());
 
   useEffect(() => {
-    if (!sessionHint.get()) {return;}
+    if (!sessionHint.get()) { return; }
     api
       .me()
       .then(({ user }) => setUser(user))

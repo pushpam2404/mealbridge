@@ -11,11 +11,11 @@ export function useListingActions({ onSuccess, onError } = {}) {
 
   const request = (type, listing) => setPending({ type, listing });
   const close = () => {
-    if (!busy) {setPending(null);}
+    if (!busy) { setPending(null); }
   };
 
   const confirm = async () => {
-    if (!pending) {return;}
+    if (!pending) { return; }
     const { type, listing } = pending;
     const spec = ACTIONS[type];
     setBusy(true);

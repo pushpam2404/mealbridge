@@ -16,7 +16,7 @@ import { Button, Container, EmptyState, ErrorState, Skeleton } from '../componen
 import { useTitle } from '../hooks/useTitle';
 
 function Contact({ title, person }) {
-  if (!person?.email) {return null;}
+  if (!person?.email) { return null; }
   return (
     <div className="rounded-xl bg-surface-2 p-4">
       <p className="text-sm text-ink-soft">{title}</p>
@@ -45,7 +45,7 @@ function ActionPanel({ listing, onChange }) {
   const { action, request, dialogProps } = useListingActions({
     onSuccess: (type) => (type === 'delete' ? navigate('/dashboard', { replace: true }) : onChange()),
     onError: (err) => {
-      if (err.status === 409) {onChange();}
+      if (err.status === 409) { onChange(); }
     },
   });
 
