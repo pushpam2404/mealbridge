@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { Listing, CATEGORIES, FOOD_TYPES, UNITS, STATUSES } from '../models/Listing.js';
 import { optionalAuth, requireAuth, requireRole } from '../middleware/auth.js';
-import { validate } from '../middleware/validate.js';
+import { parseSchema, validate } from '../middleware/validate.js';
 import { HttpError, notFound } from '../utils/httpError.js';
 import { isClaimer, isOwner, transition } from '../utils/listingLifecycle.js';
 import { ensureDemoListings } from '../demo.js';
@@ -151,12 +151,7 @@ router.patch('/:id', requireAuth, requireRole('donor'), validate(listingPatch), 
     throw new HttpError(409, `This listing is ${listing.status} and can no longer be edited`);
   }
 
-  const merged = listingSchema.safeParse({ ...listing.toObject(), ...req.body });
-  if (!merged.success) {
-    const fields = {};
-    for (const issue of merged.error.issues) fields[issue.path.join('.')] ??= issue.message;
-    throw new HttpError(400, 'Some fields need fixing', fields);
-  }
+  parseSchema(listingSchema, { ...listing.toObject(), ...req.body });
 
   listing.set(req.body);
   await listing.save();
