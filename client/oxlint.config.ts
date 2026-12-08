@@ -10,7 +10,6 @@ export default defineConfig({
 
     // Temporarily disabled for baseline migration; evaluate one rule per commit.
     '@typescript-eslint/no-misused-promises': 'off',
-    'react/set-state-in-effect': 'off',
     'typescript/no-floating-promises': 'off',
     'unicorn/consistent-function-scoping': 'off',
   },

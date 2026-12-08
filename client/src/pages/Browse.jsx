@@ -52,7 +52,11 @@ export default function Browse() {
   const page = Number(params.get('page')) || 1;
 
   const [search, setSearch] = useState(q);
-  useEffect(() => setSearch(q), [q]);
+  const [prevQ, setPrevQ] = useState(q);
+  if (q !== prevQ) {
+    setPrevQ(q);
+    setSearch(q);
+  }
 
   const update = (changes) => {
     const next = new URLSearchParams(params);
