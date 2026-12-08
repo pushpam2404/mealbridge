@@ -21,7 +21,7 @@ export async function clearDB() {
   await Promise.all(collections.map((c) => c.deleteMany({})));
 }
 
-export const app = createApp({ connect: async () => {} });
+const app = createApp({ connect: async () => {} });
 export const api = () => request(app);
 
 let counter = 0;

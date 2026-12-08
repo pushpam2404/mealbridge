@@ -21,7 +21,7 @@ export const sessionHint = {
   },
 };
 
-export class ApiError extends Error {
+class ApiError extends Error {
   constructor(status, message, fields) {
     super(message);
     this.status = status;

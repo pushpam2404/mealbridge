@@ -11,7 +11,7 @@ const secret = () => {
 export const signToken = (user) =>
   jwt.sign({ sub: user.id, role: user.role }, secret(), { algorithm: 'HS256', expiresIn: '7d' });
 
-export const SESSION_COOKIE = 'mb_session';
+const SESSION_COOKIE = 'mb_session';
 const SESSION_MAX_AGE_MS = 7 * 24 * 3600 * 1000;
 
 const cookieValue = (req, name) => {

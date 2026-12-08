@@ -6,7 +6,7 @@ import { Button } from './ui';
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
-export function Modal({ open, onClose, title, children, footer }) {
+function Modal({ open, onClose, title, children, footer }) {
   const titleId = useId();
   const panel = useRef(null);
   const returnTo = useRef(null);
