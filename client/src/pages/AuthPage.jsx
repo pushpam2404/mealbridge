@@ -131,7 +131,7 @@ export default function AuthPage({ mode }) {
           )}
         </p>
 
-        <form onSubmit={submit} noValidate className="mt-8 grid gap-5">
+        <form onSubmit={(e) => void submit(e)} noValidate className="mt-8 grid gap-5">
           {!isLogin && (
             <fieldset>
               <legend className="mb-2 text-sm font-semibold">

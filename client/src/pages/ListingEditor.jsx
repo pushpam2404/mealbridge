@@ -253,7 +253,7 @@ export default function ListingEditor() {
           : 'It goes on the live board as soon as you post it. NGOs nearby see the soonest-expiring food first.'}
       </p>
 
-      <form ref={formRef} onSubmit={submit} noValidate className="ticket mt-8 p-6 sm:p-8">
+      <form ref={formRef} onSubmit={(e) => void submit(e)} noValidate className="ticket mt-8 p-6 sm:p-8">
         <Section title="What’s the food?" hint="A clear title helps NGOs decide quickly.">
           <Field label="Title" required error={shown('title')}>
             {(a) => <input {...a} name="title" className="field" maxLength={100} placeholder="e.g. Veg biryani, 3 hotel pans" {...bind('title')} />}

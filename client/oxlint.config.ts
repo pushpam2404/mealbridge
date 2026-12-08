@@ -7,9 +7,6 @@ export default defineConfig({
   ignorePatterns: cloudflare.ignorePatterns,
   rules: {
     'react/only-export-components': ['warn', { allowConstantExport: true }],
-
-    // Temporarily disabled for baseline migration; evaluate one rule per commit.
-    '@typescript-eslint/no-misused-promises': 'off',
   },
   overrides: [
     {
