@@ -8,7 +8,7 @@ export function notFoundHandler(req, _res, next) {
 export function errorHandler(err, _req, res, _next) {
   if (err instanceof mongoose.Error.CastError) {
     err = new HttpError(400, `Invalid ${err.path}`);
-  } else if (err?.code === 11000) {
+  } else if (err?.code === 11_000) {
     err = new HttpError(409, 'An account with this email already exists', { email: 'Already registered' });
   } else if (err?.type === 'entity.parse.failed') {
     err = new HttpError(400, 'Request body is not valid JSON');
