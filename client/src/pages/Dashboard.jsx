@@ -1,14 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
-import { toast } from 'sonner';
 import clsx from 'clsx';
 import { ClipboardList, Mail, Pencil, Phone, Plus, Trash2 } from 'lucide-react';
 import { api } from '../lib/api';
-import { ACTIONS } from '../lib/actions';
 import { CATEGORIES, UNITS } from '../lib/constants';
 import { fmtNumber, fmtWindow, freshness, pickupCode } from '../lib/format';
 import { useAsync } from '../hooks/useAsync';
+import { useListingActions } from '../hooks/useListingActions';
 import { useNow } from '../hooks/useNow';
 import { useAuth } from '../context/AuthContext';
 import { StatusStamp } from '../components/StatusStamp';
@@ -175,31 +174,17 @@ export default function Dashboard() {
     setTab(target.key);
     document.getElementById(`tab-${target.key}`)?.focus();
   };
-  const [pending, setPending] = useState(null);
-  const [busy, setBusy] = useState(false);
   const { data, loading, error, reload, setData } = useAsync(() => api.myListings(), []);
+  const { pending, action, request, dialogProps } = useListingActions({
+    onSuccess: (type, listing) =>
+      type === 'delete' ? setData((d) => ({ items: d.items.filter((l) => l._id !== listing._id) })) : reload(),
+    onError: () => reload(),
+  });
 
   const groups = useMemo(() => {
     const items = data?.items ?? [];
     return Object.fromEntries(tabs.map((t) => [t.key, items.filter((l) => t.statuses.includes(l.status))]));
   }, [data, tabs]);
-
-  const confirm = async () => {
-    const { type, listing } = pending;
-    setBusy(true);
-    try {
-      await ACTIONS[type].run(listing._id);
-      toast.success(ACTIONS[type].done);
-      if (type === 'delete') setData((d) => ({ items: d.items.filter((l) => l._id !== listing._id) }));
-      else await reload();
-    } catch (err) {
-      toast.error(err.message);
-      reload();
-    } finally {
-      setBusy(false);
-      setPending(null);
-    }
-  };
 
   const current = groups[tab] ?? [];
   const isDonor = user.role === 'donor';
@@ -292,25 +277,17 @@ export default function Dashboard() {
           <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
             <AnimatePresence initial={false} mode="popLayout">
               {current.map((l) => (
-                <Row key={l._id} listing={l} role={user.role} now={now} onAction={(type, listing) => setPending({ type, listing })} />
+                <Row key={l._id} listing={l} role={user.role} now={now} onAction={request} />
               ))}
             </AnimatePresence>
           </ul>
         )}
       </div>
 
-      <ConfirmDialog
-        open={Boolean(pending)}
-        onClose={() => !busy && setPending(null)}
-        onConfirm={confirm}
-        loading={busy}
-        title={pending && ACTIONS[pending.type].title}
-        confirmLabel={pending && ACTIONS[pending.type].confirm}
-        tone={pending && ACTIONS[pending.type].tone}
-      >
+      <ConfirmDialog {...dialogProps}>
         {pending && (
           <>
-            <strong className="text-ink">{pending.listing.title}</strong>. {ACTIONS[pending.type].body}
+            <strong className="text-ink">{pending.listing.title}</strong>. {action.body}
           </>
         )}
       </ConfirmDialog>

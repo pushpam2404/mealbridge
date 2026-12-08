@@ -1,19 +1,17 @@
-import { useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
-import { toast } from 'sonner';
 import { ArrowLeft, ExternalLink, Mail, MapPin, Phone, Store, Timer } from 'lucide-react';
 import clsx from 'clsx';
 import { api } from '../lib/api';
 import { CATEGORIES, UNITS } from '../lib/constants';
 import { fmtAgo, fmtDay, fmtDayInline, fmtNumber, fmtTime, fmtWindow, freshness, pickupCode } from '../lib/format';
 import { useAsync } from '../hooks/useAsync';
+import { useListingActions } from '../hooks/useListingActions';
 import { useNow } from '../hooks/useNow';
 import { useAuth } from '../context/AuthContext';
 import { FoodMark } from '../components/FoodMark';
 import { StatusStamp } from '../components/StatusStamp';
 import { ConfirmDialog } from '../components/Modal';
-import { ACTIONS } from '../lib/actions';
 import { Button, Container, EmptyState, ErrorState, Skeleton } from '../components/ui';
 import { useTitle } from '../hooks/useTitle';
 
@@ -44,30 +42,16 @@ function ActionPanel({ listing, onChange }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [pending, setPending] = useState(null);
-  const [busy, setBusy] = useState(false);
+  const { action, request, dialogProps } = useListingActions({
+    onSuccess: (type) => (type === 'delete' ? navigate('/dashboard', { replace: true }) : onChange()),
+    onError: (err) => {
+      if (err.status === 409) onChange();
+    },
+  });
 
   const isOwner = user && listing.donor?._id === user._id;
   const isClaimer = user && listing.claimedBy?._id === user._id;
   const { status } = listing;
-
-  const run = async () => {
-    const action = ACTIONS[pending];
-    setBusy(true);
-    try {
-      await action.run(listing._id);
-      toast.success(action.done);
-      if (pending === 'delete') navigate('/dashboard', { replace: true });
-      else await onChange();
-      setPending(null);
-    } catch (err) {
-      toast.error(err.message);
-      setPending(null);
-      if (err.status === 409) onChange();
-    } finally {
-      setBusy(false);
-    }
-  };
 
   let content;
   if (!user && status === 'available') {
@@ -89,7 +73,7 @@ function ActionPanel({ listing, onChange }) {
     content = (
       <>
         <p className="text-ink-soft">Claim it if you can collect during the pickup window.</p>
-        <Button size="lg" className="w-full" onClick={() => setPending('claim')}>
+        <Button size="lg" className="w-full" onClick={() => request('claim', listing)}>
           Claim this pickup
         </Button>
       </>
@@ -103,10 +87,10 @@ function ActionPanel({ listing, onChange }) {
           <p className="mt-1 text-sm">Show this to the donor when you collect.</p>
         </div>
         <Contact title="Collect from" person={listing.donor} />
-        <Button size="lg" className="w-full" onClick={() => setPending('complete')}>
+        <Button size="lg" className="w-full" onClick={() => request('complete', listing)}>
           I’ve collected it
         </Button>
-        <Button variant="danger-ghost" className="w-full" onClick={() => setPending('unclaim')}>
+        <Button variant="danger-ghost" className="w-full" onClick={() => request('unclaim', listing)}>
           I can’t make it, release the claim
         </Button>
       </>
@@ -119,10 +103,10 @@ function ActionPanel({ listing, onChange }) {
           Edit listing
         </Button>
         <div className="grid grid-cols-2 gap-2">
-          <Button variant="secondary" onClick={() => setPending('cancel')}>
+          <Button variant="secondary" onClick={() => request('cancel', listing)}>
             Cancel listing
           </Button>
-          <Button variant="danger-ghost" onClick={() => setPending('delete')}>
+          <Button variant="danger-ghost" onClick={() => request('delete', listing)}>
             Delete
           </Button>
         </div>
@@ -136,10 +120,10 @@ function ActionPanel({ listing, onChange }) {
           <strong className="num text-ink">{pickupCode(listing._id)}</strong> when they arrive.
         </p>
         <Contact title="Being collected by" person={listing.claimedBy} />
-        <Button size="lg" className="w-full" onClick={() => setPending('complete')}>
+        <Button size="lg" className="w-full" onClick={() => request('complete', listing)}>
           Mark as picked up
         </Button>
-        <Button variant="danger-ghost" className="w-full" onClick={() => setPending('cancel')}>
+        <Button variant="danger-ghost" className="w-full" onClick={() => request('cancel', listing)}>
           Cancel listing
         </Button>
       </>
@@ -161,7 +145,6 @@ function ActionPanel({ listing, onChange }) {
     content = <p className="text-ink-soft">Only NGO and volunteer accounts can claim food.</p>;
   }
 
-  const action = pending && ACTIONS[pending];
   return (
     <aside className="ticket p-6 lg:sticky lg:top-24" aria-label="Pickup">
       <div className="mb-4 flex items-center justify-between">
@@ -179,17 +162,7 @@ function ActionPanel({ listing, onChange }) {
         </AnimatePresence>
       </div>
       <div className="flex flex-col gap-3">{content}</div>
-      <ConfirmDialog
-        open={Boolean(pending)}
-        onClose={() => !busy && setPending(null)}
-        onConfirm={run}
-        loading={busy}
-        title={action?.title}
-        confirmLabel={action?.confirm}
-        tone={action?.tone}
-      >
-        {action?.body}
-      </ConfirmDialog>
+      <ConfirmDialog {...dialogProps}>{action?.body}</ConfirmDialog>
     </aside>
   );
 }
