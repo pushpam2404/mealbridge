@@ -4,6 +4,7 @@ import { Listing, CATEGORIES, FOOD_TYPES, UNITS, STATUSES } from '../models/List
 import { optionalAuth, requireAuth, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { HttpError, notFound } from '../utils/httpError.js';
+import { isClaimer, isOwner, transition } from '../utils/listingLifecycle.js';
 import { ensureDemoListings } from '../demo.js';
 
 const router = Router();
@@ -73,8 +74,13 @@ async function loadListing(id) {
   return listing;
 }
 
-const isOwner = (listing, user) => user && listing.donor.equals(user._id);
-const isClaimer = (listing, user) => user && listing.claimedBy?.equals(user._id);
+async function applyTransition(id, action, user, populate) {
+  const listing = await loadListing(id);
+  listing.set(transition(listing, action, user));
+  await listing.save();
+  if (populate) await listing.populate(populate);
+  return listing;
+}
 
 // READ (collection) with filtering, search, sorting and pagination
 router.get('/', validate(querySchema, 'query'), async (req, res) => {
@@ -174,11 +180,12 @@ router.post('/:id/claim', requireAuth, requireRole('receiver'), async (req, res)
   // Atomic: only one receiver can win the race for an available listing.
   const listing = await Listing.findOneAndUpdate(
     { _id: req.params.id, status: 'available' },
-    { $set: { status: 'claimed', claimedBy: req.user._id, claimedAt: new Date() } },
+    { $set: transition({ status: 'available' }, 'claim', req.user) },
     { returnDocument: 'after' },
   );
   if (!listing) {
     const existing = await loadListing(req.params.id);
+    transition(existing, 'claim', req.user);
     throw new HttpError(409, `This listing is already ${existing.status}`);
   }
   await listing.populate('donor', CONTACT_FIELDS);
@@ -186,42 +193,20 @@ router.post('/:id/claim', requireAuth, requireRole('receiver'), async (req, res)
 });
 
 router.post('/:id/unclaim', requireAuth, requireRole('receiver'), async (req, res) => {
-  const listing = await loadListing(req.params.id);
-  if (listing.status !== 'claimed' || !isClaimer(listing, req.user)) {
-    throw new HttpError(409, 'You have not claimed this listing');
-  }
-  listing.set({
-    status: listing.expiresAt <= new Date() ? 'expired' : 'available',
-    claimedBy: null,
-    claimedAt: null,
-  });
-  await listing.save();
-  await listing.populate('donor', DONOR_FIELDS);
+  const listing = await applyTransition(req.params.id, 'unclaim', req.user, { path: 'donor', select: DONOR_FIELDS });
   res.json({ listing });
 });
 
 router.post('/:id/complete', requireAuth, async (req, res) => {
-  const listing = await loadListing(req.params.id);
-  if (!isOwner(listing, req.user) && !isClaimer(listing, req.user)) {
-    throw new HttpError(403, 'Only the donor or the receiver can confirm pickup');
-  }
-  if (listing.status !== 'claimed') {
-    throw new HttpError(409, 'Only claimed listings can be marked as picked up');
-  }
-  listing.set({ status: 'completed', completedAt: new Date() });
-  await listing.save();
-  await listing.populate([{ path: 'donor', select: CONTACT_FIELDS }, { path: 'claimedBy', select: CONTACT_FIELDS }]);
+  const listing = await applyTransition(req.params.id, 'complete', req.user, [
+    { path: 'donor', select: CONTACT_FIELDS },
+    { path: 'claimedBy', select: CONTACT_FIELDS },
+  ]);
   res.json({ listing });
 });
 
 router.post('/:id/cancel', requireAuth, requireRole('donor'), async (req, res) => {
-  const listing = await loadListing(req.params.id);
-  if (!isOwner(listing, req.user)) throw new HttpError(403, 'You can only cancel your own listings');
-  if (!['available', 'claimed'].includes(listing.status)) {
-    throw new HttpError(409, `This listing is already ${listing.status}`);
-  }
-  listing.status = 'cancelled';
-  await listing.save();
+  const listing = await applyTransition(req.params.id, 'cancel', req.user);
   res.json({ listing });
 });
 
