@@ -206,7 +206,7 @@ export default function ListingEditor() {
     try {
       const { listing } = editing ? await api.updateListing(id, body) : await api.createListing(body);
       toast.success(editing ? 'Changes saved.' : 'Listing posted. Nearby NGOs can see it now.');
-      navigate(`/listings/${listing._id}`);
+      void navigate(`/listings/${listing._id}`);
     } catch (error) {
       if (error.fields && Object.keys(error.fields).length) {
         setErrors({ ...error.fields, _submitted: true });

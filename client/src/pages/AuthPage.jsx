@@ -73,7 +73,7 @@ export default function AuthPage({ mode }) {
 
   const finish = (user, verb) => {
     toast.success(`${verb}, ${user.name.split(' ')[0]}.`);
-    navigate(from, { replace: true });
+    void navigate(from, { replace: true });
   };
 
   const submit = async (e) => {

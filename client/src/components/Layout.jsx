@@ -74,7 +74,7 @@ function Header() {
   const signOut = () => {
     setOpenOn(null);
     logout();
-    navigate('/');
+    void navigate('/');
   };
 
   const links = (indicator) => (
