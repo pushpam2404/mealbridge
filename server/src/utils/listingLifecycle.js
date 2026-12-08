@@ -42,7 +42,7 @@ const TRANSITIONS = {
 // Validates role/ownership and status rules for a listing action and returns the fields to update.
 export function transition(listing, action, user) {
   const rule = TRANSITIONS[action];
-  if (!rule) throw new Error(`Unknown listing action: ${action}`);
+  if (!rule) { throw new Error(`Unknown listing action: ${action}`); }
   if (!rule.authorize(listing, user)) {
     throw new HttpError(rule.forbiddenStatus ?? 403, rule.forbidden);
   }

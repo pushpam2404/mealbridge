@@ -4,7 +4,7 @@ import { HttpError } from '../utils/httpError.js';
 
 const secret = () => {
   const value = process.env.JWT_SECRET;
-  if (!value) throw new Error('JWT_SECRET is not set');
+  if (!value) { throw new Error('JWT_SECRET is not set'); }
   return value;
 };
 
@@ -17,7 +17,7 @@ const SESSION_MAX_AGE_MS = 7 * 24 * 3600 * 1000;
 const cookieValue = (req, name) => {
   for (const part of (req.get('cookie') ?? '').split(';')) {
     const i = part.indexOf('=');
-    if (i > 0 && part.slice(0, i).trim() === name) return decodeURIComponent(part.slice(i + 1).trim());
+    if (i > 0 && part.slice(0, i).trim() === name) { return decodeURIComponent(part.slice(i + 1).trim()); }
   }
   return null;
 };
@@ -33,13 +33,13 @@ export const clearSessionCookie = (req, res) =>
 // the cookie must come from this site. SameSite=Lax already blocks most cross-site posts;
 // this is the second check.
 function assertSameSite(req) {
-  if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return;
+  if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) { return; }
   const site = req.get('sec-fetch-site');
   if (site) {
-    if (site === 'same-origin') return;
+    if (site === 'same-origin') { return; }
   } else {
     const origin = req.get('origin');
-    if (origin && new URL(origin).host === req.get('host')) return;
+    if (origin && new URL(origin).host === req.get('host')) { return; }
   }
   throw new HttpError(403, 'This request did not come from MealBridge');
 }
@@ -49,9 +49,9 @@ export async function requireAuth(req, _res, next) {
   let token = header.startsWith('Bearer ') ? header.slice(7) : null;
   if (!token) {
     token = cookieValue(req, SESSION_COOKIE);
-    if (token) assertSameSite(req);
+    if (token) { assertSameSite(req); }
   }
-  if (!token) throw new HttpError(401, 'Sign in to continue');
+  if (!token) { throw new HttpError(401, 'Sign in to continue'); }
 
   let payload;
   try {
@@ -61,7 +61,7 @@ export async function requireAuth(req, _res, next) {
   }
 
   const user = await User.findById(payload.sub);
-  if (!user) throw new HttpError(401, 'Account no longer exists');
+  if (!user) { throw new HttpError(401, 'Account no longer exists'); }
   req.user = user;
   next();
 }
@@ -75,7 +75,7 @@ export const requireRole = (role) => (req, _res, next) => {
 
 // Attaches req.user when a valid token is present but never rejects the request.
 export async function optionalAuth(req, res, next) {
-  if (!req.get('authorization') && !cookieValue(req, SESSION_COOKIE)) return next();
+  if (!req.get('authorization') && !cookieValue(req, SESSION_COOKIE)) { return next(); }
   try {
     await requireAuth(req, res, () => {});
   } catch {

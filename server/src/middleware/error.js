@@ -17,7 +17,7 @@ export function errorHandler(err, _req, res, _next) {
   }
 
   const status = err instanceof HttpError ? err.status : 500;
-  if (status === 500) console.error(err);
+  if (status === 500) { console.error(err); }
   res.status(status).json({
     error: status === 500 ? 'Something went wrong on our side. Try again in a moment.' : err.message,
     ...(err.details && { fields: err.details }),

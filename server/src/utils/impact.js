@@ -3,7 +3,7 @@ export const KG_PER_SERVING = 0.4;
 export const CO2_PER_KG = 2.5; // kg CO2e avoided per kg of food not landfilled
 
 export function kgFor({ quantity, unit, estServings }) {
-  if (unit === 'kg') return quantity;
+  if (unit === 'kg') { return quantity; }
   return estServings * KG_PER_SERVING;
 }
 

@@ -24,7 +24,6 @@ export default defineConfig({
       files: ['**/server/src/**'],
       rules: {
         '@nkzw/no-instanceof': 'off',
-        curly: 'off',
         'no-console': 'off',
         'quality/no-array-filter-map': 'off',
         'typescript/use-unknown-in-catch-callback-variable': 'off',

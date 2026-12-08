@@ -70,7 +70,7 @@ const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 async function loadListing(id) {
   const listing = await Listing.findById(id);
-  if (!listing) throw notFound('Listing');
+  if (!listing) { throw notFound('Listing'); }
   return listing;
 }
 
@@ -78,7 +78,7 @@ async function applyTransition(id, action, user, populate) {
   const listing = await loadListing(id);
   listing.set(transition(listing, action, user));
   await listing.save();
-  if (populate) await listing.populate(populate);
+  if (populate) { await listing.populate(populate); }
   return listing;
 }
 
@@ -89,10 +89,10 @@ router.get('/', validate(querySchema, 'query'), async (req, res) => {
   const { q, status, category, foodType, city, sort, page, limit } = req.validQuery;
 
   const filter = {};
-  if (status !== 'all') filter.status = status;
-  if (category) filter.category = category;
-  if (foodType) filter.foodType = foodType;
-  if (city) filter.city = new RegExp(`^${escapeRegex(city)}$`, 'i');
+  if (status !== 'all') { filter.status = status; }
+  if (category) { filter.category = category; }
+  if (foodType) { filter.foodType = foodType; }
+  if (city) { filter.city = new RegExp(`^${escapeRegex(city)}$`, 'i'); }
   if (q) {
     const rx = new RegExp(escapeRegex(q), 'i');
     filter.$or = [{ title: rx }, { description: rx }, { city: rx }, { pickupAddress: rx }];
@@ -132,7 +132,7 @@ router.get('/:id', optionalAuth, async (req, res) => {
   // Contact details are only shared between the donor and the receiver who claimed it.
   const canSeeContacts = isOwner(listing, req.user) || isClaimer(listing, req.user);
   await listing.populate('donor', canSeeContacts ? CONTACT_FIELDS : DONOR_FIELDS);
-  if (canSeeContacts) await listing.populate('claimedBy', CONTACT_FIELDS);
+  if (canSeeContacts) { await listing.populate('claimedBy', CONTACT_FIELDS); }
   res.json({ listing });
 });
 
@@ -146,7 +146,7 @@ router.post('/', requireAuth, requireRole('donor'), validate(listingSchema), asy
 // UPDATE
 router.patch('/:id', requireAuth, requireRole('donor'), validate(listingPatch), async (req, res) => {
   const listing = await loadListing(req.params.id);
-  if (!isOwner(listing, req.user)) throw new HttpError(403, 'You can only edit your own listings');
+  if (!isOwner(listing, req.user)) { throw new HttpError(403, 'You can only edit your own listings'); }
   if (listing.status !== 'available') {
     throw new HttpError(409, `This listing is ${listing.status} and can no longer be edited`);
   }
@@ -162,7 +162,7 @@ router.patch('/:id', requireAuth, requireRole('donor'), validate(listingPatch), 
 // DELETE
 router.delete('/:id', requireAuth, requireRole('donor'), async (req, res) => {
   const listing = await loadListing(req.params.id);
-  if (!isOwner(listing, req.user)) throw new HttpError(403, 'You can only delete your own listings');
+  if (!isOwner(listing, req.user)) { throw new HttpError(403, 'You can only delete your own listings'); }
   if (listing.status === 'claimed') {
     throw new HttpError(409, 'Someone is on their way to collect this. Cancel it instead of deleting.');
   }

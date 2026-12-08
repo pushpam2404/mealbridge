@@ -42,17 +42,17 @@ let lastRefresh = 0;
 // DEMO_MODE keeps the public demo alive: any demo listing that has expired, been
 // picked up or been deleted is re-posted with fresh pickup times. Throttled per instance.
 export async function ensureDemoListings({ force = false } = {}) {
-  if (process.env.DEMO_MODE !== 'true') return 0;
-  if (!force && Date.now() - lastRefresh < REFRESH_EVERY) return 0;
+  if (process.env.DEMO_MODE !== 'true') { return 0; }
+  if (!force && Date.now() - lastRefresh < REFRESH_EVERY) { return 0; }
   lastRefresh = Date.now();
 
   const donors = await User.find({ email: { $in: users.filter((u) => u.role === 'donor').map((u) => u.email) } }).select('email');
-  if (!donors.length) return 0;
+  if (!donors.length) { return 0; }
   const id = Object.fromEntries(donors.map((d) => [users.find((u) => u.email === d.email).key, d._id]));
 
   const active = await Listing.find({ donor: { $in: donors.map((d) => d._id) }, status: { $in: ['available', 'claimed'] } }).select('donor title');
   const has = new Set(active.map((l) => `${l.donor}|${l.title}`));
   const missing = live.filter((row) => id[row[0]] && !has.has(`${id[row[0]]}|${row[1]}`));
-  if (missing.length) await Listing.insertMany(missing.map((row) => toListing(id, row)));
+  if (missing.length) { await Listing.insertMany(missing.map((row) => toListing(id, row))); }
   return missing.length;
 }
