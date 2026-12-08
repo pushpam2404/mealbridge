@@ -216,6 +216,7 @@ export default function Dashboard() {
         {tabs.map((t) => (
           <button
             key={t.key}
+            type="button"
             role="tab"
             id={`tab-${t.key}`}
             aria-selected={tab === t.key}
