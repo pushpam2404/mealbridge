@@ -90,9 +90,9 @@ export default function AuthPage({ mode }) {
         ? await login({ email: values.email, password: values.password })
         : await register(values);
       finish(user, isLogin ? 'Welcome back' : 'Welcome to MealBridge');
-    } catch (err) {
-      setErrors(err.fields ?? {});
-      toast.error(err.message);
+    } catch (error) {
+      setErrors(error.fields ?? {});
+      toast.error(error.message);
     } finally {
       setBusy(null);
     }
@@ -102,8 +102,8 @@ export default function AuthPage({ mode }) {
     setBusy(role);
     try {
       finish(await login(DEMO[role]), 'Signed in to the demo');
-    } catch (err) {
-      toast.error(err.message);
+    } catch (error) {
+      toast.error(error.message);
     } finally {
       setBusy(null);
     }

@@ -23,9 +23,9 @@ export function useListingActions({ onSuccess, onError } = {}) {
       await spec.run(listing._id);
       toast.success(spec.done);
       await onSuccess?.(type, listing);
-    } catch (err) {
-      toast.error(err.message);
-      onError?.(err, type, listing);
+    } catch (error) {
+      toast.error(error.message);
+      onError?.(error, type, listing);
     } finally {
       setBusy(false);
       setPending(null);

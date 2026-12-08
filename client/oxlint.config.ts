@@ -14,7 +14,6 @@ export default defineConfig({
     'react/set-state-in-effect': 'off',
     'react/use-memo': 'off',
     'typescript/no-floating-promises': 'off',
-    'unicorn/catch-error-name': 'off',
     'unicorn/consistent-function-scoping': 'off',
   },
   overrides: [

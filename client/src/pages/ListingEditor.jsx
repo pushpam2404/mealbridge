@@ -207,12 +207,12 @@ export default function ListingEditor() {
       const { listing } = editing ? await api.updateListing(id, body) : await api.createListing(body);
       toast.success(editing ? 'Changes saved.' : 'Listing posted. Nearby NGOs can see it now.');
       navigate(`/listings/${listing._id}`);
-    } catch (err) {
-      if (err.fields && Object.keys(err.fields).length) {
-        setErrors({ ...err.fields, _submitted: true });
-        focusFirstError(err.fields);
+    } catch (error) {
+      if (error.fields && Object.keys(error.fields).length) {
+        setErrors({ ...error.fields, _submitted: true });
+        focusFirstError(error.fields);
       }
-      toast.error(err.message);
+      toast.error(error.message);
     } finally {
       setSaving(false);
     }
