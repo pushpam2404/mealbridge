@@ -24,10 +24,16 @@ export default defineConfig({
       },
     },
     {
+      // Server error middleware logs unexpected 500 failures.
+      files: ['**/server/src/middleware/error.js'],
+      rules: {
+        'no-console': 'off',
+      },
+    },
+    {
       files: ['**/server/src/**'],
       rules: {
         '@nkzw/no-instanceof': 'off',
-        'no-console': 'off',
       },
     },
   ],
