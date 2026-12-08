@@ -9,13 +9,13 @@ const sameDay = (a, b) => a.toDateString() === b.toDateString();
 
 export function fmtDay(d, now = new Date()) {
   const date = new Date(d);
-  if (sameDay(date, now)) return 'Today';
+  if (sameDay(date, now)) {return 'Today';}
   const tomorrow = new Date(now);
   tomorrow.setDate(now.getDate() + 1);
-  if (sameDay(date, tomorrow)) return 'Tomorrow';
+  if (sameDay(date, tomorrow)) {return 'Tomorrow';}
   const yesterday = new Date(now);
   yesterday.setDate(now.getDate() - 1);
-  if (sameDay(date, yesterday)) return 'Yesterday';
+  if (sameDay(date, yesterday)) {return 'Yesterday';}
   return day.format(date);
 }
 
@@ -30,16 +30,16 @@ export function fmtWindow(start, end, now) {
 
 export function fmtDuration(ms) {
   const mins = Math.max(0, Math.round(ms / 60000));
-  if (mins < 60) return `${mins} min`;
+  if (mins < 60) {return `${mins} min`;}
   const hours = Math.floor(mins / 60);
-  if (hours < 48) return `${hours} h ${mins % 60 ? `${mins % 60} min` : ''}`.trim();
+  if (hours < 48) {return `${hours} h ${mins % 60 ? `${mins % 60} min` : ''}`.trim();}
   return `${Math.round(hours / 24)} days`;
 }
 
 // How long until the food stops being safe, plus an urgency level for styling.
 export function freshness(expiresAt, now = Date.now()) {
   const left = new Date(expiresAt) - now;
-  if (left <= 0) return { left, label: 'Past best-before', urgency: 'gone' };
+  if (left <= 0) {return { left, label: 'Past best-before', urgency: 'gone' };}
   return {
     left,
     label: `${fmtDuration(left)} left`,
@@ -51,10 +51,10 @@ export const pickupCode = (id = '') => id.slice(-6).toUpperCase();
 
 export function fmtAgo(d, now = Date.now()) {
   const mins = Math.round((now - new Date(d)) / 60000);
-  if (mins < 1) return 'just now';
-  if (mins < 60) return `${mins} min ago`;
+  if (mins < 1) {return 'just now';}
+  if (mins < 60) {return `${mins} min ago`;}
   const hours = Math.round(mins / 60);
-  if (hours < 24) return `${hours} h ago`;
+  if (hours < 24) {return `${hours} h ago`;}
   return `${Math.round(hours / 24)} days ago`;
 }
 

@@ -27,9 +27,9 @@ function PageFallback() {
 function RequireAuth({ role }) {
   const { user, ready } = useAuth();
   const location = useLocation();
-  if (!ready) return <PageFallback />;
-  if (!user) return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
-  if (role && user.role !== role) return <Navigate to="/dashboard" replace />;
+  if (!ready) {return <PageFallback />;}
+  if (!user) {return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;}
+  if (role && user.role !== role) {return <Navigate to="/dashboard" replace />;}
   return <Outlet />;
 }
 

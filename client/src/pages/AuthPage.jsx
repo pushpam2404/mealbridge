@@ -56,18 +56,18 @@ export default function AuthPage({ mode }) {
     value: values[key],
     onChange: (e) => {
       setValues((v) => ({ ...v, [key]: e.target.value }));
-      if (errors[key]) setErrors((er) => ({ ...er, [key]: undefined }));
+      if (errors[key]) {setErrors((er) => ({ ...er, [key]: undefined }));}
     },
   });
 
   const check = () => {
     const e = {};
-    if (!isLogin && !values.role) e.role = 'Choose whether you donate or collect food';
-    if (!isLogin && values.name.trim().length < 2) e.name = 'Enter your name (at least 2 characters)';
-    if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) e.email = 'Enter a valid email address';
+    if (!isLogin && !values.role) {e.role = 'Choose whether you donate or collect food';}
+    if (!isLogin && values.name.trim().length < 2) {e.name = 'Enter your name (at least 2 characters)';}
+    if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) {e.email = 'Enter a valid email address';}
     if (!isLogin) {
-      if (values.password.length < 8) e.password = 'Use at least 8 characters';
-    } else if (!values.password) e.password = 'Enter your password';
+      if (values.password.length < 8) {e.password = 'Use at least 8 characters';}
+    } else if (!values.password) {e.password = 'Enter your password';}
     return e;
   };
 

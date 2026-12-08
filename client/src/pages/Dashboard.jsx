@@ -57,7 +57,7 @@ function ImpactLedger({ role }) {
 }
 
 function ContactLine({ person }) {
-  if (!person?.email) return null;
+  if (!person?.email) {return null;}
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
       <span className="font-semibold">{person.organization || person.name}</span>
@@ -168,7 +168,7 @@ export default function Dashboard() {
   const onTabKey = (e) => {
     const i = tabs.findIndex((t) => t.key === tab);
     const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-    if (next === undefined) return;
+    if (next === undefined) {return;}
     e.preventDefault();
     const target = tabs[(next + tabs.length) % tabs.length];
     setTab(target.key);

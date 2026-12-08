@@ -29,7 +29,7 @@ function presetTimes(p) {
   let start;
   if (p.at !== undefined) {
     start = new Date();
-    if (p.nextDay || start.getHours() >= p.at) start.setDate(start.getDate() + 1);
+    if (p.nextDay || start.getHours() >= p.at) {start.setDate(start.getDate() + 1);}
     start.setHours(p.at, 0, 0, 0);
   } else {
     start = roundUp(new Date(Date.now() + 10 * MIN));
@@ -74,23 +74,23 @@ const fromListing = (l) => ({
 // Mirrors the server's zod rules so most mistakes are caught before submitting.
 function validate(v) {
   const e = {};
-  if (v.title.trim().length < 3) e.title = 'Give it a short title (at least 3 characters)';
-  if (!v.category) e.category = 'Pick a category';
-  if (!v.foodType) e.foodType = 'Pick veg, non-veg or vegan';
-  if (!(Number(v.quantity) > 0)) e.quantity = 'Quantity must be more than 0';
+  if (v.title.trim().length < 3) {e.title = 'Give it a short title (at least 3 characters)';}
+  if (!v.category) {e.category = 'Pick a category';}
+  if (!v.foodType) {e.foodType = 'Pick veg, non-veg or vegan';}
+  if (!(Number(v.quantity) > 0)) {e.quantity = 'Quantity must be more than 0';}
   const servings = Number(v.estServings);
-  if (!Number.isInteger(servings) || servings < 1) e.estServings = 'Enter a whole number of people, at least 1';
-  if (v.pickupAddress.trim().length < 5) e.pickupAddress = 'Enter the pickup address';
-  if (v.city.trim().length < 2) e.city = 'Enter the city';
+  if (!Number.isInteger(servings) || servings < 1) {e.estServings = 'Enter a whole number of people, at least 1';}
+  if (v.pickupAddress.trim().length < 5) {e.pickupAddress = 'Enter the pickup address';}
+  if (v.city.trim().length < 2) {e.city = 'Enter the city';}
   const start = new Date(v.pickupStart);
   const end = new Date(v.pickupEnd);
   const exp = new Date(v.expiresAt);
-  if (Number.isNaN(+start)) e.pickupStart = 'Enter when pickup can start';
-  if (Number.isNaN(+end)) e.pickupEnd = 'Enter when pickup must end';
-  else if (end <= start) e.pickupEnd = 'Pickup must end after it starts';
-  if (Number.isNaN(+exp)) e.expiresAt = 'Enter when the food stops being safe to eat';
-  else if (exp <= new Date()) e.expiresAt = 'Best-before time must be in the future';
-  else if (exp < end) e.expiresAt = 'Food must stay fresh until pickup ends';
+  if (Number.isNaN(+start)) {e.pickupStart = 'Enter when pickup can start';}
+  if (Number.isNaN(+end)) {e.pickupEnd = 'Enter when pickup must end';}
+  else if (end <= start) {e.pickupEnd = 'Pickup must end after it starts';}
+  if (Number.isNaN(+exp)) {e.expiresAt = 'Enter when the food stops being safe to eat';}
+  else if (exp <= new Date()) {e.expiresAt = 'Best-before time must be in the future';}
+  else if (exp < end) {e.expiresAt = 'Food must stay fresh until pickup ends';}
   return e;
 }
 
@@ -150,12 +150,12 @@ export default function ListingEditor() {
   const [loadState, setLoadState] = useState(editing ? 'loading' : 'ready');
 
   useEffect(() => {
-    if (!editing) return;
+    if (!editing) {return;}
     api
       .listing(id)
       .then(({ listing }) => {
-        if (listing.donor._id !== user._id) return setLoadState('forbidden');
-        if (listing.status !== 'available') return setLoadState(`locked:${listing.status}`);
+        if (listing.donor._id !== user._id) {return setLoadState('forbidden');}
+        if (listing.status !== 'available') {return setLoadState(`locked:${listing.status}`);}
         setValues(fromListing(listing));
         setLoadState('ready');
       })
@@ -165,7 +165,7 @@ export default function ListingEditor() {
   const set = (key) => (value) => {
     setValues((v) => {
       const next = { ...v, [key]: value };
-      if (touched[key] || errors[key]) setErrors(validate(next));
+      if (touched[key] || errors[key]) {setErrors(validate(next));}
       return next;
     });
   };
@@ -181,7 +181,7 @@ export default function ListingEditor() {
 
   const focusFirstError = (errs) => {
     const key = FIELD_ORDER.find((k) => errs[k]);
-    if (!key || !formRef.current) return;
+    if (!key || !formRef.current) {return;}
     const el = formRef.current.querySelector(`[name="${key}"]`) ?? formRef.current.querySelector(`[data-field="${key}"] input`);
     el?.focus();
   };

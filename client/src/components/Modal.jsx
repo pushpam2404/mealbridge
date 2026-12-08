@@ -12,17 +12,17 @@ export function Modal({ open, onClose, title, children, footer }) {
   const returnTo = useRef(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {return;}
     returnTo.current = document.activeElement;
     const html = document.documentElement;
     const prevOverflow = html.style.overflow;
     html.style.overflow = 'hidden';
 
     const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {onClose();}
       if (e.key === 'Tab' && panel.current) {
         const items = [...panel.current.querySelectorAll(FOCUSABLE)];
-        if (!items.length) return;
+        if (!items.length) {return;}
         const first = items[0];
         const last = items.at(-1);
         if (e.shiftKey && document.activeElement === first) {

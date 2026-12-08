@@ -57,15 +57,15 @@ export default function Browse() {
   const update = (changes) => {
     const next = new URLSearchParams(params);
     for (const [k, v] of Object.entries(changes)) {
-      if (v) next.set(k, v);
-      else next.delete(k);
+      if (v) {next.set(k, v);}
+      else {next.delete(k);}
     }
-    if (!('page' in changes)) next.delete('page');
+    if (!('page' in changes)) {next.delete('page');}
     setParams(next, { replace: true });
   };
 
   useEffect(() => {
-    if (search === q) return undefined;
+    if (search === q) {return undefined;}
     const id = setTimeout(() => update({ q: search.trim() }), 300);
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps

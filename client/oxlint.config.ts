@@ -10,7 +10,6 @@ export default defineConfig({
 
     // Temporarily disabled for baseline migration; evaluate one rule per commit.
     '@typescript-eslint/no-misused-promises': 'off',
-    curly: 'off',
     'react/button-has-type': 'off',
     'react/set-state-in-effect': 'off',
     'react/use-memo': 'off',
