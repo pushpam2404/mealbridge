@@ -1,0 +1,23 @@
+import cloudflare from '@cloudflare/oxlint-config';
+import { defineConfig } from 'oxlint';
+
+export default defineConfig({
+  extends: [cloudflare],
+  env: cloudflare.env,
+  ignorePatterns: cloudflare.ignorePatterns,
+  rules: {
+    'react/only-export-components': ['warn', { allowConstantExport: true }],
+
+    // Temporarily disabled for baseline migration; evaluate one rule per commit.
+    '@typescript-eslint/no-misused-promises': 'off',
+    curly: 'off',
+    'react/button-has-type': 'off',
+    'react/set-state-in-effect': 'off',
+    'react/use-memo': 'off',
+    'typescript/no-floating-promises': 'off',
+    'unicorn/catch-error-name': 'off',
+    'unicorn/consistent-function-scoping': 'off',
+    'unicorn/numeric-separators-style': 'off',
+    'unicorn/prefer-string-replace-all': 'off',
+  },
+});
