@@ -10,6 +10,13 @@ export default defineConfig({
   },
   overrides: [
     {
+      // Plain JS files cannot annotate .catch() parameters with ': unknown'.
+      files: ['**/*.{js,jsx,mjs,cjs}'],
+      rules: {
+        'typescript/use-unknown-in-catch-callback-variable': 'off',
+      },
+    },
+    {
       // useAsync forwards a caller-supplied deps array to useCallback.
       files: ['**/src/hooks/useAsync.js'],
       rules: {
@@ -21,7 +28,6 @@ export default defineConfig({
       rules: {
         '@nkzw/no-instanceof': 'off',
         'no-console': 'off',
-        'typescript/use-unknown-in-catch-callback-variable': 'off',
       },
     },
   ],
