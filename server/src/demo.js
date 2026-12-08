@@ -46,7 +46,7 @@ export async function ensureDemoListings({ force = false } = {}) {
   if (!force && Date.now() - lastRefresh < REFRESH_EVERY) { return 0; }
   lastRefresh = Date.now();
 
-  const donors = await User.find({ email: { $in: users.filter((u) => u.role === 'donor').map((u) => u.email) } }).select('email');
+  const donors = await User.find({ email: { $in: users.flatMap((u) => (u.role === 'donor' ? [u.email] : [])) } }).select('email');
   if (!donors.length) { return 0; }
   const id = Object.fromEntries(donors.map((d) => [users.find((u) => u.email === d.email).key, d._id]));
 

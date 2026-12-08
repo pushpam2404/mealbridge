@@ -22,7 +22,6 @@ export default defineConfig({
       rules: {
         '@nkzw/no-instanceof': 'off',
         'no-console': 'off',
-        'quality/no-array-filter-map': 'off',
         'typescript/use-unknown-in-catch-callback-variable': 'off',
       },
     },
