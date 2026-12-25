@@ -1,0 +1,39 @@
+/* Only the tickets move between renders; the rest of the page updates in place and stays clickable. */
+:root {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+header.sticky {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(*.rail-ticket) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(*.rail-ticket):only-child {
+  animation: ticket-leave 0.22s ease-in both;
+}
+
+::view-transition-new(*.rail-ticket):only-child {
+  animation: ticket-arrive 0.3s 0.2s ease-out both;
+}
+
+@keyframes ticket-leave {
+  to {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes ticket-arrive {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}

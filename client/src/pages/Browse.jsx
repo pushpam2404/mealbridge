@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
+import { LayoutGroup, motion } from 'motion/react';
 import clsx from 'clsx';
 import { ChevronLeft, ChevronRight, Search, SearchX, X } from 'lucide-react';
 import { api } from '../lib/api';
@@ -8,6 +8,7 @@ import { CATEGORIES, FOOD_TYPES } from '../lib/constants';
 import { freshness } from '../lib/format';
 import { useAsync } from '../hooks/useAsync';
 import { useNow } from '../hooks/useNow';
+import { travelStyle, useTravel } from '../components/browse/useTravel';
 import { Ticket, TicketSkeleton } from '../components/Ticket';
 import { TicketRail } from '../components/TicketRail';
 import { Button, Container, EmptyState, ErrorState } from '../components/ui';
@@ -54,14 +55,7 @@ function FilterChip({ active, onClick, children, group }) {
 
 function RailTicket({ listing, now, index }) {
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: -14 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.14 } }}
-      transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.28 }}
-      className="w-[292px] shrink-0 snap-start sm:w-[316px]"
-    >
+    <div style={travelStyle(listing._id)} className="w-[292px] shrink-0 snap-start sm:w-[316px]">
       <Ticket
         listing={listing}
         now={now}
@@ -69,8 +63,21 @@ function RailTicket({ listing, now, index }) {
         baseRotate={REST_ANGLES[index % REST_ANGLES.length]}
         className="h-full"
       />
-    </motion.div>
+    </div>
   );
+}
+
+function countLine({ total, sort }, { all, filtered, city }) {
+  const order = `sorted by ${SORTS[sort].toLowerCase()}`;
+  const where = city ? ` in ${city}` : '';
+  if (filtered && all >= total) {
+    const aside = `${all - total} set aside.`;
+    return total === 0
+      ? `No open listings match these filters. ${aside}`
+      : `${total} of ${all} open listing${all === 1 ? '' : 's'} match${where}, ${order}. ${aside}`;
+  }
+  if (total === 0) { return 'No open listings match these filters.'; }
+  return `${total} open listing${total === 1 ? '' : 's'}${where}, ${order}.`;
 }
 
 export default function Browse() {
@@ -109,16 +116,19 @@ export default function Browse() {
   }, [search]);
 
   const { data: cityData } = useAsync(() => api.cities(), []);
+  const { data: everything } = useAsync(() => api.listings({ limit: 1 }), []);
   const { data, loading, error, reload } = useAsync(
-    () => api.listings({ q, category, foodType, city, sort, page, limit: 12 }),
+    () => api.listings({ q, category, foodType, city, sort, page, limit: 12 }).then((result) => ({ ...result, sort })),
     [q, category, foodType, city, sort, page],
   );
+  const view = useTravel(data);
 
   const filtered = Boolean(q || category || foodType || city);
-  const items = useMemo(() => data?.items ?? [], [data?.items]);
+  const items = useMemo(() => view?.items ?? [], [view?.items]);
+  const order = view?.sort ?? sort;
 
   const urgencyGroups = useMemo(() => {
-    if (sort !== 'expiring') { return []; }
+    if (order !== 'expiring') { return []; }
     const buckets = { urgent: [], soon: [], fine: [] };
     for (const item of items) {
       const { urgency } = freshness(item.expiresAt, now);
@@ -130,7 +140,7 @@ export default function Browse() {
       const railItems = buckets[rail.key];
       return railItems.length > 0 ? [{ ...rail, items: railItems }] : [];
     });
-  }, [items, now, sort]);
+  }, [items, now, order]);
 
   return (
     <div className="pb-14">
@@ -141,11 +151,7 @@ export default function Browse() {
               Food waiting for pickup
             </h1>
             <p className="mt-2 text-base text-ground-soft" aria-live="polite">
-              {data
-                ? data.total === 0
-                  ? 'No open listings match these filters.'
-                  : `${data.total} open listing${data.total === 1 ? '' : 's'}${city ? ` in ${city}` : ''}, sorted by ${SORTS[sort].toLowerCase()}.`
-                : 'Loading open listings…'}
+              {view ? countLine(view, { all: everything?.total, filtered, city }) : 'Loading open listings…'}
             </p>
           </div>
           {filtered && (
@@ -253,7 +259,7 @@ export default function Browse() {
           <Container>
             <ErrorState error={error} onRetry={reload} />
           </Container>
-        ) : loading && !data ? (
+        ) : !view ? (
           <TicketRail label="Loading open food" tone="default" scroll>
             {Array.from({ length: 4 }, (_, i) => (
               <div key={i} className="w-[292px] shrink-0 sm:w-[316px]">
@@ -283,7 +289,7 @@ export default function Browse() {
                 : 'Kitchens usually post after lunch and dinner service. Check back then.'}
             </EmptyState>
           </Container>
-        ) : sort === 'expiring' ? (
+        ) : order === 'expiring' ? (
           urgencyGroups.map((rail) => (
             <TicketRail
               key={rail.key}
@@ -293,42 +299,31 @@ export default function Browse() {
               tone={rail.tone}
               scroll
             >
-              <AnimatePresence mode="popLayout" initial={false}>
-                {rail.items.map((listing, idx) => (
-                  <RailTicket key={listing._id} listing={listing} now={now} index={idx} />
-                ))}
-              </AnimatePresence>
+              {rail.items.map((listing, idx) => (
+                <RailTicket key={listing._id} listing={listing} now={now} index={idx} />
+              ))}
             </TicketRail>
           ))
         ) : (
           <TicketRail
-            label={SORTS[sort]}
+            label={SORTS[order]}
             meta={`${items.length} listing${items.length === 1 ? '' : 's'} shown`}
             tone="fine"
             scroll={false}
           >
             <Container>
               <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  {items.map((listing, idx) => (
-                    <motion.div
-                      key={listing._id}
-                      layout
-                      initial={{ opacity: 0, y: -12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.14 } }}
-                      transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.28 }}
-                    >
-                      <Ticket
-                        listing={listing}
-                        now={now}
-                        headingLevel="h2"
-                        baseRotate={REST_ANGLES[idx % REST_ANGLES.length] * 0.7}
-                        className="h-full"
-                      />
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
+                {items.map((listing, idx) => (
+                  <div key={listing._id} style={travelStyle(listing._id)}>
+                    <Ticket
+                      listing={listing}
+                      now={now}
+                      headingLevel="h2"
+                      baseRotate={REST_ANGLES[idx % REST_ANGLES.length] * 0.7}
+                      className="h-full"
+                    />
+                  </div>
+                ))}
               </div>
             </Container>
           </TicketRail>
