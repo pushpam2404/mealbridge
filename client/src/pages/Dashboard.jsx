@@ -1,24 +1,28 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import clsx from 'clsx';
-import { ClipboardList, Mail, Pencil, Phone, Plus, Trash2 } from 'lucide-react';
+import { ClipboardList, Plus } from 'lucide-react';
 import { api } from '../lib/api';
-import { CATEGORIES, UNITS } from '../lib/constants';
-import { fmtNumber, fmtWindow, freshness, pickupCode } from '../lib/format';
+import { fmtNumber } from '../lib/format';
 import { useAsync } from '../hooks/useAsync';
 import { useListingActions } from '../hooks/useListingActions';
 import { useNow } from '../hooks/useNow';
 import { useAuth } from '../context/AuthContext';
-import { StatusStamp } from '../components/StatusStamp';
+import { TicketRail } from '../components/TicketRail';
+import { TicketSkeleton } from '../components/Ticket';
+import { PassTicket } from '../components/dashboard/PassTicket';
+import { HistoryLedger } from '../components/dashboard/HistoryLedger';
 import { ConfirmDialog } from '../components/Modal';
 import { Button, Container, EmptyState, ErrorState, Skeleton } from '../components/ui';
 import { useTitle } from '../hooks/useTitle';
 
+const REST_ANGLES = [-0.9, 0.6, -0.4, 0.8, -0.6, 0.4];
+
 const TABS = {
   donor: [
+    { key: 'active', label: 'Active pass', statuses: ['claimed', 'available'] },
+    { key: 'claimed', label: 'Hand over next', statuses: ['claimed'] },
     { key: 'open', label: 'Waiting for a claim', statuses: ['available'] },
-    { key: 'claimed', label: 'Being collected', statuses: ['claimed'] },
     { key: 'history', label: 'History', statuses: ['completed', 'expired', 'cancelled'] },
   ],
   receiver: [
@@ -27,271 +31,344 @@ const TABS = {
   ],
 };
 
-function ImpactLedger({ role }) {
+function ImpactLine({ role }) {
   const { data, loading } = useAsync(() => api.myStats(), []);
-  const items = data
-    ? [
-        { label: role === 'donor' ? 'Meals donated' : 'Meals collected', value: fmtNumber(data.impact.meals) },
-        { label: 'Food rescued', value: `${fmtNumber(data.impact.kg)} kg` },
-        { label: 'CO₂e avoided', value: `${fmtNumber(Math.round(data.impact.co2))} kg` },
-        { label: 'Completed pickups', value: fmtNumber(data.impact.pickups) },
-      ]
-    : [];
+
+  if (loading && !data) {
+    return <Skeleton className="mt-3 h-5 w-72 sm:w-96" />;
+  }
+  if (!data) {
+    return null;
+  }
+
+  const { meals, kg, co2, pickups } = data.impact;
+  const parts = [
+    { value: fmtNumber(meals), label: role === 'donor' ? 'meals donated' : 'meals collected' },
+    { value: `${fmtNumber(kg)} kg`, label: 'rescued' },
+    { value: `${fmtNumber(Math.round(co2))} kg`, label: 'CO₂e avoided' },
+    { value: fmtNumber(pickups), label: pickups === 1 ? 'pickup' : 'pickups' },
+  ];
+
   return (
-    <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
-      {loading
-        ? Array.from({ length: 4 }, (_, i) => (
-            <div key={i} className="bg-surface p-5">
-              <Skeleton className="h-4 w-24" />
-              <Skeleton className="mt-2 h-8 w-16" />
-            </div>
-          ))
-        : items.map((it) => (
-            <div key={it.label} className="bg-surface p-5">
-              <dt className="text-sm text-ink-soft">{it.label}</dt>
-              <dd className="display num mt-1 text-3xl">{it.value}</dd>
-            </div>
-          ))}
-    </dl>
+    <p className="num mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ground-soft sm:text-[0.95rem]">
+      {parts.map((part) => (
+        <span key={part.label} className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
+          <strong className="font-semibold text-ground-ink">{part.value}</strong>
+          <span>{part.label}</span>
+        </span>
+      ))}
+    </p>
   );
 }
 
-function ContactLine({ person }) {
-  if (!person?.email) { return null; }
+function PassTab({ active, onClick, id, count, children }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-      <span className="font-semibold">{person.organization || person.name}</span>
-      {person.phone && (
-        <a href={`tel:${person.phone.replaceAll(/\s/g, '')}`} className="inline-flex items-center gap-1 font-medium text-leaf hover:underline">
-          <Phone className="size-3.5" aria-hidden />
-          {person.phone}
-        </a>
+    <button
+      type="button"
+      role="tab"
+      id={id}
+      aria-selected={active}
+      aria-controls="tab-panel"
+      tabIndex={active ? 0 : -1}
+      onClick={onClick}
+      className={clsx(
+        'relative inline-flex h-9 shrink-0 items-center gap-2 rounded-md px-3.5 text-sm font-semibold whitespace-nowrap transition-colors',
+        active
+          ? 'text-on-lime'
+          : 'text-ground-soft ring-1 ring-inset ring-ground-line hover:bg-ground-alt hover:text-ground-ink',
       )}
-      <a href={`mailto:${person.email}`} className="inline-flex items-center gap-1 font-medium text-leaf hover:underline">
-        <Mail className="size-3.5" aria-hidden />
-        Email
-      </a>
-    </div>
+    >
+      {active && (
+        <motion.span
+          layoutId="dash-tab-pill"
+          className="absolute inset-0 rounded-md bg-lime"
+          transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.24 }}
+        />
+      )}
+      <span className="relative">{children}</span>
+      <span
+        className={clsx(
+          'num relative rounded-full px-1.5 py-0.5 text-xs leading-none font-semibold',
+          active ? 'bg-on-lime/15 text-on-lime' : 'bg-ground-alt text-ground-soft',
+        )}
+      >
+        {count}
+      </span>
+    </button>
   );
 }
 
-function Row({ listing, role, now, onAction }) {
-  const Category = CATEGORIES[listing.category];
-  const fresh = freshness(listing.expiresAt, now);
-  const { status } = listing;
+const clipVisibility = (idx) => {
+  if (idx === 0) {
+    return 'block';
+  }
+  if (idx === 1) {
+    return 'hidden sm:block';
+  }
+  if (idx === 2) {
+    return 'hidden lg:block';
+  }
+  return 'hidden';
+};
 
+function RailGrid({ items, role, now, onAction }) {
   return (
-    <motion.li
-      layout
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, x: -16, transition: { duration: 0.15 } }}
-      transition={{ type: 'spring', bounce: 0, visualDuration: 0.25 }}
-      className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center"
-    >
-      <div className="hidden size-11 shrink-0 place-items-center rounded-lg bg-surface-2 sm:grid">
-        <Category.icon className="size-5 text-ink-soft" aria-hidden />
+    <Container>
+      <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {items.map((listing, idx) => (
+            <PassTicket
+              key={listing._id}
+              listing={listing}
+              role={role}
+              now={now}
+              onAction={onAction}
+              baseRotate={REST_ANGLES[idx % REST_ANGLES.length]}
+              clipClass={clipVisibility(idx)}
+            />
+          ))}
+        </AnimatePresence>
       </div>
-      <div className="min-w-0 flex-1 space-y-1.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <Link to={`/listings/${listing._id}`} className="text-lg font-semibold hover:text-leaf">
-            {listing.title}
-          </Link>
-          <StatusStamp status={status} />
-        </div>
-        <p className="num text-sm text-ink-soft">
-          {fmtWindow(listing.pickupStart, listing.pickupEnd, new Date(now))}
-          <span aria-hidden> | </span>
-          {fmtNumber(listing.quantity)} {UNITS[listing.unit]}, feeds {fmtNumber(listing.estServings)}
-          {status === 'available' && fresh.urgency !== 'gone' && (
-            <span className={clsx('font-semibold', fresh.urgency === 'urgent' ? 'text-tomato' : fresh.urgency === 'soon' && 'text-amber')}>
-              <span aria-hidden> | </span>
-              {fresh.label}
-            </span>
-          )}
-        </p>
-        {status === 'claimed' && (
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <span className="num rounded-md bg-surface-2 px-2 py-0.5 font-mono text-sm font-medium text-ink ring-1 ring-line">
-              {pickupCode(listing._id)}
-            </span>
-            <ContactLine person={role === 'donor' ? listing.claimedBy : listing.donor} />
-          </div>
-        )}
-        {role === 'receiver' && status !== 'claimed' && listing.donor?.organization && (
-          <p className="text-sm text-ink-soft">From {listing.donor.organization}</p>
-        )}
-      </div>
-
-      <div className="flex shrink-0 flex-wrap gap-2">
-        {role === 'donor' && status === 'available' && (
-          <>
-            <Button to={`/listings/${listing._id}/edit`} variant="secondary" size="sm">
-              <Pencil className="size-4" aria-hidden />
-              Edit
-            </Button>
-            <Button variant="danger-ghost" size="sm" onClick={() => onAction('delete', listing)}>
-              <Trash2 className="size-4" aria-hidden />
-              Delete
-            </Button>
-          </>
-        )}
-        {status === 'claimed' && (
-          <Button size="sm" onClick={() => onAction('complete', listing)}>
-            {role === 'donor' ? 'Mark as picked up' : 'I’ve collected it'}
-          </Button>
-        )}
-        {role === 'receiver' && status === 'claimed' && (
-          <Button variant="danger-ghost" size="sm" onClick={() => onAction('unclaim', listing)}>
-            Release
-          </Button>
-        )}
-        {role === 'donor' && ['expired', 'cancelled'].includes(status) && (
-          <Button variant="ghost" size="sm" onClick={() => onAction('delete', listing)}>
-            <Trash2 className="size-4" aria-hidden />
-            Remove
-          </Button>
-        )}
-      </div>
-    </motion.li>
+    </Container>
   );
 }
 
 export default function Dashboard() {
   const { user } = useAuth();
-  useTitle(user.role === 'donor' ? 'My listings' : 'My pickups');
+  const isDonor = user.role === 'donor';
+  useTitle(isDonor ? 'My listings' : 'My pickups');
   const now = useNow();
   const tabs = TABS[user.role];
   const [tab, setTab] = useState(tabs[0].key);
 
-  // Arrow keys move between tabs, as the tab pattern expects.
+  const { data, loading, error, reload, setData } = useAsync(() => api.myListings(), []);
+  const { pending, action, request, dialogProps } = useListingActions({
+    onSuccess: (type, listing) =>
+      type === 'delete'
+        ? setData((d) => ({ items: d.items.filter((l) => l._id !== listing._id) }))
+        : reload(),
+    onError: () => reload(),
+  });
+
   const onTabKey = (e) => {
     const i = tabs.findIndex((t) => t.key === tab);
     const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-    if (next === undefined) { return; }
+    if (next === undefined) {
+      return;
+    }
     e.preventDefault();
     const target = tabs[(next + tabs.length) % tabs.length];
     setTab(target.key);
     document.getElementById(`tab-${target.key}`)?.focus();
   };
-  const { data, loading, error, reload, setData } = useAsync(() => api.myListings(), []);
-  const { pending, action, request, dialogProps } = useListingActions({
-    onSuccess: (type, listing) =>
-      type === 'delete' ? setData((d) => ({ items: d.items.filter((l) => l._id !== listing._id) })) : reload(),
-    onError: () => reload(),
-  });
 
-  const groups = useMemo(() => {
+  const buckets = useMemo(() => {
     const items = data?.items ?? [];
-    return Object.fromEntries(tabs.map((t) => [t.key, items.filter((l) => t.statuses.includes(l.status))]));
-  }, [data, tabs]);
+    const claimed = items
+      .filter((l) => l.status === 'claimed')
+      .sort((a, b) => new Date(a.pickupStart) - new Date(b.pickupStart));
+    const available = items
+      .filter((l) => l.status === 'available')
+      .sort((a, b) => new Date(a.expiresAt) - new Date(b.expiresAt));
+    const history = items
+      .filter((l) => ['completed', 'expired', 'cancelled'].includes(l.status))
+      .sort((a, b) => new Date(b.updatedAt ?? b.createdAt) - new Date(a.updatedAt ?? a.createdAt));
+    return {
+      claimed,
+      open: available,
+      active: [...claimed, ...available],
+      history,
+    };
+  }, [data]);
 
-  const current = groups[tab] ?? [];
-  const isDonor = user.role === 'donor';
+  const activeItems = buckets[tab] ?? [];
 
-  return (
-    <Container className="py-10 sm:py-14">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="display text-4xl sm:text-5xl">{user.organization || user.name}</h1>
-          <p className="mt-2 text-ink-soft">
-            {[isDonor ? 'Your listings' : 'Your pickups', user.city].filter(Boolean).join(' · ')}
-          </p>
-        </div>
-        {isDonor ? (
-          <Button to="/listings/new" size="lg">
-            <Plus className="size-5" aria-hidden />
-            Post surplus food
-          </Button>
-        ) : (
-          <Button to="/browse" size="lg">
-            Find food to collect
-          </Button>
-        )}
-      </div>
-
-      <ImpactLedger role={user.role} />
-
-      <div className="mt-12 flex border-b border-line sm:gap-1" role="tablist" aria-label={isDonor ? 'Your listings' : 'Your pickups'} onKeyDown={onTabKey}>
-        {tabs.map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            role="tab"
-            id={`tab-${t.key}`}
-            aria-selected={tab === t.key}
-            aria-controls="tab-panel"
-            tabIndex={tab === t.key ? 0 : -1}
-            onClick={() => setTab(t.key)}
-            className={clsx(
-              'relative flex min-h-12 flex-1 items-center justify-center gap-1.5 px-1.5 py-2 text-center text-sm leading-tight font-semibold transition-colors sm:flex-none sm:gap-2 sm:px-4 sm:text-base sm:whitespace-nowrap',
-              tab === t.key ? 'text-ink' : 'text-ink-soft hover:text-ink',
-            )}
-          >
-            {t.label}
-            <span className="num rounded-full bg-surface-2 px-2 text-xs font-medium text-ink-soft">{groups[t.key]?.length ?? 0}</span>
-            {tab === t.key && (
-              <motion.span layoutId="dash-tab" className="absolute inset-x-0 -bottom-px h-0.5 bg-leaf" transition={{ type: 'spring', bounce: 0.2, visualDuration: 0.3 }} />
-            )}
-          </button>
-        ))}
-      </div>
-
-      <div id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-6">
-        {error ? (
+  const renderPanel = () => {
+    if (error) {
+      return (
+        <Container>
           <ErrorState error={error} onRetry={reload} />
-        ) : loading && !data ? (
-          <div className="space-y-3">
-            {Array.from({ length: 3 }, (_, i) => (
-              <Skeleton key={i} className="h-24 w-full" />
-            ))}
-          </div>
-        ) : current.length === 0 ? (
+        </Container>
+      );
+    }
+
+    if (loading && !data) {
+      return (
+        <TicketRail label="Loading your pass" tone="default" scroll={false}>
+          <Container>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 3 }, (_, i) => (
+                <TicketSkeleton key={i} height={290} />
+              ))}
+            </div>
+          </Container>
+        </TicketRail>
+      );
+    }
+
+    if (activeItems.length === 0) {
+      return (
+        <Container className="py-4">
           <EmptyState
             icon={ClipboardList}
             title={
               isDonor
-                ? tab === 'open'
-                  ? 'Nothing on the board from you'
+                ? tab === 'history'
+                  ? 'No past listings yet'
                   : tab === 'claimed'
                     ? 'No pickups in progress'
-                    : 'No past listings yet'
+                    : 'Nothing on your pass right now'
                 : tab === 'claimed'
                   ? 'No pickups to collect'
                   : 'No collections yet'
             }
             action={
               isDonor ? (
-                tab === 'open' && <Button to="/listings/new">Post surplus food</Button>
+                tab !== 'history' && (
+                  <Button variant="lime" to="/listings/new">
+                    Post surplus food
+                  </Button>
+                )
               ) : (
-                <Button to="/browse">Browse open listings</Button>
+                <Button variant="lime" to="/browse">
+                  Browse open listings
+                </Button>
               )
             }
           >
             {isDonor
-              ? tab === 'open'
-                ? 'Post what’s left after service and it appears on the live board straight away.'
-                : 'Listings show up here once an NGO claims them.'
-              : 'Claim a listing from the board and it will show up here with the donor’s contact details.'}
+              ? tab === 'history'
+                ? 'Completed, expired and cancelled listings are kept here for reference.'
+                : tab === 'claimed'
+                  ? 'Listings move to the front rail with a pickup code once an NGO claims them.'
+                  : 'Post what’s left after service and it appears on the live board straight away.'
+              : tab === 'claimed'
+                ? 'Claim a listing from the board and it will hang here with its pickup code and kitchen contact.'
+                : 'Completed pickups will be logged here once both sides confirm collection.'}
           </EmptyState>
-        ) : (
-          <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
-            <AnimatePresence initial={false} mode="popLayout">
-              {current.map((l) => (
-                <Row key={l._id} listing={l} role={user.role} now={now} onAction={request} />
+        </Container>
+      );
+    }
+
+    if (tab === 'history') {
+      return (
+        <Container>
+          <HistoryLedger items={activeItems} role={user.role} now={now} onAction={request} />
+        </Container>
+      );
+    }
+
+    if (tab === 'active' && isDonor) {
+      return (
+        <div className="space-y-8">
+          {buckets.claimed.length > 0 && (
+            <TicketRail
+              id="rail-handover"
+              label="Hand over next"
+              meta={`${buckets.claimed.length} claimed ticket${buckets.claimed.length === 1 ? '' : 's'} · check the pickup code`}
+              tone="soon"
+              scroll={false}
+            >
+              <RailGrid items={buckets.claimed} role={user.role} now={now} onAction={request} />
+            </TicketRail>
+          )}
+          {buckets.open.length > 0 && (
+            <TicketRail
+              id="rail-waiting"
+              label="Waiting for a claim"
+              meta={`${buckets.open.length} live listing${buckets.open.length === 1 ? '' : 's'} · soonest expiring first`}
+              tone="fine"
+              scroll={false}
+            >
+              <RailGrid items={buckets.open} role={user.role} now={now} onAction={request} />
+            </TicketRail>
+          )}
+        </div>
+      );
+    }
+
+    const railMeta =
+      tab === 'claimed'
+        ? {
+            label: isDonor ? 'Hand over next' : 'To collect now',
+            meta: `${buckets.claimed.length} ticket${buckets.claimed.length === 1 ? '' : 's'} · show or confirm the 6-character code`,
+            tone: 'soon',
+          }
+        : {
+            label: 'Waiting for a claim',
+            meta: `${buckets.open.length} live listing${buckets.open.length === 1 ? '' : 's'} · soonest expiring first`,
+            tone: 'fine',
+          };
+
+    return (
+      <TicketRail label={railMeta.label} meta={railMeta.meta} tone={railMeta.tone} scroll={false}>
+        <RailGrid items={activeItems} role={user.role} now={now} onAction={request} />
+      </TicketRail>
+    );
+  };
+
+  return (
+    <div className="pb-16">
+      <div className="pt-8 pb-6 sm:pt-11 sm:pb-7">
+        <Container className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="display text-[clamp(2.5rem,5.5vw,4rem)] text-ground-ink">
+              {user.organization || user.name}
+            </h1>
+            <p className="mt-1.5 text-sm font-medium text-ground-soft">
+              {[isDonor ? 'Kitchen pass' : 'Pickup pass', user.city].filter(Boolean).join(' · ')}
+            </p>
+            <ImpactLine role={user.role} />
+          </div>
+          {isDonor ? (
+            <Button to="/listings/new" variant="lime" size="lg" className="self-start sm:self-auto">
+              <Plus className="size-5" aria-hidden />
+              Post surplus food
+            </Button>
+          ) : (
+            <Button to="/browse" variant="lime" size="lg" className="self-start sm:self-auto">
+              Find food to collect
+            </Button>
+          )}
+        </Container>
+      </div>
+
+      <div className="border-y border-ground-line bg-ground-deep/80">
+        <Container className="py-3">
+          <LayoutGroup id="dash-tabs">
+            <div
+              className="rail-scroll flex items-center gap-2 overflow-x-auto pb-0.5"
+              role="tablist"
+              aria-label={isDonor ? 'Your listings' : 'Your pickups'}
+              onKeyDown={onTabKey}
+            >
+              {tabs.map((t) => (
+                <PassTab
+                  key={t.key}
+                  id={`tab-${t.key}`}
+                  active={tab === t.key}
+                  count={buckets[t.key]?.length ?? 0}
+                  onClick={() => setTab(t.key)}
+                >
+                  {t.label}
+                </PassTab>
               ))}
-            </AnimatePresence>
-          </ul>
-        )}
+            </div>
+          </LayoutGroup>
+        </Container>
+      </div>
+
+      <div id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-9">
+        {renderPanel()}
       </div>
 
       <ConfirmDialog {...dialogProps}>
         {pending && (
           <>
-            <strong className="text-ink">{pending.listing.title}</strong>. {action.body}
+            <strong className="text-ticket-ink">{pending.listing.title}</strong>. {action.body}
           </>
         )}
       </ConfirmDialog>
-    </Container>
+    </div>
   );
 }
