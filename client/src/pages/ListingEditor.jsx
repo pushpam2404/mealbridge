@@ -6,8 +6,10 @@ import { ArrowLeft, Clock3 } from 'lucide-react';
 import { api } from '../lib/api';
 import { ALLERGENS, CATEGORIES, FOOD_TYPES, UNITS } from '../lib/constants';
 import { toLocalInput } from '../lib/format';
+import { useNow } from '../hooks/useNow';
 import { useAuth } from '../context/AuthContext';
 import { FoodMark } from '../components/FoodMark';
+import { LiveTicket, TicketDock } from '../components/listing/LiveTicket';
 import { Button, Container, EmptyState, Field, Skeleton } from '../components/ui';
 import { useTitle } from '../hooks/useTitle';
 
@@ -98,12 +100,10 @@ const FIELD_ORDER = ['title', 'category', 'foodType', 'quantity', 'estServings',
 
 function Section({ title, hint, children }) {
   return (
-    <fieldset className="grid gap-x-8 gap-y-5 border-t border-line py-8 first:border-t-0 first:pt-0 md:grid-cols-[14rem_1fr]">
-      <div>
-        <legend className="text-lg font-semibold">{title}</legend>
-        {hint && <p className="mt-1 text-sm text-ink-soft">{hint}</p>}
-      </div>
-      <div className="grid gap-5">{children}</div>
+    <fieldset className="px-5 py-7 sm:px-8">
+      <legend className="display-mid float-left w-full text-3xl">{title}</legend>
+      {hint && <p className="clear-both pt-1 text-sm text-ticket-soft">{hint}</p>}
+      <div className="clear-both grid gap-5 pt-5">{children}</div>
     </fieldset>
   );
 }
@@ -141,6 +141,7 @@ export default function ListingEditor() {
   useTitle(editing ? 'Edit listing' : 'Post surplus food');
   const { user } = useAuth();
   const navigate = useNavigate();
+  const now = useNow();
   const formRef = useRef(null);
 
   const [values, setValues] = useState(() => blank(user));
@@ -232,7 +233,7 @@ export default function ListingEditor() {
       <Container className="max-w-3xl py-12">
         <EmptyState
           title={status ? `This listing is ${status === 'completed' ? 'already picked up' : status}` : 'You can’t edit this listing'}
-          action={<Button to="/dashboard">Back to my listings</Button>}
+          action={<Button variant="lime" to="/dashboard">Back to my listings</Button>}
         >
           {status ? 'Only listings that are still waiting for a claim can be edited.' : 'It doesn’t exist or belongs to another kitchen.'}
         </EmptyState>
@@ -240,20 +241,32 @@ export default function ListingEditor() {
     );
   }
 
-  return (
-    <Container className="max-w-4xl py-8 sm:py-12">
-      <Link to={editing ? `/listings/${id}` : '/dashboard'} className="inline-flex items-center gap-1.5 rounded-lg py-2 text-sm font-semibold text-ink-soft hover:text-ink">
-        <ArrowLeft className="size-4" aria-hidden />
-        {editing ? 'Back to listing' : 'My listings'}
-      </Link>
-      <h1 className="display mt-3 text-4xl sm:text-5xl">{editing ? 'Edit listing' : 'Post surplus food'}</h1>
-      <p className="mt-2 max-w-xl text-ink-soft">
-        {editing
-          ? 'Changes show up on the board straight away.'
-          : 'It goes on the live board as soon as you post it. NGOs nearby see the soonest-expiring food first.'}
-      </p>
+  const ticket = { values, organization: user.organization, now };
 
-      <form ref={formRef} onSubmit={(e) => void submit(e)} noValidate className="ticket mt-8 p-6 sm:p-8">
+  return (
+    <div className="pb-10 max-lg:pb-0">
+      <Container className="pt-5 pb-6">
+        <Link to={editing ? `/listings/${id}` : '/dashboard'} className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-semibold text-ground-soft hover:text-ground-ink">
+          <ArrowLeft className="size-4" aria-hidden />
+          {editing ? 'Back to listing' : 'My listings'}
+        </Link>
+        <h1 className="display mt-2 text-[clamp(2.6rem,6vw,4.25rem)] text-ground-ink">{editing ? 'Edit listing' : 'Post surplus food'}</h1>
+        <p className="mt-2 max-w-xl text-ground-soft">
+          {editing
+            ? 'Changes show up on the board straight away.'
+            : 'It goes on the live board as soon as you post it. NGOs nearby see the soonest-expiring food first.'}
+        </p>
+      </Container>
+      <div className="steel-rail z-20 lg:sticky! lg:top-16" aria-hidden />
+
+      <Container>
+        <div className="items-start gap-12 pt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <form
+            ref={formRef}
+            onSubmit={(e) => void submit(e)}
+            noValidate
+            className="ticket [&_input]:scroll-mb-28 [&_select]:scroll-mb-28 [&_textarea]:scroll-mb-28"
+          >
         <Section title="What’s the food?" hint="A clear title helps NGOs decide quickly.">
           <Field label="Title" required error={shown('title')}>
             {(a) => <input {...a} name="title" className="field" maxLength={100} placeholder="e.g. Veg biryani, 3 hotel pans" {...bind('title')} />}
@@ -315,6 +328,8 @@ export default function ListingEditor() {
           </div>
         </Section>
 
+        <div className="ticket-tear" aria-hidden />
+
         <Section title="How much is there?" hint="A rough count is fine. It drives the meals-saved total.">
           <div className="grid grid-cols-[1fr_8rem] gap-3">
             <Field label="Quantity" required error={shown('quantity')}>
@@ -336,6 +351,8 @@ export default function ListingEditor() {
             {(a) => <input {...a} name="estServings" type="number" inputMode="numeric" min="1" step="1" className="field num" {...bind('estServings')} />}
           </Field>
         </Section>
+
+        <div className="ticket-tear" aria-hidden />
 
         <Section title="When and where?" hint="The listing comes off the board automatically after its best-before time.">
           <div className="flex flex-wrap gap-2">
@@ -373,7 +390,7 @@ export default function ListingEditor() {
           </Field>
         </Section>
 
-        <div className="flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-3 border-t border-line px-5 py-6 sm:flex-row sm:justify-end sm:px-8">
           <Button variant="secondary" to={editing ? `/listings/${id}` : '/dashboard'}>
             Discard
           </Button>
@@ -381,7 +398,16 @@ export default function ListingEditor() {
             {editing ? 'Save changes' : 'Post listing'}
           </Button>
         </div>
-      </form>
-    </Container>
+          </form>
+          <aside className="relative -mt-4 pt-1 max-lg:hidden lg:sticky lg:top-[5.25rem] lg:-mx-6 lg:max-h-[calc(100dvh-5.25rem)] lg:overflow-y-auto lg:px-6 lg:pb-12" aria-label="Ticket preview">
+            <span className="rail-clip absolute top-0 left-1/2 z-20 block -translate-x-1/2" aria-hidden />
+            <div className="pt-1">
+              <LiveTicket {...ticket} />
+            </div>
+          </aside>
+        </div>
+        <TicketDock {...ticket} />
+      </Container>
+    </div>
   );
 }
