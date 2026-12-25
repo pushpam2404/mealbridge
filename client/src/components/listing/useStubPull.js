@@ -51,6 +51,7 @@ export function useStubPull({ onBreak }) {
     onPointerDown: (e) => {
       if (!e.isPrimary || e.button !== 0) { return; }
       e.currentTarget.setPointerCapture(e.pointerId);
+      for (const value of [pull, x, y, rotate]) { value.stop(); }
       drag.current = { start: e.clientX, broke: false };
     },
     onPointerMove: (e) => {

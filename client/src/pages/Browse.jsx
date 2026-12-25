@@ -67,10 +67,10 @@ function RailTicket({ listing, now, index }) {
   );
 }
 
-function countLine({ total, sort }, { all, filtered, city }) {
+function countLine({ total, sort, filtered, city }, all) {
   const order = `sorted by ${SORTS[sort].toLowerCase()}`;
   const where = city ? ` in ${city}` : '';
-  if (filtered && all >= total) {
+  if (filtered && all > total) {
     const aside = `${all - total} set aside.`;
     return total === 0
       ? `No open listings match these filters. ${aside}`
@@ -118,7 +118,7 @@ export default function Browse() {
   const { data: cityData } = useAsync(() => api.cities(), []);
   const { data: everything } = useAsync(() => api.listings({ limit: 1 }), []);
   const { data, loading, error, reload } = useAsync(
-    () => api.listings({ q, category, foodType, city, sort, page, limit: 12 }).then((result) => ({ ...result, sort })),
+    () => api.listings({ q, category, foodType, city, sort, page, limit: 12 }).then((result) => ({ ...result, sort, city, filtered: Boolean(q || category || foodType || city) })),
     [q, category, foodType, city, sort, page],
   );
   const view = useTravel(data);
@@ -151,7 +151,7 @@ export default function Browse() {
               Food waiting for pickup
             </h1>
             <p className="mt-2 text-base text-ground-soft" aria-live="polite">
-              {view ? countLine(view, { all: everything?.total, filtered, city }) : 'Loading open listings…'}
+              {view ? countLine(view, everything?.total) : 'Loading open listings…'}
             </p>
           </div>
           {filtered && (

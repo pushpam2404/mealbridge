@@ -43,6 +43,7 @@ export function useRailThrow() {
     glide.current = [];
     if (!scroller.current) { return; }
     scroller.current.style.scrollSnapType = '';
+    offset(0);
   };
 
   const release = () => {
@@ -85,6 +86,11 @@ export function useRailThrow() {
     onPointerMove: (e) => {
       const held = drag.current;
       if (!held) { return; }
+      // The button came up somewhere else, before the pointer was ever captured.
+      if (!(e.buttons & 1)) {
+        drag.current = null;
+        return;
+      }
       const dx = e.clientX - held.from;
       const el = e.currentTarget;
       if (!dragged.current) {
@@ -104,11 +110,18 @@ export function useRailThrow() {
       offset(held.over);
       if (limit() <= 0 && !reduced) { lean.set(clamp(held.velocity / 400, -3, 3)); }
     },
-    onPointerUp: (e) => {
-      release(e);
+    onPointerUp: () => {
+      release();
+      lean.set(0);
+      // The click that ends a drag fires before this; a later Enter on a ticket must not be swallowed.
+      setTimeout(() => {
+        dragged.current = false;
+      });
+    },
+    onPointerCancel: () => {
+      release();
       lean.set(0);
     },
-    onPointerCancel: release,
     onClickCapture: (e) => {
       if (!dragged.current) { return; }
       dragged.current = false;
