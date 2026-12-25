@@ -235,7 +235,7 @@ Every push to `main` redeploys automatically.
 npm test
 ```
 
-There are 43 tests. The API tests run the real Express app against an in-memory MongoDB and cover registration and login, validation errors, duplicate emails, ownership rules, the claim, complete and release lifecycle, two simultaneous claims (only one wins), lazy expiry of stale listings, private contact details, partial updates that must not wipe other fields, forged and expired tokens, the cookie session (httpOnly flag, cross-site writes refused, logout), operator objects in login bodies, oversized bodies, impact statistics and demo mode. Smaller unit tests cover the impact maths and the client's date and freshness formatting. One test checks that the inline theme script in `client/index.html` still matches the hash allowed by the Content-Security-Policy in `vercel.json`.
+There are 46 tests. The API tests run the real Express app against an in-memory MongoDB and cover registration and login, validation errors, duplicate emails, ownership rules, the claim, complete and release lifecycle, two simultaneous claims (only one wins), lazy expiry of stale listings, private contact details, partial updates that must not wipe other fields, forged and expired tokens, the cookie session (httpOnly flag, cross-site writes refused, logout), operator objects in login bodies, oversized bodies, impact statistics and demo mode. Smaller unit tests cover the impact maths and the client's date and freshness formatting. One test checks that the inline theme script in `client/index.html` still matches the hash allowed by the Content-Security-Policy in `vercel.json`.
 
 GitHub Actions runs lint, the tests and the production build on every push and pull request (`.github/workflows/ci.yml`).
 

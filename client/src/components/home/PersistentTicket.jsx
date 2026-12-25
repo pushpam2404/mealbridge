@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { motion, useMotionValueEvent, useTransform } from 'motion/react';
 import { ArrowRight, CheckCircle2, MapPin, Store, Timer } from 'lucide-react';
 import { CATEGORIES, UNITS } from '../../lib/constants';
-import { fmtDayInline, fmtNumber, fmtTime, pickupCode } from '../../lib/format';
+import { fmtDayInline, fmtNumber, fmtTime, freshness, pickupCode } from '../../lib/format';
 import { FoodMark } from '../FoodMark';
 import { Fibres } from '../stub/Fibres';
 import { BREAK, HUNG, peel } from '../stub/tear';
@@ -19,6 +19,7 @@ import '../stub/torn.css';
 export function PersistentTicket({ listing, now, progress, compact = false }) {
   const Category = CATEGORIES[listing.category] ?? CATEGORIES.cooked;
   const code = pickupCode(listing._id) || 'MB4201';
+  const timeLeft = freshness(listing.expiresAt, now).label;
   const neighbourhood = listing.pickupAddress
     ? `${listing.pickupAddress.split(',').at(-1).trim()}${listing.city ? `, ${listing.city}` : ''}`
     : listing.city || 'Pune';
@@ -168,7 +169,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
 
             <span className="relative z-10 flex h-5 items-center text-right whitespace-nowrap">
               <motion.span className="text-white" style={{ opacity: urgentTextOpacity }}>
-                {listing.isExample ? 'Demo ticket' : 'Expiring soon'}
+                {listing.isExample ? 'Demo ticket' : 'Expiring first'}
               </motion.span>
               <motion.span className="absolute right-0 text-ticket-soft" style={{ opacity: openTextOpacity }}>
                 Open
@@ -321,14 +322,14 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
                   style={{ opacity: calmTimeOpacity }}
                 >
                   <Timer className={compact ? 'size-4 shrink-0' : 'size-5 shrink-0'} />
-                  <span className="num">Best before 10:30 pm, 4 h 10 min left</span>
+                  <span className="num">Best before {fmtTime(listing.expiresAt)}, {timeLeft}</span>
                 </motion.p>
                 <motion.p
                   className="absolute inset-x-0 top-2 flex items-center gap-2 text-tomato"
                   style={{ opacity: urgentTimeOpacity }}
                 >
                   <Timer className={compact ? 'size-4 shrink-0' : 'size-5 shrink-0'} />
-                  <span className="num">Best before {fmtTime(listing.expiresAt)}, 42 min left</span>
+                  <span className="num">Best before {fmtTime(listing.expiresAt)}, {timeLeft}</span>
                 </motion.p>
               </div>
             </div>
@@ -345,6 +346,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
 export function StaticTicketCard({ listing, now, state = 'available', clipClass = 'block' }) {
   const Category = CATEGORIES[listing.category] ?? CATEGORIES.cooked;
   const code = pickupCode(listing._id) || 'MB4201';
+  const timeLeft = freshness(listing.expiresAt, now).label;
   const bandClass =
     state === 'urgent'
       ? 'bg-tomato text-white'
@@ -370,7 +372,7 @@ export function StaticTicketCard({ listing, now, state = 'available', clipClass 
           </span>
           <span>
             {state === 'urgent'
-              ? '42 min left'
+              ? timeLeft
               : state === 'claimed'
                 ? 'Claimed'
                 : state === 'collected'
@@ -410,7 +412,7 @@ export function StaticTicketCard({ listing, now, state = 'available', clipClass 
                 }`}
               >
                 <Timer className="size-4" aria-hidden />
-                {state === 'urgent' ? '42 min left' : `Best before ${fmtTime(listing.expiresAt)}`}
+                {state === 'urgent' ? timeLeft : `Best before ${fmtTime(listing.expiresAt)}`}
               </p>
             </div>
           </>
