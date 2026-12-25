@@ -267,9 +267,9 @@ export default function ListingEditor() {
             ref={formRef}
             onSubmit={(e) => void submit(e)}
             noValidate
-            className="ticket xl:grid xl:grid-cols-2 xl:items-start min-[2100px]:grid-cols-3 [&_input]:scroll-mb-28 [&_select]:scroll-mb-28 [&_textarea]:scroll-mb-28"
+            className="ticket xl:grid xl:grid-cols-2 xl:items-start min-[131rem]:grid-cols-3 [&_input]:scroll-mb-28 [&_select]:scroll-mb-28 [&_textarea]:scroll-mb-28"
           >
-        <Section className="xl:row-span-2 min-[2100px]:row-span-1" title="What’s the food?" hint="A clear title helps NGOs decide quickly.">
+        <Section className="xl:row-span-2 min-[131rem]:row-span-1" title="What’s the food?" hint="A clear title helps NGOs decide quickly.">
           <Field label="Title" required error={shown('title')}>
             {(a) => <input {...a} name="title" className="field" maxLength={100} placeholder="e.g. Veg biryani, 3 hotel pans" {...bind('title')} />}
           </Field>

@@ -51,7 +51,7 @@ function HeroHeader({ stats, user }) {
 // Each stage owns a distinct placement in the frame so no two stages share the same layout
 const STAGE_SLOTS = {
   posted: 'right-10 top-[210px] w-[420px] text-left',
-  rail: 'right-10 bottom-24 w-[440px] text-left',
+  rail: 'right-10 bottom-60 w-[440px] text-left',
   claimed: 'right-10 top-[240px] w-[400px] text-left',
   shelter: 'left-10 right-10 top-[56px] flex items-end justify-between gap-10 text-left',
   collected: 'left-10 top-[240px] w-[460px] text-left',

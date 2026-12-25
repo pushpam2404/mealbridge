@@ -3,7 +3,8 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ticketLife } from '../../lib/format';
 
 const BAND = { urgent: 'bg-tomato-bright', soon: 'bg-amber-bright', gone: 'bg-ground-line' };
-const ENOUGH = 36; // silhouettes needed to still cover a 2560px screen after sliding
+const PITCH = 108; // one silhouette plus its gap, in px
+const COVER = 3000; // px that must stay filled while one period slides past
 
 /**
  * A second pass rail further back: one blank ticket per open listing, as long as that food has left,
@@ -12,10 +13,12 @@ const ENOUGH = 36; // silhouettes needed to still cover a 2560px screen after sl
 export function BackRail({ listings, now, className }) {
   const reduced = useReducedMotion();
   const { scrollY } = useScroll();
-  const x = useTransform(scrollY, (y) => (reduced ? 0 : -(y * 0.16) % 900));
+  // Wraps exactly where the row repeats, so the jump back can't be seen
+  const period = listings.length * PITCH;
+  const x = useTransform(scrollY, (y) => (reduced || !period ? 0 : -((y * 0.16) % period)));
   if (!listings.length) { return null; }
 
-  const row = Array.from({ length: Math.ceil(ENOUGH / listings.length) }, () => listings).flat();
+  const row = Array.from({ length: Math.ceil(COVER / period) + 1 }, () => listings).flat();
 
   return (
     <div className={clsx('pointer-events-none overflow-hidden', className)} aria-hidden>

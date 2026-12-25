@@ -200,7 +200,7 @@ export default function Dashboard() {
       return (
         <Container className="py-4">
           <EmptyState
-            beside={buckets.history.length === 0 && <OpenTickets />}
+            beside={<OpenTickets />}
             icon={ClipboardList}
             title={
               isDonor
@@ -247,7 +247,7 @@ export default function Dashboard() {
 
     if (tab === 'active' && isDonor) {
       return (
-        <div className="space-y-8 2xl:flex 2xl:flex-wrap 2xl:items-start 2xl:gap-y-8 2xl:space-y-0">
+        <div className="space-y-8 xl:flex xl:flex-wrap xl:items-start xl:gap-y-8 xl:space-y-0">
           {buckets.claimed.length > 0 && (
             <TicketRail
               id="rail-handover"
@@ -289,10 +289,29 @@ export default function Dashboard() {
             tone: 'fine',
           };
 
-    return (
-      <TicketRail label={railMeta.label} meta={railMeta.meta} tone={railMeta.tone} scroll={false}>
+    const mine = (
+      <TicketRail
+        label={railMeta.label}
+        meta={railMeta.meta}
+        tone={railMeta.tone}
+        scroll={false}
+        style={share(activeItems)}
+      >
         <RailGrid items={activeItems} role={user.role} now={now} onAction={request} />
       </TicketRail>
+    );
+    if (isDonor || tab !== 'claimed') { return mine; }
+
+    // A collector's few pickups share the row with what they could claim next
+    return (
+      <div className="space-y-8 xl:flex xl:items-start xl:space-y-0">
+        {mine}
+        <TicketRail label="Open to claim" tone="fine" style={{ flexGrow: 3, flexBasis: '19rem' }}>
+          <Container>
+            <OpenTickets />
+          </Container>
+        </TicketRail>
+      </div>
     );
   };
 
@@ -350,13 +369,6 @@ export default function Dashboard() {
       <div className={clsx('mt-9', aside && 'xl:grid xl:grid-cols-[minmax(0,1fr)_24rem] xl:items-start')}>
         <div id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="min-w-0">
           {renderPanel()}
-          {!isDonor && tab === 'claimed' && !error && activeItems.length > 0 && (
-            <TicketRail label="Open to claim" tone="fine" className="mt-6">
-              <Container>
-                <OpenTickets />
-              </Container>
-            </TicketRail>
-          )}
         </div>
         {aside && (
           <aside className="hidden pr-10 pl-4 xl:block" aria-label="Recent history">
