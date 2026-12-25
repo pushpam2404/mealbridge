@@ -13,7 +13,9 @@ tiffin.save(ART / "tiffin.webp", quality=84, method=6)
 
 for name, width in (("crate", 1120), ("empty-crate", 560)):
     picture = Image.open(HERE / "out" / f"{name}.png")
-    picture = picture.crop(picture.getchannel("A").point(lambda a: 255 * (a > 2)).getbbox())
+    # The faintest 1% of the shadow fades to nothing, so the crop leaves no straight edge.
+    picture.putalpha(picture.getchannel("A").point(lambda a: max(0, a - 3) * 255 // 252))
+    picture = picture.crop(picture.getchannel("A").getbbox())
     picture = picture.resize((width, round(picture.height * width / picture.width)), Image.LANCZOS)
     picture.save(ART / f"{name}.avif", quality=62, speed=3)
     picture.save(ART / f"{name}.webp", quality=80, method=6)
