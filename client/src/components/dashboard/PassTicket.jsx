@@ -140,7 +140,7 @@ export function PassTicket({ listing, role, now, onAction, baseRotate = 0, clipC
             <Category.icon className="size-3.5 shrink-0" aria-hidden />
             <span className="truncate">{Category.label}</span>
           </span>
-          <StatusStamp status={listing.status} />
+          {listing.status !== 'available' && <StatusStamp status={listing.status} />}
         </div>
 
         <div className="flex flex-1 flex-col gap-2.5 px-4 pt-4 pb-3.5">

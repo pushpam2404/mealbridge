@@ -244,7 +244,7 @@ export default function Dashboard() {
                   : 'Post what’s left after service and it appears on the live board straight away.'
               : tab === 'claimed'
                 ? 'Claim a listing from the board and it will hang here with its pickup code and kitchen contact.'
-                : 'Completed pickups will be logged here once both sides confirm collection.'}
+                : 'Completed pickups will be logged here once either side confirms collection.'}
           </EmptyState>
         </Container>
       );
@@ -316,7 +316,7 @@ export default function Dashboard() {
               {user.organization || user.name}
             </h1>
             <p className="mt-1.5 text-sm font-medium text-ground-soft">
-              {[isDonor ? 'Kitchen pass' : 'Pickup pass', user.city].filter(Boolean).join(' · ')}
+              {user.city}
             </p>
             <ImpactLine role={user.role} />
           </div>

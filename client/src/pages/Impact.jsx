@@ -32,7 +32,6 @@ function ImpactReceipt({ data, loading }) {
       <div className="ticket ticket-serrated overflow-hidden text-ticket-ink">
         <div className="flex items-center justify-between gap-2 bg-ticket-2 px-5 py-2.5 text-xs font-semibold text-ticket-soft">
           <span>Confirmed totals</span>
-          <span>Live ledger</span>
         </div>
 
         <div className="px-5 py-5">
@@ -129,11 +128,11 @@ export default function Impact() {
       <div className="pt-8 pb-7 sm:pt-11 sm:pb-9">
         <Container>
           <h1 className="display max-w-3xl text-[clamp(2.6rem,6vw,4.5rem)] text-ground-ink">
-            {data ? `${fmtNumber(data.totals.meals)} meals rescued and counting` : 'Impact report'}
+            {data ? `${fmtNumber(data.totals.meals)} meals rescued` : 'Impact report'}
           </h1>
           <p className="mt-3 max-w-2xl text-base text-ground-soft sm:text-lg">
-            Only pickups that both sides have confirmed are counted. Food that expired or was
-            cancelled is left out.
+            A pickup counts once the donor or the collector confirms it. Food that expired or was
+            cancelled is left out. This demo&rsquo;s figures include sample pickups.
           </p>
         </Container>
       </div>

@@ -84,7 +84,7 @@ export function WeeklyMealsChart({ weekly, tokens }) {
     <figure className="min-w-0">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="display-mid text-3xl text-ground-ink">Meals rescued each week</h2>
-        <p className="text-sm text-ground-soft">Last ten weeks, confirmed pickups only</p>
+        <p className="text-sm text-ground-soft">Last twelve weeks, confirmed pickups only</p>
       </div>
 
       <div

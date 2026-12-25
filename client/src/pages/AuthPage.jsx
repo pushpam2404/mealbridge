@@ -137,12 +137,6 @@ export default function AuthPage({ mode }) {
 
   return (
     <div className="pt-8 pb-16 sm:pt-12 sm:pb-20">
-      <Container className="mb-5 max-w-5xl">
-        <p className="text-sm font-medium text-ground-soft">
-          {isLogin ? 'Kitchen pass sign-in' : 'New kitchen or collector pass'}
-        </p>
-      </Container>
-
       <div className="relative">
         <div className="steel-rail relative z-10" aria-hidden />
 
@@ -159,7 +153,6 @@ export default function AuthPage({ mode }) {
               >
                 <div className="flex items-center justify-between gap-2 bg-ticket-2 px-6 py-2.5 text-xs font-semibold text-ticket-soft sm:px-8">
                   <span>{isLogin ? 'Sign in' : 'Create account'}</span>
-                  <span>MealBridge pass</span>
                 </div>
 
                 <div className="px-6 pt-6 pb-9 sm:px-8 sm:pt-7 sm:pb-10">
