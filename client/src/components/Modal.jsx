@@ -10,6 +10,11 @@ function Modal({ open, onClose, title, children, footer }) {
   const titleId = useId();
   const panel = useRef(null);
   const returnTo = useRef(null);
+  const close = useRef(onClose);
+
+  useEffect(() => {
+    close.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) { return; }
@@ -19,7 +24,7 @@ function Modal({ open, onClose, title, children, footer }) {
     html.style.overflow = 'hidden';
 
     const onKey = (e) => {
-      if (e.key === 'Escape') { onClose(); }
+      if (e.key === 'Escape') { close.current(); }
       if (e.key === 'Tab' && panel.current) {
         const items = [...panel.current.querySelectorAll(FOCUSABLE)];
         if (!items.length) { return; }
@@ -42,7 +47,7 @@ function Modal({ open, onClose, title, children, footer }) {
       document.removeEventListener('keydown', onKey);
       returnTo.current?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   return createPortal(
     <AnimatePresence>

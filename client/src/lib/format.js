@@ -66,7 +66,8 @@ export function fmtAgo(d, now = Date.now()) {
   if (mins < 60) { return `${mins} min ago`; }
   const hours = Math.round(mins / 60);
   if (hours < 24) { return `${hours} h ago`; }
-  return `${Math.round(hours / 24)} days ago`;
+  const days = Math.round(hours / 24);
+  return `${days} ${days === 1 ? 'day' : 'days'} ago`;
 }
 
 const pad = (n) => String(n).padStart(2, '0');
