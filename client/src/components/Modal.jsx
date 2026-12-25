@@ -49,11 +49,11 @@ function Modal({ open, onClose, title, children, footer }) {
       {open && (
         <div className="fixed inset-0 z-50 grid items-end p-0 sm:place-items-center sm:p-4">
           <motion.div
-            className="absolute inset-0 bg-black/50"
+            className="absolute inset-0 bg-black/65"
             onClick={onClose}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            exit={{ opacity: 0, transition: { duration: 0.14 } }}
           />
           <motion.div
             ref={panel}
@@ -61,26 +61,26 @@ function Modal({ open, onClose, title, children, footer }) {
             aria-modal="true"
             aria-labelledby={titleId}
             tabIndex={-1}
-            className="relative w-full rounded-t-2xl bg-surface p-6 shadow-ticket outline-none sm:max-w-md sm:rounded-2xl"
-            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            className="ticket relative w-full rounded-t-xl rounded-b-none p-6 text-ticket-ink outline-none sm:max-w-md sm:rounded-md"
+            initial={{ opacity: 0, y: 20, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98, transition: { duration: 0.15 } }}
-            transition={{ type: 'spring', bounce: 0.15, visualDuration: 0.3 }}
+            exit={{ opacity: 0, y: 10, scale: 0.97, transition: { duration: 0.14 } }}
+            transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.26 }}
           >
             <div className="mb-3 flex items-start justify-between gap-4">
-              <h2 id={titleId} className="text-xl font-semibold">
+              <h2 id={titleId} className="display-mid text-3xl text-ticket-ink">
                 {title}
               </h2>
               <button
                 type="button"
                 onClick={onClose}
-                className="-m-2 grid size-10 place-items-center rounded-lg text-ink-soft hover:bg-surface-2 hover:text-ink"
+                className="-m-2 grid size-10 place-items-center rounded-md text-ticket-soft hover:bg-ticket-2 hover:text-ticket-ink"
                 aria-label="Close"
               >
                 <X className="size-5" />
               </button>
             </div>
-            <div className="text-ink-soft">{children}</div>
+            <div className="text-ticket-soft">{children}</div>
             {footer && <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">{footer}</div>}
           </motion.div>
         </div>

@@ -10,27 +10,31 @@ import { Button, Container } from './ui';
 
 const REPO_URL = 'https://github.com/pushpam2404/mealbridge';
 
-function NavItem({ to, children, onClick, indicator = 'nav-underline' }) {
+function NavItem({ to, children, onClick, indicator = 'nav-underline', mobile = false }) {
   return (
     <NavLink
       to={to}
       onClick={onClick}
       className={({ isActive }) =>
         clsx(
-          'relative rounded-lg px-3 py-2 text-[0.95rem] font-semibold transition-colors',
-          isActive ? 'text-ink' : 'text-ink-soft hover:text-ink',
+          'relative rounded-md px-3 font-semibold transition-colors',
+          mobile ? 'flex min-h-12 items-center text-base' : 'py-2 text-[0.95rem]',
+          isActive ? 'text-ground-ink' : 'text-ground-soft hover:text-ground-ink',
         )
       }
     >
       {({ isActive }) => (
         <>
           {children}
-          {isActive && (
+          {isActive && !mobile && (
             <motion.span
               layoutId={indicator}
-              className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-leaf"
-              transition={{ type: 'spring', bounce: 0.2, visualDuration: 0.3 }}
+              className="absolute inset-x-3 -bottom-0.5 h-[3px] rounded-full bg-lime"
+              transition={{ type: 'spring', bounce: 0.2, visualDuration: 0.28 }}
             />
+          )}
+          {isActive && mobile && (
+            <span className="ml-auto h-2 w-2 rounded-full bg-lime" aria-hidden />
           )}
         </>
       )}
@@ -45,16 +49,16 @@ function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="grid size-10 place-items-center rounded-lg text-ink-soft hover:bg-surface-2 hover:text-ink"
-      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      className="grid size-11 place-items-center rounded-md text-ground-soft transition-colors hover:bg-ground-alt hover:text-ground-ink"
+      aria-label={dark ? 'Switch to light kitchen theme' : 'Switch to night-shift dark theme'}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={theme}
-          initial={{ rotate: -90, opacity: 0 }}
+          initial={{ rotate: -60, opacity: 0 }}
           animate={{ rotate: 0, opacity: 1 }}
-          exit={{ rotate: 90, opacity: 0 }}
-          transition={{ duration: 0.18 }}
+          exit={{ rotate: 60, opacity: 0 }}
+          transition={{ duration: 0.16 }}
         >
           {dark ? <Sun className="size-5" /> : <Moon className="size-5" />}
         </motion.span>
@@ -67,7 +71,6 @@ function Header() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  // The menu belongs to the page it was opened on, so navigating closes it.
   const [openOn, setOpenOn] = useState(null);
   const open = openOn === location.pathname;
 
@@ -77,12 +80,16 @@ function Header() {
     void navigate('/');
   };
 
-  const links = (indicator) => (
+  const links = (indicator, mobile = false) => (
     <>
-      <NavItem indicator={indicator} to="/browse">Find food</NavItem>
-      <NavItem indicator={indicator} to="/impact">Impact</NavItem>
+      <NavItem indicator={indicator} mobile={mobile} to="/browse">
+        Find food
+      </NavItem>
+      <NavItem indicator={indicator} mobile={mobile} to="/impact">
+        Impact
+      </NavItem>
       {user && (
-        <NavItem indicator={indicator} to="/dashboard">
+        <NavItem indicator={indicator} mobile={mobile} to="/dashboard">
           {user.role === 'donor' ? 'My listings' : 'My pickups'}
         </NavItem>
       )}
@@ -90,11 +97,11 @@ function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-ground-line bg-ground">
       <Container className="flex h-16 items-center gap-3">
-        <Link to="/" className="mr-2 flex items-center gap-2.5 rounded-lg" aria-label="MealBridge home">
+        <Link to="/" className="mr-3 flex items-center gap-2.5 rounded-md py-1" aria-label="MealBridge home">
           <Logo className="size-8" />
-          <span className="display text-[1.35rem] tracking-tight">MealBridge</span>
+          <span className="display text-[1.6rem] tracking-tight text-ground-ink">MealBridge</span>
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
@@ -106,29 +113,29 @@ function Header() {
           {user ? (
             <div className="hidden items-center gap-2 md:flex">
               {user.role === 'donor' && (
-                <Button to="/listings/new" size="sm">
+                <Button to="/listings/new" variant="lime" size="sm">
                   <Plus className="size-4" aria-hidden />
                   Post food
                 </Button>
               )}
-              <Button variant="ghost" size="sm" onClick={signOut}>
+              <Button variant="pass-ghost" size="sm" onClick={signOut}>
                 <LogOut className="size-4" aria-hidden />
                 Sign out
               </Button>
             </div>
           ) : (
             <div className="hidden items-center gap-2 md:flex">
-              <Button to="/login" variant="ghost" size="sm">
+              <Button to="/login" variant="pass-ghost" size="sm">
                 Sign in
               </Button>
-              <Button to="/register" size="sm">
+              <Button to="/register" variant="lime" size="sm">
                 Join MealBridge
               </Button>
             </div>
           )}
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-lg text-ink hover:bg-surface-2 md:hidden"
+            className="grid size-11 place-items-center rounded-md text-ground-ink hover:bg-ground-alt md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -144,26 +151,32 @@ function Header() {
           <motion.nav
             id="mobile-nav"
             aria-label="Main"
-            className="overflow-hidden border-t border-line md:hidden"
+            className="overflow-hidden border-t border-ground-line bg-ground-deep md:hidden"
             initial={{ height: 0 }}
             animate={{ height: 'auto' }}
             exit={{ height: 0 }}
-            transition={{ type: 'spring', bounce: 0, visualDuration: 0.25 }}
+            transition={{ type: 'spring', bounce: 0, visualDuration: 0.24 }}
           >
-            <Container className="flex flex-col gap-1 py-3">
-              {links('nav-underline-mobile')}
-              <div className="mt-2 flex flex-col gap-2 border-t border-line pt-3">
+            <Container className="flex flex-col gap-1 py-4">
+              {links('nav-underline-mobile', true)}
+              <div className="mt-3 flex flex-col gap-2.5 border-t border-ground-line pt-4">
                 {user ? (
                   <>
-                    {user.role === 'donor' && <Button to="/listings/new">Post food</Button>}
-                    <Button variant="secondary" onClick={signOut}>
+                    {user.role === 'donor' && (
+                      <Button to="/listings/new" variant="lime" size="lg">
+                        Post food
+                      </Button>
+                    )}
+                    <Button variant="pass-secondary" size="lg" onClick={signOut}>
                       Sign out
                     </Button>
                   </>
                 ) : (
                   <>
-                    <Button to="/register">Join MealBridge</Button>
-                    <Button to="/login" variant="secondary">
+                    <Button to="/register" variant="lime" size="lg">
+                      Join MealBridge
+                    </Button>
+                    <Button to="/login" variant="pass-secondary" size="lg">
                       Sign in
                     </Button>
                   </>
@@ -179,29 +192,37 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className="mt-12 border-t border-line">
-      <Container className="flex flex-col gap-6 py-10 text-sm text-ink-soft sm:flex-row sm:items-end sm:justify-between">
-        <div className="max-w-sm">
-          <Link to="/" className="mb-3 flex items-center gap-2 text-ink">
+    <footer className="border-t border-ground-line bg-ground-deep">
+      <Container className="flex flex-col gap-8 py-12 text-sm text-ground-soft sm:flex-row sm:items-end sm:justify-between">
+        <div className="max-w-md">
+          <Link to="/" className="mb-3 inline-flex items-center gap-2 text-ground-ink">
             <Logo className="size-6" />
-            <span className="display text-lg">MealBridge</span>
+            <span className="display text-2xl">MealBridge</span>
           </Link>
-          <p>
+          <p className="leading-relaxed">
             Built by Pushpam Raj Satyarthi for the Web Application Framework course. Impact figures use 0.4 kg per
             serving and 2.5 kg CO₂e avoided per kg of food rescued.
           </p>
         </div>
-        <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer">
-          <Link className="hover:text-ink" to="/browse">
+        <nav className="flex flex-wrap gap-x-6 gap-y-3" aria-label="Footer">
+          <Link className="font-medium text-ground-ink underline-offset-4 hover:text-lime hover:underline" to="/browse">
             Find food
           </Link>
-          <Link className="hover:text-ink" to="/impact">
+          <Link className="font-medium text-ground-ink underline-offset-4 hover:text-lime hover:underline" to="/impact">
             Impact
           </Link>
-          <Link className="hover:text-ink" to="/register?role=donor">
+          <Link
+            className="font-medium text-ground-ink underline-offset-4 hover:text-lime hover:underline"
+            to="/register?role=donor"
+          >
             Donate food
           </Link>
-          <a className="hover:text-ink" href={REPO_URL} target="_blank" rel="noreferrer">
+          <a
+            className="font-medium text-ground-ink underline-offset-4 hover:text-lime hover:underline"
+            href={REPO_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
             Source on GitHub
           </a>
         </nav>
@@ -225,10 +246,10 @@ export function Layout() {
   }, [pathname]);
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col bg-ground text-ground-ink">
       <a
         href="#main"
-        className="sr-only z-50 rounded-lg bg-leaf px-4 py-2 font-semibold text-on-leaf focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-50 rounded-md bg-lime px-4 py-2 font-semibold text-on-lime focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to content
       </a>

@@ -5,11 +5,11 @@ import { FOOD_TYPES } from '../lib/constants';
 export function FoodMark({ type, withLabel = true, className }) {
   const nonVeg = type === 'non-veg';
   return (
-    <span className={clsx('inline-flex items-center gap-1.5 text-sm font-medium', className)}>
+    <span className={clsx('inline-flex items-center gap-1.5 text-sm font-medium text-ticket-ink', className)}>
       <span
         aria-hidden
         className={clsx(
-          'grid size-4 place-items-center rounded-[3px] border-[1.5px]',
+          'grid size-4 shrink-0 place-items-center rounded-[2px] border-[1.5px] bg-white',
           nonVeg ? 'border-nonveg' : 'border-veg',
         )}
       >

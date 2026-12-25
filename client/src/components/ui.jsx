@@ -5,17 +5,19 @@ import { LoaderCircle } from 'lucide-react';
 
 const variants = {
   primary: 'bg-leaf text-on-leaf hover:bg-leaf-hover',
-  lime: 'bg-lime text-on-lime hover:brightness-95',
-  secondary: 'bg-surface text-ink ring-1 ring-inset ring-line hover:ring-ink-soft',
-  ghost: 'text-ink hover:bg-surface-2',
-  danger: 'bg-tomato text-white hover:brightness-110 dark:text-[#1a0b07]',
+  lime: 'bg-lime text-on-lime hover:bg-lime-hover',
+  secondary: 'bg-ticket text-ticket-ink ring-1 ring-inset ring-ticket-line hover:ring-ticket-ink',
+  'pass-secondary': 'bg-transparent text-ground-ink ring-1 ring-inset ring-ground-line hover:ring-ground-ink hover:bg-ground-alt',
+  ghost: 'text-ticket-ink hover:bg-ticket-2',
+  'pass-ghost': 'text-ground-ink hover:bg-ground-alt',
+  danger: 'bg-tomato text-white hover:brightness-110',
   'danger-ghost': 'text-tomato hover:bg-tomato-soft',
 };
 
 const sizes = {
-  sm: 'h-9 px-3 text-sm gap-1.5',
+  sm: 'h-9 px-3.5 text-sm gap-1.5',
   md: 'h-11 px-4 text-[0.95rem] gap-2',
-  lg: 'h-13 px-6 text-base gap-2.5',
+  lg: 'h-12 px-6 text-base gap-2.5',
 };
 
 export const Button = forwardRef(function Button(
@@ -23,8 +25,8 @@ export const Button = forwardRef(function Button(
   ref,
 ) {
   const cls = clsx(
-    'inline-flex shrink-0 items-center justify-center rounded-lg font-semibold whitespace-nowrap',
-    'transition-[background-color,box-shadow,filter,transform] duration-150 active:scale-[0.97]',
+    'inline-flex shrink-0 items-center justify-center rounded-md font-semibold whitespace-nowrap',
+    'transition-[background-color,color,box-shadow,filter,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]',
     'disabled:opacity-50 disabled:active:scale-100',
     variants[variant],
     sizes[size],
@@ -51,13 +53,13 @@ export function Field({ label, hint, error, required, children, className }) {
   const describedBy = [hint && `${id}-hint`, error && `${id}-err`].filter(Boolean).join(' ') || undefined;
   return (
     <div className={clsx('flex flex-col gap-1.5', className)}>
-      <label htmlFor={id} className="text-sm font-semibold text-ink">
+      <label htmlFor={id} className="text-sm font-semibold text-ticket-ink">
         {label}
         {required && <span className="text-tomato" aria-hidden> *</span>}
       </label>
       {children({ id, 'aria-describedby': describedBy, 'aria-invalid': error ? true : undefined, required })}
       {hint && !error && (
-        <p id={`${id}-hint`} className="text-sm text-ink-soft">
+        <p id={`${id}-hint`} className="text-sm text-ticket-soft">
           {hint}
         </p>
       )}
@@ -71,15 +73,15 @@ export function Field({ label, hint, error, required, children, className }) {
 }
 
 export function Skeleton({ className }) {
-  return <div className={clsx('skeleton', className)} aria-hidden />;
+  return <div className={clsx('skeleton-pass', className)} aria-hidden />;
 }
 
 export function EmptyState({ icon: Icon, title, children, action }) {
   return (
-    <div className="flex flex-col items-center rounded-xl border-2 border-dashed border-line px-6 py-14 text-center">
-      {Icon && <Icon className="mb-4 size-10 text-ink-soft" strokeWidth={1.5} aria-hidden />}
-      <h3 className="text-xl font-semibold">{title}</h3>
-      {children && <p className="mt-2 max-w-md text-ink-soft">{children}</p>}
+    <div className="flex flex-col items-center rounded-md border-2 border-dashed border-ground-line px-6 py-14 text-center">
+      {Icon && <Icon className="mb-4 size-10 text-ground-soft" strokeWidth={1.5} aria-hidden />}
+      <h3 className="display-mid text-3xl text-ground-ink">{title}</h3>
+      {children && <p className="mt-2 max-w-md text-ground-soft">{children}</p>}
       {action && <div className="mt-6">{action}</div>}
     </div>
   );
@@ -87,7 +89,7 @@ export function EmptyState({ icon: Icon, title, children, action }) {
 
 export function ErrorState({ error, onRetry }) {
   return (
-    <div role="alert" className="rounded-xl bg-tomato-soft px-5 py-6 text-center">
+    <div role="alert" className="rounded-md bg-ticket px-6 py-7 text-center text-ticket-ink shadow-ticket">
       <p className="font-semibold text-tomato">{error?.message ?? 'Something went wrong.'}</p>
       {onRetry && (
         <Button variant="secondary" size="sm" className="mt-4" onClick={onRetry}>
@@ -99,5 +101,5 @@ export function ErrorState({ error, onRetry }) {
 }
 
 export function Container({ className, children }) {
-  return <div className={clsx('mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8', className)}>{children}</div>;
+  return <div className={clsx('mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10', className)}>{children}</div>;
 }

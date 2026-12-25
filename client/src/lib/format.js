@@ -47,6 +47,17 @@ export function freshness(expiresAt, now = Date.now()) {
   };
 }
 
+// Maps remaining time to a physical ticket length (lower stub wears shorter as deadline approaches).
+export function ticketLife(expiresAt, now = Date.now()) {
+  const fresh = freshness(expiresAt, now);
+  const hoursLeft = fresh.left / (60 * 60 * 1000);
+  if (fresh.urgency === 'gone') { return { ...fresh, stubPad: 10, torn: true, tier: 'gone' }; }
+  if (fresh.urgency === 'urgent') { return { ...fresh, stubPad: 14, torn: true, tier: 'urgent' }; }
+  if (fresh.urgency === 'soon') { return { ...fresh, stubPad: 26, torn: false, tier: 'soon' }; }
+  if (hoursLeft > 18) { return { ...fresh, stubPad: 58, torn: false, tier: 'plenty' }; }
+  return { ...fresh, stubPad: 40, torn: false, tier: 'fine' };
+}
+
 export const pickupCode = (id = '') => id.slice(-6).toUpperCase();
 
 export function fmtAgo(d, now = Date.now()) {
