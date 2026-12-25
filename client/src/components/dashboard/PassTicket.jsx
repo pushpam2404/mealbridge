@@ -5,7 +5,7 @@ import clsx from 'clsx';
 import { toast } from 'sonner';
 import { Check, Copy, Mail, MapPin, Pencil, Phone, Timer, Trash2 } from 'lucide-react';
 import { CATEGORIES, UNITS } from '../../lib/constants';
-import { fmtDayInline, fmtNumber, fmtTime, fmtWindow, pickupCode, ticketLife } from '../../lib/format';
+import { fmtDayInline, fmtNumber, fmtTime, fmtWindow, pickupCode, ticketLife, fmtStamp } from '../../lib/format';
 import { FoodMark } from '../FoodMark';
 import { StatusStamp } from '../StatusStamp';
 import { Button } from '../ui';
@@ -194,6 +194,9 @@ export function PassTicket({ listing, role, now, onAction, baseRotate = 0, clipC
           <>
             <div className="ticket-tear" aria-hidden />
             <div className="mt-2.5">
+              {listing.claimedAt && (
+                <p className="px-4 pb-2 text-sm font-semibold text-amber">Claimed {fmtStamp(listing.claimedAt, new Date(now))}</p>
+              )}
               <PickupCodeStrip id={listing._id} />
             </div>
             <div className="px-4 pt-3 pb-2">

@@ -78,5 +78,8 @@ export function toLocalInput(d) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
+// "6:10 pm" today, "yesterday 6:10 pm" otherwise, for marks left on a ticket.
+export const fmtStamp = (d, now) => (fmtDay(d, now) === 'Today' ? fmtTime(d) : `${fmtDayInline(d, now)} ${fmtTime(d)}`);
+
 // For use mid-sentence: "Pickup today", "Picked up yesterday at 9 pm".
 export const fmtDayInline = (d, now) => fmtDay(d, now).replace(/^(Today|Tomorrow|Yesterday)$/, (w) => w.toLowerCase());

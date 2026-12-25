@@ -1,14 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { motion, useReducedMotion } from 'motion/react';
+import { animate, motion, useReducedMotion } from 'motion/react';
 import clsx from 'clsx';
-import { Mail, Phone } from 'lucide-react';
+import { ChevronsRight, Mail, Phone } from 'lucide-react';
 import { fmtAgo, fmtDayInline, fmtNumber, fmtTime, pickupCode } from '../../lib/format';
 import { useListingActions } from '../../hooks/useListingActions';
 import { useAuth } from '../../context/AuthContext';
 import { ConfirmDialog } from '../Modal';
 import { Button } from '../ui';
-import './listing.css';
+import { Fibres } from '../stub/Fibres';
+import { BREAK, LANDED } from '../stub/tear';
+import { useStubPull } from './useStubPull';
+import '../stub/torn.css';
 
 function Contact({ title, person }) {
   if (!person?.email) { return null; }
@@ -58,7 +61,7 @@ const note = (title, text) => ({
 });
 
 // What the bottom part of the ticket says and offers, for each status and viewer.
-function stubContent({ listing, user, location, request }) {
+function stubContent({ listing, user, location, request, claiming }) {
   const isOwner = user && listing.donor?._id === user._id;
   const isClaimer = user && listing.claimedBy?._id === user._id;
   const { status } = listing;
@@ -84,7 +87,7 @@ function stubContent({ listing, user, location, request }) {
     return {
       ...note('Claim this pickup', 'Lock it in if you can collect during the pickup window.'),
       actions: (
-        <Button size="lg" className="w-full" onClick={() => request('claim', listing)}>
+        <Button size="lg" className="w-full" loading={claiming} onClick={() => request('claim', listing)}>
           Claim this pickup
         </Button>
       ),
@@ -166,9 +169,31 @@ function stubContent({ listing, user, location, request }) {
   return note('Open for pickup', 'Only NGO and volunteer accounts can claim food.');
 }
 
+// The grab tab for pulling the stub off. Pointer only: the button beside it does the same for everyone else.
+function PullTab({ handlers, claiming }) {
+  return (
+    <div className="flex flex-col items-start gap-2 px-5 pt-4 sm:flex-row sm:items-center sm:gap-3 sm:px-8" aria-hidden>
+      <div
+        {...handlers}
+        data-pull-tab
+        className={clsx(
+          'flex h-14 w-44 shrink-0 cursor-grab touch-pan-y items-center justify-between gap-2 rounded-md bg-lime px-4 font-semibold text-on-lime select-none active:cursor-grabbing',
+          claiming && 'pointer-events-none opacity-70',
+        )}
+      >
+        {claiming ? 'Claiming…' : 'Pull to claim'}
+        <ChevronsRight className="size-5" />
+      </div>
+      <p className="text-sm text-ticket-soft">
+        Pull sideways. Once it comes off, you have committed to the pickup window and the donor sees your contact details.
+      </p>
+    </div>
+  );
+}
+
 /**
- * The large hanging ticket. Its bottom stub tears off at the perforation once a
- * claim succeeds, and stays torn for whoever claimed it.
+ * The large hanging ticket. Its bottom stub can be pulled off to claim it, and
+ * lands on the claimer's pass under the ticket.
  */
 export function ClaimTicket({ listing, stubPad, onChange, children }) {
   const { user } = useAuth();
@@ -176,58 +201,143 @@ export function ClaimTicket({ listing, stubPad, onChange, children }) {
   const location = useLocation();
   const reduced = useReducedMotion();
   const [claimedHere, setClaimedHere] = useState(false);
-  const stubRef = useRef(null);
-  const { action, request, dialogProps } = useListingActions({
+  const [freed, setFreed] = useState(false);
+  const [reason, setReason] = useState(null);
+  const lastTop = useRef(0);
+  const fired = useRef(false);
+  const stub = useStubPull({
+    onBreak: () => {
+      if (fired.current) { return; }
+      fired.current = true;
+      setReason(null);
+      setFreed(true);
+      void run('claim', listing);
+    },
+  });
+  const { stubRef, pull, x, y, rotate, reattach } = stub;
+  const { action, busy, request, run, dialogProps } = useListingActions({
     onSuccess: (type) => {
       if (type === 'delete') { return navigate('/dashboard', { replace: true }); }
       setClaimedHere(type === 'claim');
+      if (type === 'unclaim') {
+        fired.current = false;
+        setFreed(false);
+        reattach();
+      }
       return onChange();
     },
-    onError: (err) => {
+    onError: (err, type) => {
+      if (type === 'claim') {
+        fired.current = false;
+        setFreed(false);
+        setReason(err.message);
+        reattach();
+      }
       if (err.status === 409) { onChange(); }
     },
   });
 
   const mine = Boolean(user) && listing.claimedBy?._id === user._id && ['claimed', 'completed'].includes(listing.status);
-  // Held until the confirm dialog is gone, so the tear is not played behind it.
-  const torn = mine && !(claimedHere && dialogProps.open);
-  const animate = claimedHere && torn && !reduced;
+  // After a claim made just now, it waits for the dialog to close and for the stub to break free.
+  const torn = mine && (!claimedHere || (!dialogProps.open && (freed || Boolean(reduced))));
+  const broken = torn || freed;
+  const claiming = freed && !mine;
+  const canPull = !reduced && user?.role === 'receiver' && listing.status === 'available';
+
+  // Claimed with the button: play the tear the pull would have played.
+  const needsSnap = claimedHere && mine && !dialogProps.open && !freed && !reduced;
+  useEffect(() => {
+    if (!needsSnap) { return; }
+    const tear = stub.snap();
+    void tear.then(() => setFreed(true));
+    return () => tear.stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [needsSnap]);
+
+  // Carries the stub from where it was hanging down onto the pass.
+  useLayoutEffect(() => {
+    if (!torn) { return; }
+    pull.set(BREAK);
+    if (!claimedHere || reduced) {
+      x.set(0);
+      y.set(0);
+      rotate.set(LANDED);
+      return;
+    }
+    y.set(y.get() + lastTop.current - stubRef.current.offsetTop);
+    const spring = { type: 'spring', bounce: 0.3, visualDuration: 0.55 };
+    animate(x, 0, spring);
+    animate(y, 0, spring);
+    animate(rotate, LANDED, spring);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [torn]);
+
+  useLayoutEffect(() => {
+    lastTop.current = stubRef.current.offsetTop;
+  });
 
   useEffect(() => {
     if (!claimedHere || !torn) { return; }
     // Later than the dialog's own queued focus, which would otherwise take it back and drop it.
-    const timer = setTimeout(() => stubRef.current?.querySelector('h2')?.focus({ preventScroll: true }), 250);
+    const timer = setTimeout(() => {
+      stubRef.current?.querySelector('h2')?.focus({ preventScroll: true });
+      stubRef.current?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+    }, reduced ? 250 : 600);
     return () => clearTimeout(timer);
-  }, [claimedHere, torn]);
+  }, [claimedHere, torn, reduced, stubRef]);
 
-  const { text, actions } = stubContent({ listing, user, location, request });
+  const [width, setWidth] = useState(800);
+  useLayoutEffect(() => {
+    setWidth(stubRef.current.offsetWidth);
+  }, [stubRef]);
+
+  const { text, actions } = stubContent({ listing, user, location, request, claiming: claiming && busy });
 
   return (
-    <article className="ticket-shadow relative mx-auto max-w-4xl pt-1">
+    <article className="relative mx-auto max-w-4xl pt-1">
       <span className="rail-clip absolute -top-3.5 left-[18%] z-20" aria-hidden />
       <span className="rail-clip absolute -top-3.5 right-[18%] z-20" aria-hidden />
-      <div className={clsx('ticket overflow-hidden rounded-b-none! shadow-none!', torn && 'torn-bottom pb-2')}>{children}</div>
-      <motion.section
-        ref={stubRef}
-        aria-label="Pickup"
-        initial={false}
-        animate={
-          animate
-            ? { y: [0, 3, 34, 24], rotate: [0, -0.6, 2.2, 1.2] }
-            : { y: torn ? 24 : 0, rotate: torn ? 1.2 : 0 }
-        }
-        transition={animate ? { duration: 0.75, delay: 0.18, times: [0, 0.2, 0.62, 1], ease: 'easeOut' } : { duration: 0 }}
-        className={clsx('ticket rounded-none! shadow-none!', torn ? 'torn-both mb-8 pt-3' : 'torn-bottom')}
-      >
-        {!torn && <div className="ticket-tear" aria-hidden />}
-        <div
-          className={clsx('grid gap-5 px-5 pt-6 sm:px-8', actions && 'md:grid-cols-[1fr_17rem] md:items-end')}
-          style={{ paddingBottom: stubPad }}
-        >
-          <div className="min-w-0 wrap-break-word">{text}</div>
-          {actions && <div className="flex flex-col gap-2.5">{actions}</div>}
+      <div className="ticket-shadow">
+        <div className={clsx('ticket overflow-hidden rounded-b-none! shadow-none!', broken && 'torn-bottom pb-2')}>{children}</div>
+      </div>
+      {torn ? (
+        <div className="mt-6">
+          <div className="mb-2 flex items-baseline justify-between gap-3">
+            <p className="display-mid text-2xl text-ground-ink">Your pass</p>
+            <Link to="/dashboard" className="text-sm font-semibold text-lime hover:underline">
+              See it in My pickups
+            </Link>
+          </div>
+          <div className="steel-rail" aria-hidden />
         </div>
-      </motion.section>
+      ) : (
+        <Fibres pull={pull} width={width} />
+      )}
+      <motion.div
+        ref={stubRef}
+        style={{ x, y, rotate, originX: 1, originY: 0 }}
+        className={clsx('relative scroll-mb-4', torn && 'z-10 mb-8')}
+      >
+        {torn && <span className="rail-clip absolute -top-3.5 left-1/2 z-20 -translate-x-1/2" aria-hidden />}
+        <div className="ticket-shadow">
+          <section aria-label="Pickup" className={clsx('ticket rounded-none! shadow-none!', broken ? 'torn-both pt-3' : 'torn-bottom')}>
+            {!broken && <div className="ticket-tear" aria-hidden />}
+            {canPull && <PullTab handlers={stub.tab} claiming={claiming} />}
+            {reason && (
+              <p role="alert" className="mx-5 mt-4 border-l-4 border-tomato pl-3 font-semibold text-tomato sm:mx-8">
+                Not claimed: {reason}
+              </p>
+            )}
+            <div
+              className={clsx('grid gap-5 px-5 pt-6 sm:px-8', actions && 'md:grid-cols-[1fr_17rem] md:items-end')}
+              style={{ paddingBottom: stubPad }}
+            >
+              <div className="min-w-0 wrap-break-word">{text}</div>
+              {actions && <div className="flex flex-col gap-2.5">{actions}</div>}
+            </div>
+          </section>
+        </div>
+      </motion.div>
       <ConfirmDialog {...dialogProps}>{action?.body}</ConfirmDialog>
     </article>
   );

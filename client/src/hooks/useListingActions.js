@@ -14,9 +14,7 @@ export function useListingActions({ onSuccess, onError } = {}) {
     if (!busy) { setPending(null); }
   };
 
-  const confirm = async () => {
-    if (!pending) { return; }
-    const { type, listing } = pending;
+  const run = async (type, listing) => {
     const spec = ACTIONS[type];
     setBusy(true);
     try {
@@ -32,10 +30,14 @@ export function useListingActions({ onSuccess, onError } = {}) {
     }
   };
 
+  const confirm = () => (pending ? run(pending.type, pending.listing) : undefined);
+
   return {
     pending,
     action,
+    busy,
     request,
+    run,
     dialogProps: {
       open: Boolean(pending),
       onClose: close,

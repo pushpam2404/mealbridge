@@ -4,7 +4,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 import { CATEGORIES, UNITS } from '../../lib/constants';
 import { fmtDayInline, fmtNumber, fmtTime, ticketLife } from '../../lib/format';
 import { FoodMark } from '../FoodMark';
-import './listing.css';
+import '../stub/torn.css';
 
 const bandTone = {
   urgent: 'bg-tomato text-white',

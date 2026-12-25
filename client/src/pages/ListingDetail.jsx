@@ -4,7 +4,7 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 import clsx from 'clsx';
 import { api } from '../lib/api';
 import { CATEGORIES, STATUS, UNITS } from '../lib/constants';
-import { fmtAgo, fmtDay, fmtNumber, fmtTime, fmtWindow, ticketLife } from '../lib/format';
+import { fmtAgo, fmtDay, fmtNumber, fmtStamp, fmtTime, fmtWindow, ticketLife } from '../lib/format';
 import { useAsync } from '../hooks/useAsync';
 import { useNow } from '../hooks/useNow';
 import { useAuth } from '../context/AuthContext';
@@ -50,6 +50,7 @@ function Band({ listing, life, now }) {
         >
           <span className={clsx('kitchen-stamp bg-ticket text-2xl!', stampTone[status])}>
             {status === 'completed' ? 'Collected' : STATUS[status]?.label}
+            {status === 'claimed' && listing.claimedAt && ` ${fmtStamp(listing.claimedAt, new Date(now))}`}
           </span>
         </motion.span>
       )}
