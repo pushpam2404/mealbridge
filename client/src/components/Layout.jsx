@@ -1,3 +1,8 @@
+import { api } from '../lib/api';
+import { useNow } from '../hooks/useNow';
+import { useAsync } from '../hooks/useAsync';
+import { HandoverMoment } from './depth/HandoverMoment';
+import { BackRail } from './depth/BackRail';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
@@ -231,6 +236,13 @@ function Footer() {
   );
 }
 
+// The back rail fills whatever a short page leaves empty, below everything that is read or tapped.
+function QuietRail() {
+  const now = useNow();
+  const { data } = useAsync(() => api.listings({ limit: 20 }), []);
+  return <BackRail listings={data?.items ?? []} now={now} className="mt-auto h-40 pt-8 opacity-80" />;
+}
+
 export function Layout() {
   const { pathname } = useLocation();
   const main = useRef(null);
@@ -254,9 +266,11 @@ export function Layout() {
         Skip to content
       </a>
       <Header />
-      <main id="main" ref={main} tabIndex={-1} className="flex-1 outline-none">
+      <main id="main" ref={main} tabIndex={-1} className="flex flex-1 flex-col outline-none">
         <Outlet />
+        {pathname !== '/' && <QuietRail />}
       </main>
+      <HandoverMoment />
       <Footer />
     </div>
   );

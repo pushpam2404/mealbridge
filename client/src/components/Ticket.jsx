@@ -72,6 +72,7 @@ export function TicketFace({
           {linked && listing._id ? (
             <Link
               to={`/listings/${listing._id}`}
+              viewTransition
               className="after:absolute after:inset-0 after:content-[''] hover:text-leaf focus-visible:outline-none group-has-[a:focus-visible]:after:outline-3 group-has-[a:focus-visible]:after:-outline-offset-3 group-has-[a:focus-visible]:after:outline-leaf"
             >
               {listing.title || 'Untitled listing'}

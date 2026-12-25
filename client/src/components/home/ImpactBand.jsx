@@ -1,16 +1,22 @@
+import { CarriedParcel } from '../depth/CarriedParcel';
 import { motion, useReducedMotion } from 'motion/react';
 import { fmtNumber } from '../../lib/format';
 import { Button, Container } from '../ui';
 
 const weekLabel = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' });
 
-export function ImpactBand({ stats }) {
+// Uneven teeth, so the edge looks torn and not cut
+const TORN = Array.from({ length: 81 }, (_, i) => `${i * 1.25}% ${i % 2 ? 0 : 55 + ((i * 37) % 45)}%`).join(',');
+
+export function ImpactBand({ stats, parcelId }) {
   const reduced = useReducedMotion();
   const weekly = stats?.weekly ?? [];
   const max = Math.max(1, ...weekly.map((w) => w.meals));
 
   return (
-    <section className="border-t border-ground-line bg-ground-alt py-20 sm:py-28" aria-labelledby="impact-heading">
+    <section className="relative z-10 bg-ground-alt pt-28 pb-20 motion-safe:md:-mt-[100svh] sm:pb-28 md:pt-40 motion-safe:md:flex motion-safe:md:min-h-[100svh] motion-safe:md:flex-col motion-safe:md:justify-center motion-safe:md:pb-20" aria-labelledby="impact-heading">
+      <div className="absolute inset-x-0 -top-4 h-4 bg-ground-alt" style={{ clipPath: `polygon(0% 100%,${TORN},100% 100%)` }} aria-hidden />
+      <CarriedParcel listingId={parcelId} />
       <Container className="grid items-end gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <div>
           <h2 id="impact-heading" className="display text-[clamp(2.1rem,4.2vw,4rem)] leading-[1.04] text-ground-ink">
@@ -35,7 +41,7 @@ export function ImpactBand({ stats }) {
           {weekly.length > 0 ? (
             <>
               <div
-                className="flex h-56 items-end gap-1.5 border-b border-ground-line pb-2 sm:gap-2.5"
+                className="flex h-56 md:h-[40svh] items-end gap-1.5 border-b border-ground-line pb-2 sm:gap-2.5"
                 role="img"
                 aria-label="Meals rescued per week over the last twelve weeks"
               >

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { ACTIONS } from '../lib/actions';
+import { COLLECTED_EVENT } from '../lib/events';
 
 // Coordinates confirm -> API call -> toast -> post-success callback for listing lifecycle actions.
 export function useListingActions({ onSuccess, onError } = {}) {
@@ -20,6 +21,7 @@ export function useListingActions({ onSuccess, onError } = {}) {
     try {
       await spec.run(listing._id);
       toast.success(spec.done);
+      if (type === 'complete') { window.dispatchEvent(new CustomEvent(COLLECTED_EVENT, { detail: listing._id })); }
       await onSuccess?.(type, listing);
     } catch (error) {
       toast.error(error.message);

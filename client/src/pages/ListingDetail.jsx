@@ -1,3 +1,4 @@
+import { travelStyle } from '../components/browse/useTravel';
 import { OpenTickets } from '../components/OpenTickets';
 import { Link, useParams } from 'react-router';
 import { motion } from 'motion/react';
@@ -124,7 +125,9 @@ export default function ListingDetail() {
       <div className="pt-16" aria-busy="true">
         <TicketRail>
           <Container>
-            <TicketSkeleton className="max-w-4xl max-xl:mx-auto" height={460} />
+            <div className="max-w-4xl max-xl:mx-auto" style={travelStyle(id)}>
+              <TicketSkeleton height={460} />
+            </div>
           </Container>
         </TicketRail>
       </div>
@@ -160,10 +163,13 @@ export default function ListingDetail() {
       </Container>
       <TicketRail>
         <Container className={SPLIT}>
-          <ClaimTicket key={listing._id} listing={listing} stubPad={live ? life.stubPad : 28} onChange={reload}>
-            <Band listing={listing} life={life} now={now} />
-            <Order listing={listing} now={now} />
-          </ClaimTicket>
+          {/* Same name as the ticket on Find food, so that ticket grows into this one */}
+          <div className="min-w-0" style={travelStyle(listing._id)}>
+            <ClaimTicket key={listing._id} listing={listing} stubPad={live ? life.stubPad : 28} onChange={reload}>
+              <Band listing={listing} life={life} now={now} />
+              <Order listing={listing} now={now} />
+            </ClaimTicket>
+          </div>
           <OpenTickets exclude={listing._id} label="Also open now" className="hidden xl:block" />
         </Container>
       </TicketRail>

@@ -1,3 +1,4 @@
+import { BackRail } from '../depth/BackRail';
 import { useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
@@ -103,7 +104,8 @@ function DesktopJourney({ listing, railListings, now, stats, user }) {
   const trackRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: trackRef,
-    offset: ['start start', 'end end'],
+    // Ends a screen early: the impact section slides up over the pinned stage
+    offset: ['start start', 'end 200%'],
   });
   const smooth = useSpring(scrollYProgress, { stiffness: 170, damping: 28, mass: 0.45 });
   const [activeId, setActiveId] = useState('hero');
@@ -137,14 +139,14 @@ function DesktopJourney({ listing, railListings, now, stats, user }) {
     if (!trackRef.current) { return; }
     const rect = trackRef.current.getBoundingClientRect();
     const top = window.scrollY + rect.top;
-    const distance = trackRef.current.offsetHeight - window.innerHeight + 64;
+    const distance = trackRef.current.offsetHeight - 2 * window.innerHeight + 64;
     window.scrollTo({ top: top + Math.max(0, distance) * anchor, behavior: 'smooth' });
   };
 
   return (
     <section
       ref={trackRef}
-      className="relative hidden h-[500svh] md:block"
+      className="relative hidden h-[600svh] md:block"
       aria-label="How a food pickup ticket moves across the kitchen pass"
     >
       <div className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden bg-ground">
@@ -152,6 +154,8 @@ function DesktopJourney({ listing, railListings, now, stats, user }) {
         <motion.div className="pointer-events-none absolute inset-0 bg-ground-deep" style={{ opacity: tearBg }} aria-hidden />
         <motion.div className="pointer-events-none absolute inset-0 bg-ground-alt" style={{ opacity: railBg }} aria-hidden />
         <motion.div className="pointer-events-none absolute inset-0 bg-ground" style={{ opacity: heroBg }} aria-hidden />
+
+        <BackRail listings={[listing, ...railListings]} now={now} className="absolute inset-x-0 bottom-16 h-40" />
 
         {/* Top hero headline & both buttons stay completely clear above the crowded rail */}
         <motion.div

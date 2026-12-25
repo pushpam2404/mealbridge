@@ -24,6 +24,14 @@ header.sticky {
   animation: ticket-arrive 0.3s 0.2s ease-out both;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @keyframes ticket-leave {
   to {
     opacity: 0;

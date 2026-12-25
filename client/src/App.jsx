@@ -6,8 +6,10 @@ import { Layout } from './components/Layout';
 import { Container, Skeleton } from './components/ui';
 import Home from './pages/Home';
 
+// Not lazy: a loading fallback would break the ticket growing from Find food into this page
+import ListingDetail from './pages/ListingDetail';
+
 const Browse = lazy(() => import('./pages/Browse'));
-const ListingDetail = lazy(() => import('./pages/ListingDetail'));
 const ListingEditor = lazy(() => import('./pages/ListingEditor'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Impact = lazy(() => import('./pages/Impact'));

@@ -30,7 +30,7 @@ export default function Home() {
   return (
     <>
       <TicketJourney listing={heroListing} railListings={railListings} now={now} stats={stats} user={user} />
-      <ImpactBand stats={stats} />
+      <ImpactBand stats={stats} parcelId={heroListing._id} />
       <RolesSplit />
     </>
   );
