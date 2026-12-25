@@ -147,7 +147,7 @@ export default function Browse() {
       <div className="pt-8 pb-6 sm:pt-11 sm:pb-7">
         <Container className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="display text-[clamp(2.6rem,6vw,4.25rem)] text-ground-ink">
+            <h1 className="display text-[clamp(2.1rem,4vw,3.4rem)] text-ground-ink">
               Food waiting for pickup
             </h1>
             <p className="mt-2 text-base text-ground-soft" aria-live="polite">

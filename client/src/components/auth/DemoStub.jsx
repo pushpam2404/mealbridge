@@ -30,7 +30,7 @@ export function DemoStub({ busy, onDemo }) {
         </div>
 
         <div className="p-6 pb-8">
-          <h2 id="demo-heading" className="display-mid text-2xl text-ticket-ink">
+          <h2 id="demo-heading" className="display-mid text-xl text-ticket-ink">
             Just looking around?
           </h2>
           <p className="mt-1.5 text-sm text-ticket-soft">

@@ -6,7 +6,7 @@ export function RolesSplit() {
     <section className="border-t border-ground-line bg-ground py-20 sm:py-28" aria-labelledby="roles-heading">
       <Container>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <h2 id="roles-heading" className="display max-w-2xl text-[clamp(2.8rem,5.8vw,4.5rem)] leading-[0.92] text-ground-ink">
+          <h2 id="roles-heading" className="display max-w-2xl text-[clamp(2.1rem,4vw,3.75rem)] leading-[1.04] text-ground-ink">
             Donate or collect food
           </h2>
           <p className="max-w-xs text-base text-ground-soft">
@@ -31,7 +31,7 @@ export function RolesSplit() {
               </div>
 
               <div className="p-6 sm:p-8">
-                <h3 className="display text-[clamp(2.2rem,4vw,3.1rem)] leading-[0.94] text-ticket-ink">
+                <h3 className="display text-[clamp(1.75rem,2.9vw,2.6rem)] leading-[1.08] text-ticket-ink">
                   Post leftover food
                 </h3>
                 <p className="mt-3 max-w-md text-base text-ticket-soft">
@@ -75,7 +75,7 @@ export function RolesSplit() {
               </div>
 
               <div className="p-6 sm:p-8">
-                <h3 className="display text-[clamp(2.2rem,4vw,3.1rem)] leading-[0.94] text-ticket-ink">
+                <h3 className="display text-[clamp(1.75rem,2.9vw,2.6rem)] leading-[1.08] text-ticket-ink">
                   Claim food closest to its deadline
                 </h3>
                 <p className="mt-3 max-w-md text-base text-ticket-soft">

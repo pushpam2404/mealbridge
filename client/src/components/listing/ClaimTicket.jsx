@@ -41,7 +41,7 @@ function Contact({ title, person }) {
 
 function Heading({ children }) {
   return (
-    <h2 tabIndex={-1} className="display-mid text-3xl focus:outline-none">
+    <h2 tabIndex={-1} className="display-mid text-2xl focus:outline-none">
       {children}
     </h2>
   );
@@ -299,7 +299,7 @@ export function ClaimTicket({ listing, stubPad, onChange, children }) {
       {torn ? (
         <div className="mt-6">
           <div className="mb-2 flex items-baseline justify-between gap-3">
-            <p className="display-mid text-2xl text-ground-ink">Your pass</p>
+            <p className="display-mid text-xl text-ground-ink">Your pass</p>
             <Link to="/dashboard" className="text-sm font-semibold text-lime hover:underline">
               See it in My pickups
             </Link>

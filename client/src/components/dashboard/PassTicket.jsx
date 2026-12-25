@@ -144,7 +144,7 @@ export function PassTicket({ listing, role, now, onAction, baseRotate = 0, clipC
         </div>
 
         <div className="flex flex-1 flex-col gap-2.5 px-4 pt-4 pb-3.5">
-          <h3 className="display-mid text-[1.55rem] leading-[1.03] text-ticket-ink">
+          <h3 className="display-mid text-[1.25rem] leading-[1.15] text-ticket-ink">
             <Link
               to={`/listings/${listing._id}`}
               className="hover:text-leaf hover:underline focus-visible:outline-none"

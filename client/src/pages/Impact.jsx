@@ -57,7 +57,7 @@ function ImpactReceipt({ data, loading }) {
                   <dd
                     className={
                       row.strong
-                        ? 'display num mt-1 text-5xl text-leaf'
+                        ? 'display num mt-1 text-4xl text-leaf'
                         : 'num text-lg font-bold text-ticket-ink'
                     }
                   >
@@ -127,7 +127,7 @@ export default function Impact() {
     <div className="pb-16">
       <div className="pt-8 pb-7 sm:pt-11 sm:pb-9">
         <Container>
-          <h1 className="display max-w-3xl text-[clamp(2.6rem,6vw,4.5rem)] text-ground-ink">
+          <h1 className="display max-w-3xl text-[clamp(2.1rem,4.5vw,3.75rem)] text-ground-ink">
             {data ? `${fmtNumber(data.totals.meals)} meals rescued` : 'Impact report'}
           </h1>
           <p className="mt-3 max-w-2xl text-base text-ground-soft sm:text-lg">
@@ -166,7 +166,7 @@ export default function Impact() {
           )}
 
           <section className="pt-1 lg:pt-4" aria-labelledby="method">
-            <h2 id="method" className="display-mid text-3xl text-ground-ink">
+            <h2 id="method" className="display-mid text-2xl text-ground-ink">
               How these numbers are worked out
             </h2>
             <p className="mt-3 text-base leading-relaxed text-ground-soft">

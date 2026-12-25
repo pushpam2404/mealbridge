@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './fonts.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
@@ -105,9 +106,9 @@
 }
 
 @theme inline {
-  --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-sans: 'Atkinson Next', 'Atkinson Fallback', sans-serif;
+  --font-display: 'Rowdies', 'Rowdies Fallback', sans-serif;
+  --font-mono: 'Atkinson Mono', ui-monospace, monospace;
 
   --color-ground: var(--ground);
   --color-ground-alt: var(--ground-alt);
@@ -217,16 +218,16 @@
 
   .display {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.015em;
-    line-height: 0.92;
+    font-weight: 700;
+    font-synthesis: none;
+    line-height: 1.04;
   }
 
   .display-mid {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.0;
+    font-weight: 400;
+    font-synthesis: none;
+    line-height: 1.15;
   }
 
   /* Full-width brushed stainless steel kitchen pass rail */
@@ -371,9 +372,9 @@
     border-radius: 4px;
     padding: 0.2rem 0.6rem;
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.05rem;
-    letter-spacing: 0.04em;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
     line-height: 1;
     transform: rotate(-5deg);
     white-space: nowrap;

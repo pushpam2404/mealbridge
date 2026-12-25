@@ -37,7 +37,7 @@ function Band({ listing, life, now }) {
   return (
     <div className={clsx('flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4 sm:px-8', live ? bandTone[life.tier] : bandTone.gone)}>
       <p>
-        {live && <span className="display num block text-4xl sm:text-5xl">{life.label}</span>}
+        {live && <span className="display num block text-3xl sm:text-4xl">{life.label}</span>}
         <span className="num text-sm font-semibold">{bestBefore}</span>
       </p>
       {status !== 'available' && (
@@ -79,7 +79,7 @@ function Order({ listing, now }) {
           <span className="font-semibold">{Category.label}</span>
           <span>posted {fmtAgo(listing.createdAt, now)}</span>
         </p>
-        <h1 className={clsx('display mt-2 text-4xl sm:text-5xl', listing.status === 'cancelled' && 'line-through decoration-tomato decoration-4')}>
+        <h1 className={clsx('display mt-2 text-3xl sm:text-4xl', listing.status === 'cancelled' && 'line-through decoration-tomato decoration-4')}>
           {listing.title}
         </h1>
         {listing.donor?.organization && <p className="mt-2 text-lg font-semibold">{listing.donor.organization}</p>}

@@ -156,7 +156,7 @@ export default function AuthPage({ mode }) {
                 </div>
 
                 <div className="px-6 pt-6 pb-9 sm:px-8 sm:pt-7 sm:pb-10">
-                  <h1 className="display text-[clamp(2.4rem,5vw,3.5rem)] text-ticket-ink">
+                  <h1 className="display text-[clamp(2rem,3.6vw,2.9rem)] text-ticket-ink">
                     {isLogin ? 'Sign in to MealBridge' : 'Join MealBridge'}
                   </h1>
                   <p className="mt-2 text-sm text-ticket-soft sm:text-base">

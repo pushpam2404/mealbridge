@@ -41,8 +41,8 @@ export default function NotFound() {
               </div>
 
               <div className="px-7 pt-7 pb-12 text-center">
-                <p className="display num text-8xl leading-none text-tomato">404</p>
-                <h1 className="display-mid mt-4 text-3xl text-ticket-ink">
+                <p className="display num text-7xl leading-none text-tomato">404</p>
+                <h1 className="display-mid mt-4 text-2xl text-ticket-ink">
                   This page isn’t on the menu
                 </h1>
                 <p className="mt-2 text-sm text-ticket-soft sm:text-base">

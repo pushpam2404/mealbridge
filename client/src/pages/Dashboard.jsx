@@ -306,7 +306,7 @@ export default function Dashboard() {
       <div className="pt-8 pb-6 sm:pt-11 sm:pb-7">
         <Container className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="display text-[clamp(2.5rem,5.5vw,4rem)] text-ground-ink">
+            <h1 className="display text-[clamp(2rem,4vw,3.25rem)] text-ground-ink">
               {user.organization || user.name}
             </h1>
             <p className="mt-1.5 text-sm font-medium text-ground-soft">

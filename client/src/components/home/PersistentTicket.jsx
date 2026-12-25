@@ -375,7 +375,7 @@ export function StaticTicketCard({ listing, now, state = 'available', clipClass 
           </span>
         </div>
         <div className="p-4">
-          <h3 className="display-mid text-2xl text-ticket-ink">{listing.title}</h3>
+          <h3 className="display-mid text-xl text-ticket-ink">{listing.title}</h3>
           <p className="mt-1 text-sm text-ticket-soft">
             {listing.donor?.organization || 'Local kitchen'}, {listing.city}
           </p>

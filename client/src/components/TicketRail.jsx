@@ -36,7 +36,7 @@ export function TicketRail({
       {(label || meta) && (
         <Container className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           {label && (
-            <H className={clsx('display-mid flex items-center gap-2.5 text-2xl sm:text-3xl', toneText)}>
+            <H className={clsx('display-mid flex items-center gap-2.5 text-xl sm:text-2xl', toneText)}>
               <span className={clsx('inline-block h-3 w-1.5 rounded-[1px]', toneRule)} aria-hidden />
               {label}
             </H>

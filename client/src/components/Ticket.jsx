@@ -68,7 +68,7 @@ export function TicketFace({
 
       {/* Main order body */}
       <div className="flex flex-1 flex-col gap-2.5 px-4 pt-4 pb-3.5">
-        <H className="display-mid text-[1.55rem] leading-[1.03] text-ticket-ink">
+        <H className="display-mid text-[1.25rem] leading-[1.15] text-ticket-ink">
           {linked && listing._id ? (
             <Link
               to={`/listings/${listing._id}`}

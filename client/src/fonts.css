@@ -1,0 +1,43 @@
+/* Self-hosted, SIL Open Font License (see public/fonts/OFL-*.txt). Latin subsets from Google Fonts. */
+@font-face {
+  font-family: 'Rowdies';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/rowdies-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Rowdies';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/rowdies-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Atkinson Next';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/atkinson-next.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Atkinson Mono';
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/atkinson-mono.woff2') format('woff2');
+}
+
+/* Arial stretched to the same widths, so the swap doesn't move the page */
+@font-face {
+  font-family: 'Rowdies Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 103%;
+  ascent-override: 97%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Atkinson Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 97.5%;
+  ascent-override: 100.5%;
+  descent-override: 33%;
+  line-gap-override: 0%;
+}

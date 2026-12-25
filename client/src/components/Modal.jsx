@@ -73,7 +73,7 @@ function Modal({ open, onClose, title, children, footer }) {
             transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.26 }}
           >
             <div className="mb-3 flex items-start justify-between gap-4">
-              <h2 id={titleId} className="display-mid text-3xl text-ticket-ink">
+              <h2 id={titleId} className="display-mid text-2xl text-ticket-ink">
                 {title}
               </h2>
               <button

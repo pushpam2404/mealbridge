@@ -13,7 +13,7 @@ export function ImpactBand({ stats }) {
     <section className="border-t border-ground-line bg-ground-alt py-20 sm:py-28" aria-labelledby="impact-heading">
       <Container className="grid items-end gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <div>
-          <h2 id="impact-heading" className="display text-[clamp(2.8rem,6vw,4.6rem)] leading-[0.92] text-ground-ink">
+          <h2 id="impact-heading" className="display text-[clamp(2.1rem,4.2vw,4rem)] leading-[1.04] text-ground-ink">
             {stats ? `${fmtNumber(stats.totals.meals)} meals that didn’t end up in a bin` : 'Every confirmed pickup is counted'}
           </h2>
           <p className="mt-5 max-w-md text-lg text-ground-soft">

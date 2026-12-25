@@ -57,7 +57,7 @@ export function LiveTicket({ values, organization, now }) {
           )}
         </div>
         <div className="space-y-2 px-4 pt-4 pb-4 wrap-break-word">
-          <p className="display-mid text-3xl">{values.title.trim() || <Blank label="Title" className="w-full" />}</p>
+          <p className="display-mid text-2xl">{values.title.trim() || <Blank label="Title" className="w-full" />}</p>
           {organization && <p className="text-sm font-semibold">{organization}</p>}
           <p className="text-sm text-ticket-soft">{place || <Blank label="Address" className="w-40" />}</p>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">

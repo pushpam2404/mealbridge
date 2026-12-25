@@ -101,7 +101,7 @@ function Header() {
       <Container className="flex h-16 items-center gap-3">
         <Link to="/" className="mr-3 flex items-center gap-2.5 rounded-md py-1" aria-label="MealBridge home">
           <Logo className="size-8" />
-          <span className="display text-[1.6rem] tracking-tight text-ground-ink">MealBridge</span>
+          <span className="display text-[1.3rem] tracking-tight text-ground-ink">MealBridge</span>
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
@@ -197,7 +197,7 @@ function Footer() {
         <div className="max-w-md">
           <Link to="/" className="mb-3 inline-flex items-center gap-2 text-ground-ink">
             <Logo className="size-6" />
-            <span className="display text-2xl">MealBridge</span>
+            <span className="display text-xl">MealBridge</span>
           </Link>
           <p className="leading-relaxed">
             Built by Pushpam Raj Satyarthi for the Web Application Framework course. Impact figures use 0.4 kg per

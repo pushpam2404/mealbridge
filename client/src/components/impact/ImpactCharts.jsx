@@ -83,7 +83,7 @@ export function WeeklyMealsChart({ weekly, tokens }) {
   return (
     <figure className="min-w-0">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="display-mid text-3xl text-ground-ink">Meals rescued each week</h2>
+        <h2 className="display-mid text-2xl text-ground-ink">Meals rescued each week</h2>
         <p className="text-sm text-ground-soft">Last twelve weeks, confirmed pickups only</p>
       </div>
 
@@ -132,7 +132,7 @@ export function CategoryBreakdownChart({ categories, tokens }) {
 
   return (
     <figure className="ticket overflow-hidden p-5 text-ticket-ink sm:p-7">
-      <h2 className="display-mid text-3xl text-ticket-ink">What gets rescued</h2>
+      <h2 className="display-mid text-2xl text-ticket-ink">What gets rescued</h2>
       <p className="mt-1 text-sm text-ticket-soft">
         All confirmed pickups so far, grouped by food category.
       </p>

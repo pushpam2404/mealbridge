@@ -101,7 +101,7 @@ const FIELD_ORDER = ['title', 'category', 'foodType', 'quantity', 'estServings',
 function Section({ title, hint, children }) {
   return (
     <fieldset className="px-5 py-7 sm:px-8">
-      <legend className="display-mid float-left w-full text-3xl">{title}</legend>
+      <legend className="display-mid float-left w-full text-2xl">{title}</legend>
       {hint && <p className="clear-both pt-1 text-sm text-ticket-soft">{hint}</p>}
       <div className="clear-both grid gap-5 pt-5">{children}</div>
     </fieldset>
@@ -250,7 +250,7 @@ export default function ListingEditor() {
           <ArrowLeft className="size-4" aria-hidden />
           {editing ? 'Back to listing' : 'My listings'}
         </Link>
-        <h1 className="display mt-2 text-[clamp(2.6rem,6vw,4.25rem)] text-ground-ink">{editing ? 'Edit listing' : 'Post surplus food'}</h1>
+        <h1 className="display mt-2 text-[clamp(2.1rem,4vw,3.4rem)] text-ground-ink">{editing ? 'Edit listing' : 'Post surplus food'}</h1>
         <p className="mt-2 max-w-xl text-ground-soft">
           {editing
             ? 'Changes show up on the board straight away.'

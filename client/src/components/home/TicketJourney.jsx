@@ -11,7 +11,7 @@ function HeroHeader({ stats, user }) {
   return (
     <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
       <div className="max-w-3xl">
-        <h1 className="display text-[clamp(2.8rem,5.2vw,4.5rem)] leading-[0.90] text-ground-ink">
+        <h1 className="display text-[clamp(2.2rem,3.9vw,4.25rem)] leading-[1.02] text-ground-ink">
           Tonight’s leftovers can be someone’s dinner
         </h1>
         <p className="mt-3.5 max-w-[56ch] text-base text-ground-soft sm:text-lg">
@@ -79,7 +79,7 @@ function DesktopStageCopy({ stage, progress, active }) {
       style={{ opacity, y, pointerEvents: active ? 'auto' : 'none' }}
       aria-hidden={!active}
     >
-      <h2 className={`display text-[clamp(2.8rem,4.8vw,4.35rem)] leading-[0.93] text-ground-ink ${stage.id === 'shelter' ? 'max-w-xl' : ''}`}>
+      <h2 className={`display text-[clamp(2.1rem,3.6vw,3.9rem)] leading-[1.05] text-ground-ink ${stage.id === 'shelter' ? 'max-w-xl' : ''}`}>
         {stage.heading}
       </h2>
       <p className={`${stage.id === 'shelter' ? 'max-w-md' : 'mt-4 max-w-[38ch]'} text-lg text-ground-soft`}>
@@ -271,7 +271,7 @@ function MobileStageText({ stage, progress, active }) {
       style={{ opacity, y, pointerEvents: active ? 'auto' : 'none' }}
       aria-hidden={!active}
     >
-      <h2 className="display text-[2.25rem] leading-[0.94] text-ground-ink">{stage.heading}</h2>
+      <h2 className="display text-[1.85rem] leading-[1.08] text-ground-ink">{stage.heading}</h2>
       <p className="mt-2.5 text-[0.95rem] leading-snug text-ground-soft">{stage.body}</p>
       {isLast && (
         <div className="mt-4 flex flex-col gap-2">
@@ -403,7 +403,7 @@ function ReducedMotionJourney({ listing, railListings, now, stats, user }) {
 
       <section className="border-t border-ground-line py-16 sm:py-20" aria-label="How a food pickup works">
         <Container>
-          <h2 className="display text-4xl text-ground-ink sm:text-5xl">
+          <h2 className="display text-3xl text-ground-ink sm:text-4xl">
             From posted to collected
           </h2>
         </Container>
@@ -418,7 +418,7 @@ function ReducedMotionJourney({ listing, railListings, now, stats, user }) {
                 clipClass={i === 0 ? 'block' : i === 1 ? 'hidden sm:block' : 'hidden lg:block'}
               />
               <div>
-                <h3 className="display-mid text-2xl text-ground-ink">{stage.heading}</h3>
+                <h3 className="display-mid text-xl text-ground-ink">{stage.heading}</h3>
                 <p className="mt-1.5 text-sm text-ground-soft">{stage.body}</p>
               </div>
             </div>
