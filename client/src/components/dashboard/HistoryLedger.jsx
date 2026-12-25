@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import { Link } from 'react-router';
 import { Trash2 } from 'lucide-react';
 import { CATEGORIES, UNITS } from '../../lib/constants';
@@ -5,7 +6,7 @@ import { fmtNumber, fmtWindow } from '../../lib/format';
 import { StatusStamp } from '../StatusStamp';
 import { Button } from '../ui';
 
-export function HistoryLedger({ items, role, now, onAction }) {
+export function HistoryLedger({ items, total = items.length, role, now, onAction, compact = false }) {
   const isDonor = role === 'donor';
 
   return (
@@ -15,7 +16,8 @@ export function HistoryLedger({ items, role, now, onAction }) {
           {isDonor ? 'Past listings' : 'Past collections'}
         </span>
         <span className="num text-ticket-soft">
-          {items.length} record{items.length === 1 ? '' : 's'}
+          {total > items.length && `${items.length} of `}
+          {total} record{total === 1 ? '' : 's'}
         </span>
       </div>
 
@@ -25,9 +27,9 @@ export function HistoryLedger({ items, role, now, onAction }) {
           return (
             <li
               key={listing._id}
-              className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:gap-4"
+              className={clsx('flex flex-col gap-3 px-5 py-4', !compact && 'sm:flex-row sm:items-center sm:gap-4')}
             >
-              <div className="hidden size-10 shrink-0 place-items-center rounded-md bg-ticket-2 sm:grid">
+              <div className={clsx('hidden size-10 shrink-0 place-items-center rounded-md bg-ticket-2', !compact && 'sm:grid')}>
                 <Category.icon className="size-4.5 text-ticket-soft" aria-hidden />
               </div>
 

@@ -1,3 +1,4 @@
+import { useViewportWidth } from '../../hooks/useViewportWidth';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { motion, useMotionValueEvent, useTransform } from 'motion/react';
@@ -22,11 +23,14 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
     ? `${listing.pickupAddress.split(',').at(-1).trim()}${listing.city ? `, ${listing.city}` : ''}`
     : listing.city || 'Pune';
 
+  // Travel is measured on a 1440px screen; wider screens carry the ticket further
+  const spread = Math.min(1.75, Math.max(1, useViewportWidth() / 1440));
+
   // Hero center-low -> Posted left -> Urgent far-left -> Claimed close-up left -> Shelter wide -> Collected right
   const desktopX = useTransform(
     progress,
     [0, 0.16, 0.245, 0.42, 0.60, 0.77, 0.95],
-    [70, -240, -280, -350, -230, -320, 240],
+    [70, -240, -280, -350, -230, -320, 240].map((x) => x * spread),
   );
   const desktopY = useTransform(
     progress,
@@ -87,7 +91,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
   const desktopStubX = useTransform(
     progress,
     [0.56, 0.60, 0.77, 0.86, 0.92],
-    [0, 24, 680, 760, 800],
+    [0, 24, 680, 760, 800].map((x) => x * spread),
   );
   const desktopStubRotate = useTransform(
     progress,

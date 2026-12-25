@@ -290,7 +290,7 @@ export function ClaimTicket({ listing, stubPad, onChange, children }) {
   const { text, actions } = stubContent({ listing, user, location, request, claiming: claiming && busy });
 
   return (
-    <article className="relative mx-auto max-w-4xl pt-1">
+    <article className="relative w-full max-w-4xl pt-1 max-xl:mx-auto">
       <span className="rail-clip absolute -top-3.5 left-[18%] z-20" aria-hidden />
       <span className="rail-clip absolute -top-3.5 right-[18%] z-20" aria-hidden />
       <div className="ticket-shadow">

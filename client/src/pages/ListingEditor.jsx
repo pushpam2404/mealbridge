@@ -1,3 +1,4 @@
+import { OpenTickets } from '../components/OpenTickets';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { toast } from 'sonner';
@@ -98,9 +99,9 @@ function validate(v) {
 
 const FIELD_ORDER = ['title', 'category', 'foodType', 'quantity', 'estServings', 'pickupAddress', 'city', 'pickupStart', 'pickupEnd', 'expiresAt'];
 
-function Section({ title, hint, children }) {
+function Section({ title, hint, className, children }) {
   return (
-    <fieldset className="px-5 py-7 sm:px-8">
+    <fieldset className={clsx('min-w-0 px-5 py-7 sm:px-8', className)}>
       <legend className="display-mid float-left w-full text-2xl">{title}</legend>
       {hint && <p className="clear-both pt-1 text-sm text-ticket-soft">{hint}</p>}
       <div className="clear-both grid gap-5 pt-5">{children}</div>
@@ -221,7 +222,7 @@ export default function ListingEditor() {
 
   if (loadState === 'loading') {
     return (
-      <Container className="max-w-4xl space-y-4 py-12">
+      <Container className="space-y-4 py-12">
         <Skeleton className="h-12 w-1/2" />
         <Skeleton className="h-96 w-full" />
       </Container>
@@ -230,8 +231,9 @@ export default function ListingEditor() {
   if (loadState !== 'ready') {
     const status = loadState.split(':')[1];
     return (
-      <Container className="max-w-3xl py-12">
+      <Container className="py-12">
         <EmptyState
+          beside={<OpenTickets />}
           title={status ? `This listing is ${status === 'completed' ? 'already picked up' : status}` : 'You can’t edit this listing'}
           action={<Button variant="lime" to="/dashboard">Back to my listings</Button>}
         >
@@ -260,14 +262,14 @@ export default function ListingEditor() {
       <div className="steel-rail z-20 lg:sticky! lg:top-16" aria-hidden />
 
       <Container>
-        <div className="items-start gap-12 pt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="items-start gap-12 pt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] 2xl:grid-cols-[minmax(0,1fr)_26rem]">
           <form
             ref={formRef}
             onSubmit={(e) => void submit(e)}
             noValidate
-            className="ticket [&_input]:scroll-mb-28 [&_select]:scroll-mb-28 [&_textarea]:scroll-mb-28"
+            className="ticket xl:grid xl:grid-cols-2 xl:items-start min-[2100px]:grid-cols-3 [&_input]:scroll-mb-28 [&_select]:scroll-mb-28 [&_textarea]:scroll-mb-28"
           >
-        <Section title="What’s the food?" hint="A clear title helps NGOs decide quickly.">
+        <Section className="xl:row-span-2 min-[2100px]:row-span-1" title="What’s the food?" hint="A clear title helps NGOs decide quickly.">
           <Field label="Title" required error={shown('title')}>
             {(a) => <input {...a} name="title" className="field" maxLength={100} placeholder="e.g. Veg biryani, 3 hotel pans" {...bind('title')} />}
           </Field>
@@ -328,7 +330,7 @@ export default function ListingEditor() {
           </div>
         </Section>
 
-        <div className="ticket-tear" aria-hidden />
+        <div className="ticket-tear xl:hidden" aria-hidden />
 
         <Section title="How much is there?" hint="A rough count is fine. It drives the meals-saved total.">
           <div className="grid grid-cols-[1fr_8rem] gap-3">
@@ -352,7 +354,7 @@ export default function ListingEditor() {
           </Field>
         </Section>
 
-        <div className="ticket-tear" aria-hidden />
+        <div className="ticket-tear xl:hidden" aria-hidden />
 
         <Section title="When and where?" hint="The listing comes off the board automatically after its best-before time.">
           <div className="flex flex-wrap gap-2">
@@ -390,7 +392,7 @@ export default function ListingEditor() {
           </Field>
         </Section>
 
-        <div className="flex flex-col-reverse gap-3 border-t border-line px-5 py-6 sm:flex-row sm:justify-end sm:px-8">
+        <div className="flex flex-col-reverse gap-3 border-t border-line px-5 py-6 xl:col-span-full sm:flex-row sm:justify-end sm:px-8">
           <Button variant="secondary" to={editing ? `/listings/${id}` : '/dashboard'}>
             Discard
           </Button>

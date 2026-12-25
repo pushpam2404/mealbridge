@@ -1,3 +1,5 @@
+import { OpenTickets } from '../components/OpenTickets';
+import { firstRowOnly, REST_ANGLES, TICKET_COLS } from '../lib/columns';
 import { useMemo, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import clsx from 'clsx';
@@ -16,7 +18,6 @@ import { ConfirmDialog } from '../components/Modal';
 import { Button, Container, EmptyState, ErrorState, Skeleton } from '../components/ui';
 import { useTitle } from '../hooks/useTitle';
 
-const REST_ANGLES = [-0.9, 0.6, -0.4, 0.8, -0.6, 0.4];
 
 const TABS = {
   donor: [
@@ -96,23 +97,13 @@ function PassTab({ active, onClick, id, count, children }) {
   );
 }
 
-const clipVisibility = (idx) => {
-  if (idx === 0) {
-    return 'block';
-  }
-  if (idx === 1) {
-    return 'hidden sm:block';
-  }
-  if (idx === 2) {
-    return 'hidden lg:block';
-  }
-  return 'hidden';
-};
+// Width each group asks for when two hang side by side
+const share = (items) => ({ flexGrow: items.length, flexBasis: `${Math.min(items.length, 3) * 19}rem` });
 
 function RailGrid({ items, role, now, onAction }) {
   return (
-    <Container>
-      <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    <Container className="@container">
+      <div className={clsx('grid gap-x-6 gap-y-10', TICKET_COLS)}>
         <AnimatePresence mode="popLayout" initial={false}>
           {items.map((listing, idx) => (
             <PassTicket
@@ -122,7 +113,7 @@ function RailGrid({ items, role, now, onAction }) {
               now={now}
               onAction={onAction}
               baseRotate={REST_ANGLES[idx % REST_ANGLES.length]}
-              clipClass={clipVisibility(idx)}
+              clipClass={firstRowOnly(idx)}
             />
           ))}
         </AnimatePresence>
@@ -180,6 +171,7 @@ export default function Dashboard() {
   }, [data]);
 
   const activeItems = buckets[tab] ?? [];
+  const aside = tab !== 'history' && buckets.history.length > 0;
 
   const renderPanel = () => {
     if (error) {
@@ -208,6 +200,7 @@ export default function Dashboard() {
       return (
         <Container className="py-4">
           <EmptyState
+            beside={buckets.history.length === 0 && <OpenTickets />}
             icon={ClipboardList}
             title={
               isDonor
@@ -254,7 +247,7 @@ export default function Dashboard() {
 
     if (tab === 'active' && isDonor) {
       return (
-        <div className="space-y-8">
+        <div className="space-y-8 2xl:flex 2xl:flex-wrap 2xl:items-start 2xl:gap-y-8 2xl:space-y-0">
           {buckets.claimed.length > 0 && (
             <TicketRail
               id="rail-handover"
@@ -262,6 +255,7 @@ export default function Dashboard() {
               meta={`${buckets.claimed.length} claimed, check the pickup code`}
               tone="soon"
               scroll={false}
+              style={share(buckets.claimed)}
             >
               <RailGrid items={buckets.claimed} role={user.role} now={now} onAction={request} />
             </TicketRail>
@@ -273,6 +267,7 @@ export default function Dashboard() {
               meta={`${buckets.open.length} open listing${buckets.open.length === 1 ? '' : 's'}, soonest expiring first`}
               tone="fine"
               scroll={false}
+              style={share(buckets.open)}
             >
               <RailGrid items={buckets.open} role={user.role} now={now} onAction={request} />
             </TicketRail>
@@ -352,8 +347,22 @@ export default function Dashboard() {
         </Container>
       </div>
 
-      <div id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-9">
-        {renderPanel()}
+      <div className={clsx('mt-9', aside && 'xl:grid xl:grid-cols-[minmax(0,1fr)_24rem] xl:items-start')}>
+        <div id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="min-w-0">
+          {renderPanel()}
+          {!isDonor && tab === 'claimed' && !error && activeItems.length > 0 && (
+            <TicketRail label="Open to claim" tone="fine" className="mt-6">
+              <Container>
+                <OpenTickets />
+              </Container>
+            </TicketRail>
+          )}
+        </div>
+        {aside && (
+          <aside className="hidden pr-10 pl-4 xl:block" aria-label="Recent history">
+            <HistoryLedger items={buckets.history.slice(0, 6)} total={buckets.history.length} role={user.role} now={now} onAction={request} compact />
+          </aside>
+        )}
       </div>
 
       <ConfirmDialog {...dialogProps}>

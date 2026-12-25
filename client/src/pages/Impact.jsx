@@ -138,9 +138,9 @@ export default function Impact() {
       </div>
 
       {/* Lead directly with the weekly trend and hang the confirmed ledger receipt beside it */}
-      <div className="relative">
-        <div className="steel-rail relative z-10" aria-hidden />
-        <Container className="relative z-20 -mt-2 pb-12">
+      <div className="relative xl:grid xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:items-start">
+        <div className="steel-rail relative z-10 xl:col-span-full" aria-hidden />
+        <Container className="relative z-20 -mt-2 pb-12 xl:pr-0">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-12">
             <div className="pt-7">
               {loading && !data ? (
@@ -155,10 +155,9 @@ export default function Impact() {
             <ImpactReceipt data={data} loading={loading} />
           </div>
         </Container>
-      </div>
 
-      <div className="border-t border-ground-line bg-ground-deep/65 pt-12 pb-6">
-        <Container className="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)] lg:items-start lg:gap-12">
+      <div className="border-t border-ground-line bg-ground-deep/65 pt-12 pb-6 xl:col-start-2 xl:border-0 xl:bg-transparent xl:pt-5">
+        <Container className="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)] lg:items-start lg:gap-12 xl:grid-cols-1">
           {loading && !data ? (
             <Skeleton className="h-96 w-full" />
           ) : (
@@ -185,6 +184,7 @@ export default function Impact() {
             </div>
           </section>
         </Container>
+      </div>
       </div>
     </div>
   );

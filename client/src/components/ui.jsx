@@ -76,7 +76,18 @@ export function Skeleton({ className }) {
   return <div className={clsx('skeleton-pass', className)} aria-hidden />;
 }
 
-export function EmptyState({ icon: Icon, title, children, action }) {
+// `beside` fills the rest of a wide screen with something useful.
+export function EmptyState({ beside, ...props }) {
+  if (!beside) { return <EmptyBox {...props} />; }
+  return (
+    <div className="grid items-start gap-10 xl:grid-cols-[minmax(0,34rem)_minmax(0,1fr)]">
+      <EmptyBox {...props} />
+      {beside}
+    </div>
+  );
+}
+
+function EmptyBox({ icon: Icon, title, children, action }) {
   return (
     <div className="flex flex-col items-center rounded-md border-2 border-dashed border-ground-line px-6 py-14 text-center">
       {Icon && <Icon className="mb-4 size-10 text-ground-soft" strokeWidth={1.5} aria-hidden />}
@@ -101,5 +112,5 @@ export function ErrorState({ error, onRetry }) {
 }
 
 export function Container({ className, children }) {
-  return <div className={clsx('mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10', className)}>{children}</div>;
+  return <div className={clsx('w-full px-4 sm:px-6 lg:px-10', className)}>{children}</div>;
 }

@@ -1,5 +1,6 @@
 import { useReducedMotion } from 'motion/react';
 import { Button, Container } from '../components/ui';
+import { OpenTickets } from '../components/OpenTickets';
 import { useTitle } from '../hooks/useTitle';
 
 const JAGGED_BOTTOM =
@@ -17,7 +18,8 @@ export default function NotFound() {
       <div className="relative overflow-x-clip">
         <div className="steel-rail relative z-10" aria-hidden />
 
-        <Container className="relative z-20 -mt-2 flex flex-col items-center">
+        <Container className="relative z-20 -mt-2 grid items-start gap-10 xl:grid-cols-[28rem_minmax(0,1fr)]">
+          <div className="flex w-full flex-col items-center">
           <div
             className={
               reduced
@@ -74,6 +76,8 @@ export default function NotFound() {
               Go home
             </Button>
           </div>
+          </div>
+          <OpenTickets className="hidden xl:block" />
         </Container>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { OpenTickets } from '../components/OpenTickets';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { toast } from 'sonner';
@@ -140,8 +141,8 @@ export default function AuthPage({ mode }) {
       <div className="relative">
         <div className="steel-rail relative z-10" aria-hidden />
 
-        <Container className="relative z-20 -mt-2 max-w-5xl">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-12">
+        <Container className="relative z-20 -mt-2">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-12 xl:grid-cols-[minmax(0,36rem)_21rem_minmax(0,1fr)]">
             <div className="ticket-shadow relative pt-1">
               <span
                 className="rail-clip pointer-events-none absolute -top-3.5 left-1/2 z-20 -translate-x-1/2"
@@ -326,6 +327,7 @@ export default function AuthPage({ mode }) {
             </div>
 
             <DemoStub busy={busy} onDemo={(role) => void demo(role)} />
+            <OpenTickets className="hidden xl:block" />
           </div>
         </Container>
       </div>

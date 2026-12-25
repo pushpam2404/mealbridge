@@ -4,6 +4,7 @@ import { TicketFace } from '../Ticket';
 
 const LEFT_SLOTS = [
   { baseLeft: -810, angle: -2.2, depth: 0.9 },
+  { baseLeft: -1115, angle: 1.2, depth: 0.91 },
   { baseLeft: -505, angle: 1.5, depth: 0.93 },
   { baseLeft: -215, angle: -1.4, depth: 0.89 },
 ];
@@ -11,6 +12,7 @@ const LEFT_SLOTS = [
 const RIGHT_SLOTS = [
   { baseLeft: 295, angle: 1.8, depth: 0.92 },
   { baseLeft: 590, angle: -2.0, depth: 0.89 },
+  { baseLeft: 885, angle: 1.3, depth: 0.93 },
 ];
 
 function DraggableNeighbor({ listing, now, xOffset, angle, depth, sweepDir, progress }) {

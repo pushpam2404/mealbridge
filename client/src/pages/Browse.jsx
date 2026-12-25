@@ -1,3 +1,5 @@
+import { OpenTickets } from '../components/OpenTickets';
+import { REST_ANGLES } from '../lib/columns';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { LayoutGroup, motion } from 'motion/react';
@@ -20,7 +22,6 @@ const SORTS = {
   largest: 'Feeds the most',
 };
 
-const REST_ANGLES = [-1.1, 0.7, -0.4, 0.9, -0.8, 0.5];
 
 const URGENCY_RAILS = [
   { key: 'urgent', label: 'Urgent, under 1 hour', tone: 'urgent' },
@@ -170,8 +171,8 @@ export default function Browse() {
 
       {/* Compact pass control bar — keeps the steel ticket rails immediately visible */}
       <div className="border-y border-ground-line bg-ground-deep/80">
-        <Container className="py-3.5">
-          <div className="grid grid-cols-2 gap-2.5 md:grid-cols-[minmax(0,1fr)_11.5rem_12.5rem]">
+        <Container className="py-3.5 2xl:flex 2xl:items-center 2xl:gap-6">
+          <div className="grid grid-cols-2 gap-2.5 md:grid-cols-[minmax(0,1fr)_11.5rem_12.5rem] 2xl:w-[52rem] 2xl:shrink-0">
             <label className="relative col-span-2 block md:col-span-1">
               <span className="sr-only">Search listings</span>
               <Search
@@ -217,7 +218,7 @@ export default function Browse() {
             </label>
           </div>
 
-          <div className="rail-scroll mt-3 flex items-center gap-2 overflow-x-auto pb-0.5">
+          <div className="rail-scroll mt-3 flex min-w-0 items-center gap-2 overflow-x-auto pb-0.5 2xl:mt-0">
             <LayoutGroup id="category">
               <div className="flex shrink-0 items-center gap-1.5" role="group" aria-label="Category">
                 <FilterChip group="category" active={!category} onClick={() => update({ category: '' })}>
@@ -254,7 +255,14 @@ export default function Browse() {
         </Container>
       </div>
 
-      <div className={clsx('mt-9 space-y-6', loading && data && 'opacity-65 transition-opacity')} aria-busy={loading}>
+      <div
+        className={clsx(
+          'mt-9 space-y-6',
+          order === 'expiring' && 'xl:flex xl:flex-wrap xl:items-start xl:gap-y-6 xl:space-y-0',
+          loading && data && 'opacity-65 transition-opacity',
+        )}
+        aria-busy={loading}
+      >
         {error ? (
           <Container>
             <ErrorState error={error} onRetry={reload} />
@@ -268,8 +276,9 @@ export default function Browse() {
             ))}
           </TicketRail>
         ) : items.length === 0 ? (
-          <Container className="py-4">
+          <Container className="w-full py-4">
             <EmptyState
+              beside={filtered && <OpenTickets label="Open without your filters" />}
               icon={SearchX}
               title={filtered ? 'Nothing matches these filters' : 'No food is waiting right now'}
               action={
@@ -298,6 +307,8 @@ export default function Browse() {
               meta={`${rail.items.length} listing${rail.items.length === 1 ? '' : 's'}`}
               tone={rail.tone}
               scroll
+              // Short groups share a row, so their bars join into one rail.
+              style={{ flexGrow: rail.items.length, flexBasis: `${Math.min(rail.items.length, 3) * 21.5 + 3}rem` }}
             >
               {rail.items.map((listing, idx) => (
                 <RailTicket key={listing._id} listing={listing} now={now} index={idx} />
@@ -312,7 +323,7 @@ export default function Browse() {
             scroll={false}
           >
             <Container>
-              <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,19rem),1fr))] gap-x-6 gap-y-10">
                 {items.map((listing, idx) => (
                   <div key={listing._id} style={travelStyle(listing._id)}>
                     <Ticket

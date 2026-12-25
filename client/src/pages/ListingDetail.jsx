@@ -1,3 +1,4 @@
+import { OpenTickets } from '../components/OpenTickets';
 import { Link, useParams } from 'react-router';
 import { motion } from 'motion/react';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
@@ -107,6 +108,9 @@ function Order({ listing, now }) {
   );
 }
 
+// The ticket keeps a readable width; other open tickets take the rest of the rail.
+const SPLIT = 'xl:grid xl:grid-cols-[minmax(0,56rem)_minmax(0,1fr)] xl:items-start xl:gap-10';
+
 export default function ListingDetail() {
   const { id } = useParams();
   const now = useNow();
@@ -120,7 +124,7 @@ export default function ListingDetail() {
       <div className="pt-16" aria-busy="true">
         <TicketRail>
           <Container>
-            <TicketSkeleton className="mx-auto max-w-4xl" height={460} />
+            <TicketSkeleton className="max-w-4xl max-xl:mx-auto" height={460} />
           </Container>
         </TicketRail>
       </div>
@@ -130,7 +134,7 @@ export default function ListingDetail() {
     return (
       <Container className="py-12">
         {error.status === 404 || error.status === 400 ? (
-          <EmptyState title="This listing doesn’t exist" action={<Button variant="lime" to="/browse">Browse open listings</Button>}>
+          <EmptyState beside={<OpenTickets exclude={id} />} title="This listing doesn’t exist" action={<Button variant="lime" to="/browse">Browse open listings</Button>}>
             It may have been deleted by the donor.
           </EmptyState>
         ) : (
@@ -146,19 +150,21 @@ export default function ListingDetail() {
   return (
     <div className="pt-5 pb-12">
       <Container className="pb-4">
-        <div className="mx-auto max-w-4xl">
+        <div className={clsx('max-xl:mx-auto max-xl:max-w-4xl', SPLIT, 'xl:items-end')}>
           <Link to="/browse" className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-semibold text-ground-soft hover:text-ground-ink">
             <ArrowLeft className="size-4" aria-hidden />
             All listings
           </Link>
+          <p className="display-mid hidden text-xl text-ground-ink xl:block">Also open now</p>
         </div>
       </Container>
       <TicketRail>
-        <Container>
+        <Container className={SPLIT}>
           <ClaimTicket key={listing._id} listing={listing} stubPad={live ? life.stubPad : 28} onChange={reload}>
             <Band listing={listing} life={life} now={now} />
             <Order listing={listing} now={now} />
           </ClaimTicket>
+          <OpenTickets exclude={listing._id} label="Also open now" className="hidden xl:block" />
         </Container>
       </TicketRail>
     </div>

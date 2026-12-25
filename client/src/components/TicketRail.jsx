@@ -15,6 +15,7 @@ export function TicketRail({
   scroll = false,
   id,
   headingLevel: H = 'h2',
+  style,
 }) {
   const toneText = {
     urgent: 'text-tomato-bright',
@@ -32,7 +33,7 @@ export function TicketRail({
   const rail = useRailThrow();
 
   return (
-    <section id={id} className={clsx('w-full', className)}>
+    <section id={id} style={style} className={clsx('w-full min-w-0 max-w-full', className)}>
       {(label || meta) && (
         <Container className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           {label && (
@@ -49,7 +50,7 @@ export function TicketRail({
         <div className="steel-rail relative z-10" aria-hidden />
 
         {scroll ? (
-          <div {...rail} className="rail-scroll relative z-20 -mt-5 snap-x snap-mandatory overflow-x-auto pt-5 pb-10 pl-[max(1rem,calc((100%-80rem)/2+1rem))] pr-4 sm:pl-[max(1.5rem,calc((100%-80rem)/2+1.5rem))] sm:pr-6 lg:pl-[max(2.5rem,calc((100%-80rem)/2+2.5rem))] lg:pr-10 [scroll-padding-inline-start:max(1rem,calc((100%-80rem)/2+1rem))] sm:[scroll-padding-inline-start:max(1.5rem,calc((100%-80rem)/2+1.5rem))] lg:[scroll-padding-inline-start:max(2.5rem,calc((100%-80rem)/2+2.5rem))]">
+          <div {...rail} className="rail-scroll relative z-20 -mt-5 snap-x snap-mandatory overflow-x-auto pt-5 pb-10 px-4 sm:px-6 lg:px-10 [scroll-padding-inline-start:1rem] sm:[scroll-padding-inline-start:1.5rem] lg:[scroll-padding-inline-start:2.5rem]">
             <div className="relative flex w-max items-start gap-5 sm:gap-6">
               {children}
             </div>
