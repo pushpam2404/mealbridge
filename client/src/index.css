@@ -32,13 +32,13 @@
   --pick: #f4b41a;
   --on-pick: #2a1030;
 
-  /* Urgent is chilli red, soon is red-onion magenta, later is brinjal */
+  /* Urgent is chilli red, soon is violet, later is brinjal */
   --tomato: #bd1a14;
   --tomato-bright: #8a0006;
   --tomato-soft: #fde3e0;
-  --soon: #8a0f66;
-  --soon-bright: #7c0d70;
-  --soon-soft: #ffd8ee;
+  --soon: #4a0f78;
+  --soon-bright: #6a1cb0;
+  --soon-soft: #d9b8f4;
 
   /* Food marks */
   --veg: #188136;
@@ -81,12 +81,14 @@
     --accent-hover: #ffc84d;
     --on-accent: #22092a;
     --tomato-bright: #ff8a78;
-    --soon-bright: #ff9cda;
+    --soon-bright: #c7a4ff;
     --chart: #f4b41a;
     --pass-field: #17041d;
     --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d0b6d6' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     color-scheme: dark;
     --ticket: #f4eff5;
+    --code: #f4b41a;
+    --on-code: #22092a;
     --ticket-2: #e8e0ea;
     --ticket-line: #cbbfd0;
     --steel-top: #c9c1ce;
@@ -111,7 +113,7 @@
   --accent-hover: #ffc84d;
   --on-accent: #22092a;
   --tomato-bright: #ff8a78;
-  --soon-bright: #ff9cda;
+  --soon-bright: #c7a4ff;
   --chart: #f4b41a;
   --pass-field: #17041d;
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d0b6d6' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -124,6 +126,8 @@
 
 :root[data-theme='dark'] {
   --ticket: #f4eff5;
+  --code: #f4b41a;
+  --on-code: #22092a;
   --ticket-2: #e8e0ea;
   --ticket-line: #cbbfd0;
   --steel-top: #c9c1ce;

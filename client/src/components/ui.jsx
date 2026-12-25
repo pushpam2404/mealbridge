@@ -27,7 +27,7 @@ export const Button = forwardRef(function Button(
   const cls = clsx(
     'inline-flex shrink-0 items-center justify-center rounded-md font-semibold whitespace-nowrap',
     'transition-[background-color,color,box-shadow,filter,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]',
-    'disabled:opacity-50 disabled:active:scale-100',
+    'disabled:bg-ticket-2 disabled:text-ticket-soft disabled:active:scale-100',
     variants[variant],
     sizes[size],
     className,
