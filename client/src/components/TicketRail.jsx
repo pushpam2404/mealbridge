@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import { Container } from './ui';
+import { useRailThrow } from './rail/useRailThrow';
 
 /**
  * Full-width brushed stainless steel kitchen pass rail.
@@ -28,6 +29,7 @@ export function TicketRail({
     fine: 'bg-lime',
     default: 'bg-ground-line',
   }[tone];
+  const rail = useRailThrow();
 
   return (
     <section id={id} className={clsx('w-full', className)}>
@@ -47,8 +49,8 @@ export function TicketRail({
         <div className="steel-rail relative z-10" aria-hidden />
 
         {scroll ? (
-          <div className="rail-scroll relative z-20 -mt-5 overflow-x-auto pt-5 pb-10 pl-[max(1rem,calc((100%-80rem)/2+1rem))] pr-4 sm:pl-[max(1.5rem,calc((100%-80rem)/2+1.5rem))] sm:pr-6 lg:pl-[max(2.5rem,calc((100%-80rem)/2+2.5rem))] lg:pr-10 [scroll-padding-inline-start:max(1rem,calc((100%-80rem)/2+1rem))] sm:[scroll-padding-inline-start:max(1.5rem,calc((100%-80rem)/2+1.5rem))] lg:[scroll-padding-inline-start:max(2.5rem,calc((100%-80rem)/2+2.5rem))]">
-            <div className="flex w-max snap-x snap-mandatory items-start gap-5 sm:gap-6">
+          <div {...rail} className="rail-scroll relative z-20 -mt-5 snap-x snap-mandatory overflow-x-auto pt-5 pb-10 pl-[max(1rem,calc((100%-80rem)/2+1rem))] pr-4 sm:pl-[max(1.5rem,calc((100%-80rem)/2+1.5rem))] sm:pr-6 lg:pl-[max(2.5rem,calc((100%-80rem)/2+2.5rem))] lg:pr-10 [scroll-padding-inline-start:max(1rem,calc((100%-80rem)/2+1rem))] sm:[scroll-padding-inline-start:max(1.5rem,calc((100%-80rem)/2+1.5rem))] lg:[scroll-padding-inline-start:max(2.5rem,calc((100%-80rem)/2+2.5rem))]">
+            <div className="relative flex w-max items-start gap-5 sm:gap-6">
               {children}
             </div>
           </div>
