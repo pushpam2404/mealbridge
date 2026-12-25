@@ -17,7 +17,7 @@ export function CarriedParcel({ listingId }) {
   const rotate = useTransform(carried, [0, 0.25, 0.5, 0.75, 1], [-9, 4, -6, 4, 0]);
 
   return (
-    <div ref={ref} className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-24 justify-center md:-top-36 md:h-60">
+    <div ref={ref} className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-24 justify-center md:h-36 motion-safe:md:-top-36 motion-safe:md:h-60">
       <motion.div style={reduced ? undefined : { x, y, rotate }}>
         <motion.div
           className="cursor-grab active:cursor-grabbing md:pointer-events-auto"
@@ -27,7 +27,7 @@ export function CarriedParcel({ listingId }) {
           dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
           whileDrag={{ rotate: 8 }}
         >
-          <Tiffin listingId={listingId} className="h-24 md:h-60" />
+          <Tiffin listingId={listingId} className="h-24 md:h-36 motion-safe:md:h-60" />
         </motion.div>
       </motion.div>
     </div>

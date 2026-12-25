@@ -24,7 +24,9 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
     : listing.city || 'Pune';
 
   // Travel is measured on a 1440px screen; wider screens carry the ticket further
-  const spread = Math.min(1.75, Math.max(1, useViewportWidth() / 1440));
+  const viewport = useViewportWidth();
+  const spread = Math.min(1.75, Math.max(1, viewport / 1440));
+  const grow = Math.min(1.25, Math.max(1, viewport / 2048));
 
   // Hero center-low -> Posted left -> Urgent far-left -> Claimed close-up left -> Shelter wide -> Collected right
   const desktopX = useTransform(
@@ -40,7 +42,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
   const desktopScale = useTransform(
     progress,
     [0, 0.16, 0.245, 0.42, 0.60, 0.77, 0.95],
-    [0.86, 0.98, 1.0, 0.96, 1.04, 0.86, 1.02],
+    [0.86, 0.98, 1.0, 0.96, 1.04, 0.86, 1.02].map((s) => s * grow),
   );
   const desktopRotate = useTransform(
     progress,

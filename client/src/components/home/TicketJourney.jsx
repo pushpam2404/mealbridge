@@ -11,11 +11,11 @@ import { STAGES } from './stageData';
 function HeroHeader({ stats, user }) {
   return (
     <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-      <div className="max-w-3xl">
+      <div className="min-w-0 max-w-3xl xl:max-w-[66rem]">
         <h1 className="display text-[clamp(2.2rem,3.9vw,4.25rem)] leading-[1.02] text-ground-ink">
           Tonight’s leftovers can be someone’s dinner
         </h1>
-        <p className="mt-3.5 max-w-[56ch] text-base text-ground-soft sm:text-lg">
+        <p className="mt-3.5 max-w-[56ch] text-base text-ground-soft sm:text-lg xl:max-w-[88ch]">
           Restaurants, hostels and caterers post surplus food. Nearby NGOs claim it and pick it up before it spoils.
         </p>
       </div>

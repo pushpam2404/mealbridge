@@ -20,8 +20,8 @@ export function HandoverMoment() {
         <motion.div
           key={listingId}
           className="pointer-events-none fixed bottom-2 left-0 z-40"
-          initial={{ x: '-240px', y: 0, rotate: -8 }}
-          animate={{ x: '100vw', y: [0, -22, 0, -22, 0, -22, 0], rotate: [-8, 6, -6, 6, -6, 6, 0] }}
+          initial={{ x: -240, y: 0, rotate: -8 }}
+          animate={{ x: window.innerWidth, y: [0, -22, 0, -22, 0, -22, 0], rotate: [-8, 6, -6, 6, -6, 6, 0] }}
           transition={{ duration: 2.2, ease: 'linear' }}
           onAnimationComplete={() => setListingId(null)}
         >
