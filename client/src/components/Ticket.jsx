@@ -63,7 +63,7 @@ export function TicketFace({
           <Category.icon className="size-3.5 shrink-0" aria-hidden />
           <span className="truncate">{Category.label}</span>
         </span>
-        <StatusStamp status={listing.status} />
+        {listing.status !== 'available' && <StatusStamp status={listing.status} />}
       </div>
 
       {/* Main order body */}

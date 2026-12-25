@@ -47,8 +47,8 @@ export function TicketRail({
         <div className="steel-rail relative z-10" aria-hidden />
 
         {scroll ? (
-          <div className="rail-scroll relative z-20 -mt-5 overflow-x-auto pt-5 pb-10">
-            <div className="mx-auto flex w-max min-w-full max-w-7xl snap-x snap-mandatory items-start gap-5 px-4 sm:gap-6 sm:px-6 lg:px-10">
+          <div className="rail-scroll relative z-20 -mt-5 overflow-x-auto pt-5 pb-10 pl-[max(1rem,calc((100%-80rem)/2+1rem))] pr-4 sm:pl-[max(1.5rem,calc((100%-80rem)/2+1.5rem))] sm:pr-6 lg:pl-[max(2.5rem,calc((100%-80rem)/2+2.5rem))] lg:pr-10 [scroll-padding-inline-start:max(1rem,calc((100%-80rem)/2+1rem))] sm:[scroll-padding-inline-start:max(1.5rem,calc((100%-80rem)/2+1.5rem))] lg:[scroll-padding-inline-start:max(2.5rem,calc((100%-80rem)/2+2.5rem))]">
+            <div className="flex w-max snap-x snap-mandatory items-start gap-5 sm:gap-6">
               {children}
             </div>
           </div>
