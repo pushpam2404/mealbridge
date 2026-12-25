@@ -219,6 +219,7 @@ export function ClaimTicket({ listing, stubPad, onChange, children }) {
     onSuccess: (type) => {
       if (type === 'delete') { return navigate('/dashboard', { replace: true }); }
       setClaimedHere(type === 'claim');
+      setReason(null);
       if (type === 'unclaim') {
         fired.current = false;
         setFreed(false);
