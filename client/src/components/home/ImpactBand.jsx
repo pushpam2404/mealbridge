@@ -10,16 +10,19 @@ export function ImpactBand({ stats }) {
   const max = Math.max(1, ...weekly.map((w) => w.meals));
 
   return (
-    <section className="border-t border-ground-line bg-ground-alt py-20 sm:py-24" aria-labelledby="impact-heading">
+    <section className="border-t border-ground-line bg-ground-alt py-20 sm:py-28" aria-labelledby="impact-heading">
       <Container className="grid items-end gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <div>
-          <h2 id="impact-heading" className="display text-[clamp(2.5rem,5.5vw,4.1rem)] text-ground-ink">
+          <h2 id="impact-heading" className="display text-[clamp(2.8rem,6vw,4.6rem)] leading-[0.92] text-ground-ink">
             {stats ? `${fmtNumber(stats.totals.meals)} meals that didn’t end up in a bin` : 'Every confirmed pickup is counted'}
           </h2>
           <p className="mt-5 max-w-md text-lg text-ground-soft">
             {stats
-              ? `That is ${fmtNumber(stats.totals.kg)} kg of food across ${fmtNumber(stats.totals.pickups)} confirmed pickups, and roughly ${fmtNumber(Math.round(stats.totals.co2))} kg of CO₂e kept out of landfill. On this demo, totals include sample pickups.`
-              : 'Meals, kilograms and emissions avoided are tallied from pickups marked done by either side. Expired and cancelled listings are left out. On this demo, totals include sample pickups.'}
+              ? `That is ${fmtNumber(stats.totals.kg)} kg of food across ${fmtNumber(stats.totals.pickups)} confirmed pickups, and roughly ${fmtNumber(Math.round(stats.totals.co2))} kg of CO₂e kept out of landfill.`
+              : 'Meals, kilograms and emissions avoided are tallied from pickups marked done by either side. Expired and cancelled listings are left out.'}
+          </p>
+          <p className="mt-3 max-w-md text-sm font-medium text-ground-ink/90">
+            On this demo, totals include sample pickups.
           </p>
           <div className="mt-8">
             <Button to="/impact" variant="pass-secondary" size="lg">
@@ -32,7 +35,7 @@ export function ImpactBand({ stats }) {
           {weekly.length > 0 ? (
             <>
               <div
-                className="flex h-52 items-end gap-1.5 border-b border-ground-line pb-2 sm:gap-2.5"
+                className="flex h-56 items-end gap-1.5 border-b border-ground-line pb-2 sm:gap-2.5"
                 role="img"
                 aria-label="Meals rescued per week over the last twelve weeks"
               >

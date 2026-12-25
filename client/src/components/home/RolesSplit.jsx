@@ -1,61 +1,112 @@
-import { Building2, Check, HandHeart } from 'lucide-react';
+import { Store, Truck } from 'lucide-react';
 import { Button, Container } from '../ui';
-
-const SIDES = [
-  {
-    icon: Building2,
-    title: 'For restaurants, hostels and caterers',
-    points: [
-      'Post surplus in under a minute',
-      'Set a pickup window that fits your shift',
-      'See how many people your kitchen has fed',
-    ],
-    cta: 'Start donating',
-    to: '/register?role=donor',
-  },
-  {
-    icon: HandHeart,
-    title: 'For NGOs, shelters and volunteers',
-    points: [
-      'See what is open nearby, soonest-expiring first',
-      'Claim a pickup with one confirmation',
-      'Get the kitchen’s phone and address once claimed',
-    ],
-    cta: 'Start receiving',
-    to: '/register?role=receiver',
-  },
-];
 
 export function RolesSplit() {
   return (
-    <section className="border-t border-ground-line bg-ground py-20 sm:py-24" aria-labelledby="roles-heading">
+    <section className="border-t border-ground-line bg-ground py-20 sm:py-28" aria-labelledby="roles-heading">
       <Container>
-        <h2 id="roles-heading" className="display max-w-2xl text-[clamp(2.4rem,5vw,3.6rem)] text-ground-ink">
-          Two sides of the same pass
-        </h2>
-
-        <div className="mt-12 grid gap-12 border-t border-ground-line pt-10 md:grid-cols-2 md:gap-0 md:divide-x md:divide-ground-line">
-          {SIDES.map((side, i) => (
-            <div key={side.title} className={i === 0 ? 'flex flex-col md:pr-12' : 'flex flex-col md:pl-12'}>
-              <side.icon className="size-7 text-lime" strokeWidth={1.75} aria-hidden />
-              <h3 className="display-mid mt-5 text-3xl text-ground-ink">{side.title}</h3>
-              <ul className="mt-5 flex-1 space-y-3 text-base text-ground-soft">
-                {side.points.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <Check className="mt-0.5 size-5 shrink-0 text-lime" aria-hidden />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8">
-                <Button to={side.to} variant={i === 0 ? 'lime' : 'pass-secondary'}>
-                  {side.cta}
-                </Button>
-              </div>
-            </div>
-          ))}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <h2 id="roles-heading" className="display max-w-2xl text-[clamp(2.8rem,5.8vw,4.5rem)] leading-[0.92] text-ground-ink">
+            Pick your ticket on the rail
+          </h2>
+          <p className="max-w-xs text-base text-ground-soft">
+            One account posts surplus food. The other claims and collects it.
+          </p>
         </div>
       </Container>
+
+      <div className="mt-10 w-full">
+        <div className="steel-rail relative z-10" aria-hidden />
+        <Container className="relative z-20 -mt-1 grid gap-10 pt-0 md:grid-cols-2 md:gap-12 lg:gap-16">
+          {/* Donor action ticket */}
+          <div className="ticket-shadow relative pt-1 md:-rotate-[1.1deg] md:origin-[50%_-14px]">
+            <span className="rail-clip pointer-events-none absolute -top-3.5 left-1/2 z-20 -translate-x-1/2" aria-hidden />
+            <article className="ticket ticket-serrated overflow-hidden text-ticket-ink">
+              <div className="flex items-center justify-between bg-ticket-2 px-5 py-2.5 text-sm font-semibold text-ticket-ink">
+                <span className="inline-flex items-center gap-2">
+                  <Store className="size-4" aria-hidden />
+                  Kitchen or hostel
+                </span>
+                <span className="text-ticket-soft">Post surplus</span>
+              </div>
+
+              <div className="p-6 sm:p-8">
+                <h3 className="display text-[clamp(2.2rem,4vw,3.1rem)] leading-[0.94] text-ticket-ink">
+                  Put tonight’s leftover food on the rail
+                </h3>
+                <p className="mt-3 max-w-md text-base text-ticket-soft">
+                  Restaurants, hostels, bakeries and caterers list what is left after service with a pickup window and
+                  best-before time.
+                </p>
+
+                <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-ticket-line pt-4 text-sm">
+                  <div>
+                    <dt className="text-ticket-soft">Window</dt>
+                    <dd className="mt-0.5 font-semibold text-ticket-ink">Set to match your shift</dd>
+                  </div>
+                  <div>
+                    <dt className="text-ticket-soft">Contact details</dt>
+                    <dd className="mt-0.5 font-semibold text-ticket-ink">Shown only after a claim</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="ticket-tear" aria-hidden />
+
+              <div className="flex items-center justify-between gap-4 px-6 pt-5 pb-9 sm:px-8">
+                <span className="text-sm font-medium text-ticket-soft">Donor account</span>
+                <Button to="/register?role=donor" variant="primary" size="lg">
+                  Start donating
+                </Button>
+              </div>
+            </article>
+          </div>
+
+          {/* Receiver action ticket */}
+          <div className="ticket-shadow relative pt-1 md:translate-y-4 md:rotate-[1.0deg] md:origin-[50%_-14px]">
+            <span className="rail-clip pointer-events-none absolute -top-3.5 left-1/2 z-20 -translate-x-1/2" aria-hidden />
+            <article className="ticket ticket-serrated overflow-hidden text-ticket-ink">
+              <div className="flex items-center justify-between bg-lime px-5 py-2.5 text-sm font-semibold text-on-lime">
+                <span className="inline-flex items-center gap-2">
+                  <Truck className="size-4" aria-hidden />
+                  NGO or volunteer
+                </span>
+                <span>Claim pickup</span>
+              </div>
+
+              <div className="p-6 sm:p-8">
+                <h3 className="display text-[clamp(2.2rem,4vw,3.1rem)] leading-[0.94] text-ticket-ink">
+                  Claim food closest to its deadline
+                </h3>
+                <p className="mt-3 max-w-md text-base text-ticket-soft">
+                  Shelters, community kitchens and volunteer teams browse soonest-expiring tickets first and tear the
+                  stub to lock a pickup.
+                </p>
+
+                <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-ticket-line pt-4 text-sm">
+                  <div>
+                    <dt className="text-ticket-soft">On claim</dt>
+                    <dd className="mt-0.5 font-semibold text-ticket-ink">Six-character pickup code</dd>
+                  </div>
+                  <div>
+                    <dt className="text-ticket-soft">If plans change</dt>
+                    <dd className="mt-0.5 font-semibold text-ticket-ink">Release back to the rail</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="ticket-tear" aria-hidden />
+
+              <div className="flex items-center justify-between gap-4 px-6 pt-5 pb-9 sm:px-8">
+                <span className="text-sm font-medium text-ticket-soft">Receiver account</span>
+                <Button to="/register?role=receiver" variant="lime" size="lg">
+                  Start receiving
+                </Button>
+              </div>
+            </article>
+          </div>
+        </Container>
+      </div>
     </section>
   );
 }

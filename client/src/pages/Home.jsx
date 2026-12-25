@@ -14,16 +14,22 @@ export default function Home() {
   const { user } = useAuth();
   const now = useNow();
   const { data: stats } = useAsync(() => api.stats(), []);
-  const { data: live } = useAsync(() => api.listings({ limit: 1, sort: 'expiring' }), []);
+  const { data: live } = useAsync(() => api.listings({ limit: 8, sort: 'expiring' }), []);
 
+  const items = live?.items;
   const heroListing = useMemo(
-    () => live?.items?.[0] ?? fallbackTicket(now),
-    [live?.items, now],
+    () => items?.[0] ?? fallbackTicket(now),
+    [items, now],
+  );
+
+  const railListings = useMemo(
+    () => (items && items.length > 1 ? items.slice(1) : []),
+    [items],
   );
 
   return (
     <>
-      <TicketJourney listing={heroListing} now={now} stats={stats} user={user} />
+      <TicketJourney listing={heroListing} railListings={railListings} now={now} stats={stats} user={user} />
       <ImpactBand stats={stats} />
       <RolesSplit />
     </>

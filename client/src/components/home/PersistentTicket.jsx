@@ -6,9 +6,10 @@ import { fmtDayInline, fmtNumber, fmtTime, pickupCode } from '../../lib/format';
 import { FoodMark } from '../FoodMark';
 
 /**
- * The ONE persistent ticket that travels from hero -> posted -> expiring rail
- * -> perforation tear (claimed) -> shelter handover -> collected stamp.
- * Never fades out or swaps DOM nodes; every state is driven by the same scroll progress.
+ * The ONE persistent ticket that commands the hero rail and transforms through all 5 stages:
+ * Hero (front of crowded rail) -> Posted (big left) -> On the rail (slides hard left to urgent end)
+ * -> Claimed (huge close-up perforation tear) -> To the shelter (torn stub travels ACROSS screen)
+ * -> Collected (centered, oversized PICKED UP stamp slams down).
  */
 export function PersistentTicket({ listing, now, progress, compact = false }) {
   const Category = CATEGORIES[listing.category] ?? CATEGORIES.cooked;
@@ -17,72 +18,96 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
     ? `${listing.pickupAddress.split(',').at(-1).trim()}${listing.city ? `, ${listing.city}` : ''}`
     : listing.city || 'Pune';
 
-  // Continuous physics along the full-width rail (GPU transform only)
-  const slideX = useTransform(progress, [0, 0.22, 0.44, 0.64, 0.81, 0.96], [0, -10, -88, 0, 26, 0]);
-  const tilt = useTransform(
+  // Hero center-low -> Posted left -> Urgent far-left -> Claimed close-up left -> Shelter wide -> Collected right
+  const desktopX = useTransform(
     progress,
-    [0, 0.16, 0.34, 0.46, 0.60, 0.72, 0.82, 0.96],
-    [-1.6, 1.2, -0.6, -3.0, -1.0, 0.8, 2.2, 0],
+    [0, 0.16, 0.245, 0.42, 0.60, 0.77, 0.95],
+    [70, -240, -280, -350, -230, -320, 240],
   );
-  const scale = useTransform(
+  const desktopY = useTransform(
     progress,
-    [0, 0.44, 0.64, 0.81, 0.96],
-    compact ? [0.96, 0.95, 0.94, 0.93, 0.95] : [1, 0.98, 1, 0.96, 0.99],
+    [0, 0.245, 0.42, 0.60, 0.77, 0.95],
+    [0, 0, 0, 0, 0, 0],
+  );
+  const desktopScale = useTransform(
+    progress,
+    [0, 0.16, 0.245, 0.42, 0.60, 0.77, 0.95],
+    [0.86, 0.98, 1.0, 0.96, 1.04, 0.86, 1.02],
+  );
+  const desktopRotate = useTransform(
+    progress,
+    [0, 0.16, 0.245, 0.42, 0.60, 0.77, 0.95],
+    [-1.4, 0.8, -0.5, -3.0, -1.2, -0.6, 0],
   );
 
-  // Clip stays pinned on rail until the ticket travels to the shelter
-  const clipOpacity = useTransform(progress, [0.70, 0.77], [1, 0]);
-  const clipY = useTransform(progress, [0.70, 0.77], [0, -14]);
+  // Mobile stays crisp, centered, large and tightly framed
+  const mobileX = useTransform(progress, [0, 0.42, 0.60, 0.77, 0.94], [0, -12, 0, -24, 0]);
+  const mobileRotate = useTransform(progress, [0, 0.25, 0.42, 0.60, 0.77, 0.94], [-1.0, 0.5, -2.2, -0.8, 0.8, 0]);
+  const mobileScale = useTransform(progress, [0, 0.25, 0.42, 0.60, 0.77, 0.94], [0.96, 0.98, 0.96, 1.0, 0.94, 0.98]);
 
-  // Top thermal band shifts colour cleanly with non-overlapping text fades
-  const urgentBandOpacity = useTransform(progress, [0.0, 0.14, 0.24, 0.38, 0.51, 0.57], [1, 0, 0, 1, 1, 0]);
-  const claimedBandOpacity = useTransform(progress, [0.57, 0.62, 0.86, 0.91], [0, 1, 1, 0]);
-  const doneBandOpacity = useTransform(progress, [0.91, 0.95], [0, 1]);
+  // Clip stays pinned on the rail until the ticket settles collected
+  const clipOpacity = useTransform(progress, [0.82, 0.88], [1, 0]);
+  const clipY = useTransform(progress, [0.82, 0.88], [0, -16]);
 
-  const urgentTextOpacity = useTransform(progress, [0.0, 0.11, 0.24, 0.38, 0.51, 0.55], [1, 0, 0, 1, 1, 0]);
-  const claimedTextOpacity = useTransform(progress, [0.58, 0.62, 0.85, 0.89], [0, 1, 1, 0]);
-  const doneTextOpacity = useTransform(progress, [0.91, 0.95], [0, 1]);
+  // Top thermal band shifts colour cleanly with non-overlapping label fades
+  const urgentBandOpacity = useTransform(progress, [0.0, 0.12, 0.22, 0.35, 0.48, 0.54], [1, 0, 0, 1, 1, 0]);
+  const claimedBandOpacity = useTransform(progress, [0.54, 0.59, 0.84, 0.89], [0, 1, 1, 0]);
+  const doneBandOpacity = useTransform(progress, [0.89, 0.94], [0, 1]);
+
+  const urgentTextOpacity = useTransform(progress, [0.0, 0.10, 0.22, 0.35, 0.48, 0.52], [1, 0, 0, 1, 1, 0]);
+  const claimedTextOpacity = useTransform(progress, [0.55, 0.60, 0.83, 0.87], [0, 1, 1, 0]);
+  const doneTextOpacity = useTransform(progress, [0.89, 0.94], [0, 1]);
 
   const lightHeaderOpacity = useTransform([urgentBandOpacity, doneBandOpacity], ([u, d]) => (u > 0.55 || d > 0.55 ? 1 : 0));
   const darkHeaderOpacity = useTransform(lightHeaderOpacity, (v) => 1 - v);
 
-  // Urgency words inside the stub shift cleanly as time drains
-  const calmTimeOpacity = useTransform(progress, [0.14, 0.24, 0.34], [0, 1, 0]);
-  const urgentTimeOpacity = useTransform(progress, [0, 0.12, 0.30, 0.39], [1, 0, 0, 1]);
+  // Urgency words inside the stub shift smoothly as time drains
+  const calmTimeOpacity = useTransform(progress, [0.12, 0.22, 0.33], [0, 1, 0]);
+  const urgentTimeOpacity = useTransform(progress, [0.0, 0.10, 0.29, 0.37], [1, 0, 0, 1]);
 
-  // Time left wears the lower stub closer before the tear; claiming rips the stub away
-  const stubDrop = compact ? 52 : 76;
-  const stubY = useTransform(
+  // Lower stub: wears shorter on rail -> RIPS cleanly clear of pickup code -> TRAVELS ACROSS SCREEN to shelter -> exits on collected
+  const desktopStubY = useTransform(
     progress,
-    [0, 0.44, 0.54, 0.67, 0.80, 0.95],
-    [0, -6, 0, stubDrop, stubDrop + 18, stubDrop + 12],
+    [0, 0.42, 0.51, 0.60, 0.77, 0.86, 0.92],
+    [0, -8, 0, 128, -42, -32, 24],
   );
-  const stubX = useTransform(progress, [0.54, 0.67, 0.80, 0.95], [0, 14, 34, 20]);
-  const stubRotate = useTransform(progress, [0.54, 0.67, 0.82, 0.95], [0, -6, -10, -5]);
-  const stubOpacity = useTransform(progress, [0.54, 0.72, 0.82, 0.91], [1, 1, 0.22, 0]);
+  const desktopStubX = useTransform(
+    progress,
+    [0.51, 0.60, 0.77, 0.86, 0.92],
+    [0, 24, 680, 760, 800],
+  );
+  const desktopStubRotate = useTransform(
+    progress,
+    [0.51, 0.60, 0.77, 0.88],
+    [0, -5, 3.0, 1.2],
+  );
+  const stubOpacity = useTransform(progress, [0, 0.82, 0.89], [1, 1, 0]);
 
-  // Pickup code peeks out directly behind the torn perforation seam (no blank white gap before the tear!)
-  const codeOpacity = useTransform(progress, [0.54, 0.60, 1], [0, 1, 1]);
-  const codeY = useTransform(progress, [0.54, 0.64], [-10, 0]);
+  const mobileStubY = useTransform(progress, [0, 0.42, 0.51, 0.60, 0.77, 0.86], [0, -6, 0, 68, 72, 76]);
+  const mobileStubX = useTransform(progress, [0.51, 0.62, 0.77, 0.86], [0, 12, 76, 120]);
+  const mobileStubRotate = useTransform(progress, [0.51, 0.62, 0.77], [0, -6, 2.5]);
 
-  // Route strip sits neatly under the pickup code during shelter transit
-  const routeOpacity = useTransform(progress, [0.73, 0.79, 0.87, 0.92], [0, 1, 1, 0]);
+  // Pickup code peeks out directly behind the torn perforation seam
+  const codeOpacity = useTransform(progress, [0.52, 0.58, 1], [0, 1, 1]);
+  const codeY = useTransform(progress, [0.52, 0.61], [-8, 0]);
 
-  // Inked kitchen stamp drops cleanly in the lower right corner without crowding the title
-  const stampOpacity = useTransform(progress, [0.89, 0.93], [0, 1]);
-  const stampScale = useTransform(progress, [0.89, 0.94, 0.97], [1.4, 0.96, 1]);
-  const stampRotate = useTransform(progress, [0.89, 0.95], [-12, -5]);
+  // Shelter travel label appears on the torn stub itself during flight
+  const transitBadgeOpacity = useTransform(progress, [0.70, 0.75, 0.84, 0.88], [0, 1, 1, 0]);
 
-  const innerPad = compact ? 'px-3.5 py-3' : 'px-5 py-4';
+  // Oversized inked kitchen stamp slams onto the collected ticket
+  const stampOpacity = useTransform(progress, [0.88, 0.92], [0, 1]);
+  const stampScale = useTransform(progress, [0.88, 0.93, 0.97], [2.0, 0.94, 1]);
+  const stampRotate = useTransform(progress, [0.88, 0.95], [-14, -6]);
 
   return (
     <motion.div
       className="relative mx-auto w-full select-none"
       style={{
-        maxWidth: compact ? 320 : 392,
-        x: compact ? 0 : slideX,
-        rotate: tilt,
-        scale,
+        maxWidth: compact ? 350 : 540,
+        x: compact ? mobileX : desktopX,
+        y: compact ? 0 : desktopY,
+        rotate: compact ? mobileRotate : desktopRotate,
+        scale: compact ? mobileScale : desktopScale,
         transformOrigin: '50% -18px',
       }}
     >
@@ -98,31 +123,31 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
           className="ticket relative overflow-hidden rounded-t-[5px] rounded-b-none text-ticket-ink"
           aria-label={`Live food pickup ticket: ${listing.title}`}
         >
-          {/* Thermal header band shifts colour in place with zero DOM swap */}
-          <div className="relative flex h-9 items-center justify-between gap-2 px-4 text-xs font-semibold">
+          {/* Thermal header band shifts colour cleanly with zero DOM swap */}
+          <div className={`relative flex ${compact ? 'h-9 px-3.5 text-xs' : 'h-12 px-6 text-sm'} items-center justify-between gap-2 font-semibold`}>
             <div className="absolute inset-0 bg-ticket-2" aria-hidden />
             <motion.div className="absolute inset-0 bg-tomato" style={{ opacity: urgentBandOpacity }} aria-hidden />
             <motion.div className="absolute inset-0 bg-amber-soft" style={{ opacity: claimedBandOpacity }} aria-hidden />
             <motion.div className="absolute inset-0 bg-leaf" style={{ opacity: doneBandOpacity }} aria-hidden />
 
-            <span className="relative z-10 inline-flex h-4 items-center">
+            <span className="relative z-10 inline-flex h-5 items-center">
               <motion.span
-                className="inline-flex items-center gap-1.5 text-ticket-ink"
+                className="inline-flex items-center gap-2 text-ticket-ink"
                 style={{ opacity: darkHeaderOpacity }}
               >
-                <Category.icon className="size-3.5 shrink-0" aria-hidden />
+                <Category.icon className={compact ? 'size-3.5 shrink-0' : 'size-4 shrink-0'} aria-hidden />
                 <span>{Category.label}</span>
               </motion.span>
               <motion.span
-                className="absolute inset-0 inline-flex items-center gap-1.5 whitespace-nowrap text-white"
+                className="absolute inset-0 inline-flex items-center gap-2 whitespace-nowrap text-white"
                 style={{ opacity: lightHeaderOpacity }}
               >
-                <Category.icon className="size-3.5 shrink-0" aria-hidden />
+                <Category.icon className={compact ? 'size-3.5 shrink-0' : 'size-4 shrink-0'} aria-hidden />
                 <span>{Category.label}</span>
               </motion.span>
             </span>
 
-            <span className="relative z-10 flex h-4 items-center text-right whitespace-nowrap">
+            <span className="relative z-10 flex h-5 items-center text-right whitespace-nowrap">
               <motion.span className="text-white" style={{ opacity: urgentTextOpacity }}>
                 {listing.isExample ? 'Demo ticket' : 'Expiring soon'}
               </motion.span>
@@ -135,9 +160,12 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
             </span>
           </div>
 
-          {/* Tight order body right above the perforation */}
-          <div className={`${innerPad} relative`}>
-            <h3 className={`display-mid text-ticket-ink ${compact ? 'text-[1.45rem]' : 'text-[1.95rem]'} leading-[1.01]`}>
+          <div className={compact ? 'px-4 py-3.5 relative' : 'px-6 py-6 relative'}>
+            <h3
+              className={`display-mid text-ticket-ink ${
+                compact ? 'text-[1.55rem] leading-[1.0]' : 'text-[2.75rem] leading-[0.95]'
+              }`}
+            >
               {!listing.isExample && listing._id ? (
                 <Link
                   to={`/listings/${listing._id}`}
@@ -150,22 +178,22 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
               )}
             </h3>
 
-            <div className="mt-2 space-y-1 text-sm text-ticket-soft">
-              <p className="flex items-center gap-1.5">
-                <Store className="size-3.5 shrink-0" aria-hidden />
+            <div className={`mt-2.5 space-y-1 text-ticket-soft ${compact ? 'text-sm' : 'text-base'}`}>
+              <p className="flex items-center gap-2">
+                <Store className={compact ? 'size-3.5 shrink-0' : 'size-4 shrink-0'} aria-hidden />
                 <span className="truncate">{listing.donor?.organization || 'Local kitchen'}</span>
               </p>
-              <p className="flex items-center gap-1.5">
-                <MapPin className="size-3.5 shrink-0" aria-hidden />
+              <p className="flex items-center gap-2">
+                <MapPin className={compact ? 'size-3.5 shrink-0' : 'size-4 shrink-0'} aria-hidden />
                 <span className="truncate">{neighbourhood}</span>
               </p>
             </div>
 
-            <div className="mt-2.5 flex items-center justify-between gap-2">
+            <div className={`${compact ? 'mt-3' : 'mt-5'} flex items-center justify-between gap-3`}>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <FoodMark type={listing.foodType} />
                 {!compact && listing.allergens?.length > 0 && (
-                  <span className="text-xs font-medium text-amber">
+                  <span className="text-sm font-medium text-amber">
                     Contains {listing.allergens.join(', ')}
                   </span>
                 )}
@@ -175,8 +203,12 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
                 className="pointer-events-none shrink-0 text-leaf"
                 style={{ opacity: stampOpacity, scale: stampScale, rotate: stampRotate }}
               >
-                <span className={`kitchen-stamp bg-ticket ${compact ? 'text-xs' : 'text-sm'}`}>
-                  <CheckCircle2 className="size-3.5" aria-hidden strokeWidth={2.5} />
+                <span
+                  className={`kitchen-stamp bg-ticket ${
+                    compact ? 'text-sm px-2.5 py-1' : 'border-[3px] px-4 py-1.5 text-2xl'
+                  }`}
+                >
+                  <CheckCircle2 className={compact ? 'size-3.5' : 'size-6'} aria-hidden strokeWidth={2.5} />
                   PICKED UP
                 </span>
               </motion.span>
@@ -187,65 +219,89 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
         </article>
       </div>
 
-      {/* Code tab sits right below the perforation; lower stub covers it flush until tearing */}
+      {/* Pickup code tab sits right below the perforation; lower stub covers it flush until tearing */}
       <div className="relative -mt-[1px]">
         <motion.div
-          className="relative z-10 overflow-hidden rounded-b-[5px] bg-lime px-4 py-2.5 text-on-lime shadow-sm"
+          className={`relative z-10 overflow-hidden rounded-b-[5px] bg-lime text-on-lime shadow-sm ${
+            compact ? 'px-4 py-2.5' : 'px-6 py-4'
+          }`}
           style={{ opacity: codeOpacity, y: codeY }}
         >
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold">Pickup code</span>
-            <span className="num font-mono text-sm font-semibold tracking-wider sm:text-base">{code}</span>
+          <div className="flex items-center justify-between gap-3">
+            <span className={compact ? 'text-xs font-semibold' : 'text-sm font-semibold'}>Pickup code</span>
+            <span className={`num font-mono font-semibold tracking-wider ${compact ? 'text-base' : 'text-2xl'}`}>
+              {code}
+            </span>
           </div>
           <motion.div
-            className="mt-1 flex items-center justify-between gap-2 border-t border-on-lime/20 pt-1 text-xs font-semibold"
-            style={{ opacity: routeOpacity }}
+            className="mt-1.5 flex items-center justify-between gap-2 border-t border-on-lime/20 pt-1.5 text-xs font-semibold sm:text-sm"
+            style={{ opacity: transitBadgeOpacity }}
           >
             <span className="truncate">{listing.donor?.organization || 'Kitchen'}</span>
-            <ArrowRight className="size-3.5 shrink-0" aria-hidden />
-            <span className="truncate">Partner shelter</span>
+            <ArrowRight className="size-4 shrink-0" aria-hidden />
+            <span>Partner shelter</span>
           </motion.div>
         </motion.div>
 
+        {/* Lower stub: rips down at Claimed, then travels ALL THE WAY ACROSS the screen to the shelter side */}
         <motion.div
           className="ticket-shadow absolute inset-x-0 top-0 z-15 origin-top-left"
           style={{
-            y: stubY,
-            x: stubX,
-            rotate: stubRotate,
+            y: compact ? mobileStubY : desktopStubY,
+            x: compact ? mobileStubX : desktopStubX,
+            rotate: compact ? mobileStubRotate : desktopStubRotate,
             opacity: stubOpacity,
           }}
           aria-hidden
         >
-          <div className={`ticket ticket-serrated rounded-t-none bg-ticket text-ticket-ink ${innerPad} pb-5`}>
-            <div className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5">
+          <div
+            className={`ticket ticket-serrated rounded-t-none bg-ticket text-ticket-ink ${
+              compact ? 'px-4 py-3 pb-5' : 'px-6 py-5 pb-9'
+            }`}
+          >
+            <motion.p
+              className="mb-2 flex items-center gap-1.5 border-b border-ticket-line pb-2 text-xs font-semibold text-leaf"
+              style={{ opacity: transitBadgeOpacity }}
+            >
+              <span>Claim stub to partner shelter</span>
+              <ArrowRight className="size-3.5" aria-hidden />
+              <span className="ml-auto font-mono">{code}</span>
+            </motion.p>
+
+            <div className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2">
               <div>
-                <p className="text-xs font-medium text-ticket-soft">
+                <p className={`${compact ? 'text-xs' : 'text-sm'} font-medium text-ticket-soft`}>
                   Pickup {fmtDayInline(listing.pickupStart, new Date(now))}
                 </p>
-                <p className="num text-[0.95rem] font-bold">
+                <p className={`num font-bold ${compact ? 'text-base' : 'text-2xl'}`}>
                   {fmtTime(listing.pickupStart)} – {fmtTime(listing.pickupEnd)}
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-xs font-medium text-ticket-soft">
+                <p className={`${compact ? 'text-xs' : 'text-sm'} font-medium text-ticket-soft`}>
                   {fmtNumber(listing.quantity)} {UNITS[listing.unit] ?? listing.unit}
                 </p>
-                <p className="num text-[0.95rem] font-bold">Feeds {fmtNumber(listing.estServings)}</p>
+                <p className={`num font-bold ${compact ? 'text-base' : 'text-2xl'}`}>
+                  Feeds {fmtNumber(listing.estServings)}
+                </p>
               </div>
-              <div className="relative col-span-2 mt-1 h-6 border-t border-ticket-line pt-1.5 text-sm font-semibold">
+              <div
+                className={`relative col-span-2 mt-1 border-t border-ticket-line pt-2 font-semibold ${
+                  compact ? 'h-6 text-sm' : 'h-8 text-lg'
+                }`}
+              >
                 <motion.p
-                  className="flex items-center gap-1.5 text-ticket-soft"
+                  className="flex items-center gap-2 text-ticket-soft"
                   style={{ opacity: calmTimeOpacity }}
                 >
-                  <Timer className="size-4 shrink-0" />
+                  <Timer className={compact ? 'size-4 shrink-0' : 'size-5 shrink-0'} />
                   <span className="num">Best before 10:30 pm, 4 h 10 min left</span>
                 </motion.p>
                 <motion.p
-                  className="absolute inset-x-0 top-1.5 flex items-center gap-1.5 text-tomato"
+                  className="absolute inset-x-0 top-2 flex items-center gap-2 text-tomato"
                   style={{ opacity: urgentTimeOpacity }}
                 >
-                  <Timer className="size-4 shrink-0" />
+                  <Timer className={compact ? 'size-4 shrink-0' : 'size-5 shrink-0'} />
                   <span className="num">Best before {fmtTime(listing.expiresAt)}, 42 min left</span>
                 </motion.p>
               </div>
