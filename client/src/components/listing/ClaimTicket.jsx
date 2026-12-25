@@ -286,11 +286,6 @@ export function ClaimTicket({ listing, stubPad, onChange, children }) {
     return () => clearTimeout(timer);
   }, [claimedHere, torn, reduced, stubRef]);
 
-  const [width, setWidth] = useState(800);
-  useLayoutEffect(() => {
-    setWidth(stubRef.current.offsetWidth);
-  }, [stubRef]);
-
   const { text, actions } = stubContent({ listing, user, location, request, claiming: claiming && busy });
 
   return (
@@ -311,7 +306,7 @@ export function ClaimTicket({ listing, stubPad, onChange, children }) {
           <div className="steel-rail" aria-hidden />
         </div>
       ) : (
-        <Fibres pull={pull} width={width} />
+        <Fibres pull={pull} />
       )}
       <motion.div
         ref={stubRef}

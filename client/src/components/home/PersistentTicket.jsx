@@ -1,9 +1,13 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
-import { motion, useTransform } from 'motion/react';
+import { motion, useMotionValueEvent, useTransform } from 'motion/react';
 import { ArrowRight, CheckCircle2, MapPin, Store, Timer } from 'lucide-react';
 import { CATEGORIES, UNITS } from '../../lib/constants';
 import { fmtDayInline, fmtNumber, fmtTime, pickupCode } from '../../lib/format';
 import { FoodMark } from '../FoodMark';
+import { Fibres } from '../stub/Fibres';
+import { BREAK, HUNG, peel } from '../stub/tear';
+import '../stub/torn.css';
 
 /**
  * The ONE persistent ticket that commands the hero rail and transforms through all 5 stages:
@@ -66,27 +70,35 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
   const calmTimeOpacity = useTransform(progress, [0.12, 0.22, 0.33], [0, 1, 0]);
   const urgentTimeOpacity = useTransform(progress, [0.0, 0.10, 0.29, 0.37], [1, 0, 0, 1]);
 
+  // The tear itself matches the claim pull in the app: same peel, fibres and torn edges.
+  const width = compact ? 350 : 540;
+  const broke = peel(BREAK, width);
+  const pull = useTransform(progress, [0.51, 0.56], [0, BREAK]);
+  const fibreOpacity = useTransform(progress, [0.58, 0.62], [1, 0]);
+  const [freed, setFreed] = useState(() => progress.get() >= 0.56);
+  useMotionValueEvent(progress, 'change', (value) => setFreed(value >= 0.56));
+
   // Lower stub: wears shorter on rail -> RIPS cleanly clear of pickup code -> TRAVELS ACROSS SCREEN to shelter -> exits on collected
   const desktopStubY = useTransform(
     progress,
-    [0, 0.42, 0.51, 0.60, 0.77, 0.86, 0.92],
-    [0, -8, 0, 128, -42, -32, 24],
+    [0, 0.42, 0.51, 0.56, 0.60, 0.77, 0.86, 0.92],
+    [0, -8, 0, broke.y, 128, -42, -32, 24],
   );
   const desktopStubX = useTransform(
     progress,
-    [0.51, 0.60, 0.77, 0.86, 0.92],
+    [0.56, 0.60, 0.77, 0.86, 0.92],
     [0, 24, 680, 760, 800],
   );
   const desktopStubRotate = useTransform(
     progress,
-    [0.51, 0.60, 0.77, 0.88],
-    [0, -5, 3.0, 1.2],
+    [0.51, 0.56, 0.60, 0.77, 0.88],
+    [0, broke.rotate, HUNG, 3.0, 1.2],
   );
   const stubOpacity = useTransform(progress, [0, 0.82, 0.89], [1, 1, 0]);
 
-  const mobileStubY = useTransform(progress, [0, 0.42, 0.51, 0.60, 0.77, 0.86], [0, -6, 0, 68, 72, 76]);
-  const mobileStubX = useTransform(progress, [0.51, 0.62, 0.77, 0.86], [0, 12, 76, 120]);
-  const mobileStubRotate = useTransform(progress, [0.51, 0.62, 0.77], [0, -6, 2.5]);
+  const mobileStubY = useTransform(progress, [0, 0.42, 0.51, 0.56, 0.60, 0.77, 0.86], [0, -6, 0, broke.y, 68, 72, 76]);
+  const mobileStubX = useTransform(progress, [0.56, 0.62, 0.77, 0.86], [0, 12, 76, 120]);
+  const mobileStubRotate = useTransform(progress, [0.51, 0.56, 0.62, 0.77], [0, broke.rotate, HUNG, 2.5]);
 
   // Pickup code peeks out directly behind the torn perforation seam
   const codeOpacity = useTransform(progress, [0.52, 0.58, 1], [0, 1, 1]);
@@ -121,7 +133,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
       {/* Retained upper half of the ticket — light crease shadow so it never darkens the stub below */}
       <div className="relative z-20 pt-1 shadow-[0_6px_14px_-8px_rgb(4_16_10/0.22)]">
         <article
-          className="ticket relative overflow-hidden rounded-t-[5px] rounded-b-none text-ticket-ink"
+          className={`ticket relative overflow-hidden rounded-t-[5px] rounded-b-none text-ticket-ink ${freed ? 'torn-bottom' : ''}`}
           aria-label={`Live food pickup ticket: ${listing.title}`}
         >
           {/* Thermal header band shifts colour cleanly with zero DOM swap */}
@@ -219,9 +231,13 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
             </div>
           </div>
 
-          <div className="ticket-tear" aria-hidden />
+          {!freed && <div className="ticket-tear" aria-hidden />}
         </article>
       </div>
+
+      <motion.div style={{ opacity: fibreOpacity }}>
+        <Fibres pull={pull} />
+      </motion.div>
 
       {/* Pickup code tab sits right below the perforation; lower stub covers it flush until tearing */}
       <div className="relative -mt-[1px]">
@@ -249,7 +265,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
 
         {/* Lower stub: rips down at Claimed, then travels ALL THE WAY ACROSS the screen to the shelter side */}
         <motion.div
-          className="ticket-shadow absolute inset-x-0 top-0 z-15 origin-top-left"
+          className="ticket-shadow absolute inset-x-0 top-0 z-15 origin-top-right"
           style={{
             y: compact ? mobileStubY : desktopStubY,
             x: compact ? mobileStubX : desktopStubX,
@@ -259,7 +275,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
           aria-hidden
         >
           <div
-            className={`ticket ticket-serrated rounded-t-none bg-ticket text-ticket-ink ${
+            className={`ticket rounded-t-none bg-ticket text-ticket-ink ${freed ? 'torn-both' : 'torn-bottom'} ${
               compact ? 'px-4 py-3 pb-5' : 'px-6 py-5 pb-9'
             }`}
           >
@@ -340,7 +356,7 @@ export function StaticTicketCard({ listing, now, state = 'available', clipClass 
           aria-hidden
         />
       )}
-      <article className="ticket ticket-serrated overflow-hidden text-ticket-ink">
+      <article className={`ticket overflow-hidden text-ticket-ink ${state === 'claimed' || state === 'collected' ? 'torn-bottom pb-2' : 'ticket-serrated'}`}>
         <div className={`flex items-center justify-between gap-2 px-4 py-2 text-xs font-semibold ${bandClass}`}>
           <span className="inline-flex items-center gap-1.5">
             <Category.icon className="size-3.5" aria-hidden />
@@ -374,12 +390,6 @@ export function StaticTicketCard({ listing, now, state = 'available', clipClass 
               <span className="num text-sm font-semibold">Feeds {fmtNumber(listing.estServings)}</span>
             )}
           </div>
-          {(state === 'claimed' || state === 'collected') && (
-            <div className="mt-3 flex items-center justify-between rounded-[4px] bg-lime px-3 py-1.5 text-on-lime">
-              <span className="text-xs font-semibold">Pickup code</span>
-              <span className="num font-mono text-sm font-semibold tracking-wider">{code}</span>
-            </div>
-          )}
         </div>
         {state !== 'claimed' && state !== 'collected' && (
           <>
@@ -400,6 +410,12 @@ export function StaticTicketCard({ listing, now, state = 'available', clipClass 
           </>
         )}
       </article>
+      {(state === 'claimed' || state === 'collected') && (
+        <div className="ticket torn-both mt-2 flex -rotate-[0.6deg] items-center justify-between rounded-none! px-4 py-5 text-ticket-ink">
+          <span className="text-xs font-semibold">Pickup code</span>
+          <span className="num font-mono text-sm font-semibold tracking-wider">{code}</span>
+        </div>
+      )}
     </div>
   );
 }
