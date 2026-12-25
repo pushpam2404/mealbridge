@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 const TOKEN_NAMES = [
-  '--lime',
+  '--accent',
   '--chart-on-ticket',
   '--ground-ink',
   '--ground-soft',

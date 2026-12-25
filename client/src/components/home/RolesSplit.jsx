@@ -66,7 +66,7 @@ export function RolesSplit() {
           <div className="ticket-shadow relative pt-1 md:translate-y-4 md:rotate-[1.0deg] md:origin-[50%_-14px]">
             <span className="rail-clip pointer-events-none absolute -top-3.5 left-1/2 z-20 -translate-x-1/2" aria-hidden />
             <article className="ticket ticket-serrated overflow-hidden text-ticket-ink">
-              <div className="flex items-center justify-between bg-lime px-5 py-2.5 text-sm font-semibold text-on-lime">
+              <div className="flex items-center justify-between bg-code px-5 py-2.5 text-sm font-semibold text-on-code">
                 <span className="inline-flex items-center gap-2">
                   <Truck className="size-4" aria-hidden />
                   NGO or volunteer
@@ -99,7 +99,7 @@ export function RolesSplit() {
 
               <div className="flex items-center justify-between gap-4 px-6 pt-5 pb-9 sm:px-8">
                 <span className="text-sm font-medium text-ticket-soft">Receiver account</span>
-                <Button to="/register?role=receiver" variant="lime" size="lg">
+                <Button to="/register?role=receiver" variant="accent" size="lg">
                   Start receiving
                 </Button>
               </div>

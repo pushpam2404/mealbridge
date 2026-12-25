@@ -10,7 +10,7 @@ import { StatusStamp } from './StatusStamp';
 
 const urgencyTop = {
   urgent: 'bg-tomato text-white',
-  soon: 'bg-amber-soft text-amber',
+  soon: 'bg-soon-soft text-soon',
   fine: 'bg-ticket-2 text-ticket-soft',
   plenty: 'bg-ticket-2 text-ticket-soft',
   gone: 'bg-ticket-2 text-ticket-soft',
@@ -18,7 +18,7 @@ const urgencyTop = {
 
 const urgencyText = {
   urgent: 'text-tomato',
-  soon: 'text-amber',
+  soon: 'text-soon',
   fine: 'text-ticket-soft',
   plenty: 'text-ticket-soft',
   gone: 'text-ticket-soft',
@@ -73,7 +73,7 @@ export function TicketFace({
             <Link
               to={`/listings/${listing._id}`}
               viewTransition
-              className="after:absolute after:inset-0 after:content-[''] hover:text-leaf focus-visible:outline-none group-has-[a:focus-visible]:after:outline-3 group-has-[a:focus-visible]:after:-outline-offset-3 group-has-[a:focus-visible]:after:outline-leaf"
+              className="after:absolute after:inset-0 after:content-[''] hover:text-primary focus-visible:outline-none group-has-[a:focus-visible]:after:outline-3 group-has-[a:focus-visible]:after:-outline-offset-3 group-has-[a:focus-visible]:after:outline-primary"
             >
               {listing.title || 'Untitled listing'}
             </Link>
@@ -98,7 +98,7 @@ export function TicketFace({
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
           {listing.foodType && <FoodMark type={listing.foodType} />}
           {listing.allergens?.length > 0 && (
-            <span className="text-xs font-medium text-amber">
+            <span className="text-xs font-medium text-soon">
               Contains {listing.allergens.join(', ')}
             </span>
           )}

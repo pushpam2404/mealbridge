@@ -21,7 +21,7 @@ export function DemoStub({ busy, onDemo }) {
       />
 
       <div className="ticket ticket-serrated overflow-hidden text-ticket-ink">
-        <div className="flex items-center justify-between gap-2 bg-amber-soft px-5 py-2.5 text-xs font-semibold text-amber">
+        <div className="flex items-center justify-between gap-2 bg-soon-soft px-5 py-2.5 text-xs font-semibold text-soon">
           <span className="inline-flex items-center gap-1.5">
             <FlaskConical className="size-3.5 shrink-0" aria-hidden />
             Sample data
@@ -46,7 +46,7 @@ export function DemoStub({ busy, onDemo }) {
               disabled={Boolean(busy)}
               className="w-full justify-start"
             >
-              <Building2 className="size-4.5 shrink-0 text-leaf" aria-hidden />
+              <Building2 className="size-4.5 shrink-0 text-primary" aria-hidden />
               <span>Try as a kitchen</span>
             </Button>
             <Button
@@ -56,7 +56,7 @@ export function DemoStub({ busy, onDemo }) {
               disabled={Boolean(busy)}
               className="w-full justify-start"
             >
-              <HandHeart className="size-4.5 shrink-0 text-leaf" aria-hidden />
+              <HandHeart className="size-4.5 shrink-0 text-primary" aria-hidden />
               <span>Try as an NGO</span>
             </Button>
           </div>

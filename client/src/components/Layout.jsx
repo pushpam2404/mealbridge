@@ -34,12 +34,12 @@ function NavItem({ to, children, onClick, indicator = 'nav-underline', mobile = 
           {isActive && !mobile && (
             <motion.span
               layoutId={indicator}
-              className="absolute inset-x-3 -bottom-0.5 h-[3px] rounded-full bg-lime"
+              className="absolute inset-x-3 -bottom-0.5 h-[3px] rounded-full bg-accent"
               transition={{ type: 'spring', bounce: 0.2, visualDuration: 0.28 }}
             />
           )}
           {isActive && mobile && (
-            <span className="ml-auto h-2 w-2 rounded-full bg-lime" aria-hidden />
+            <span className="ml-auto h-2 w-2 rounded-full bg-accent" aria-hidden />
           )}
         </>
       )}
@@ -102,7 +102,7 @@ function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ground-line bg-ground">
+    <header className="band sticky top-0 z-40 border-b border-ground-line bg-ground">
       <Container className="flex h-16 items-center gap-3">
         <Link to="/" className="mr-3 flex items-center gap-2.5 rounded-md py-1" aria-label="MealBridge home">
           <Logo className="size-8" />
@@ -118,7 +118,7 @@ function Header() {
           {user ? (
             <div className="hidden items-center gap-2 md:flex">
               {user.role === 'donor' && (
-                <Button to="/listings/new" variant="lime" size="sm">
+                <Button to="/listings/new" variant="accent" size="sm">
                   <Plus className="size-4" aria-hidden />
                   Post food
                 </Button>
@@ -133,7 +133,7 @@ function Header() {
               <Button to="/login" variant="pass-ghost" size="sm">
                 Sign in
               </Button>
-              <Button to="/register" variant="lime" size="sm">
+              <Button to="/register" variant="accent" size="sm">
                 Join MealBridge
               </Button>
             </div>
@@ -168,7 +168,7 @@ function Header() {
                 {user ? (
                   <>
                     {user.role === 'donor' && (
-                      <Button to="/listings/new" variant="lime" size="lg">
+                      <Button to="/listings/new" variant="accent" size="lg">
                         Post food
                       </Button>
                     )}
@@ -178,7 +178,7 @@ function Header() {
                   </>
                 ) : (
                   <>
-                    <Button to="/register" variant="lime" size="lg">
+                    <Button to="/register" variant="accent" size="lg">
                       Join MealBridge
                     </Button>
                     <Button to="/login" variant="pass-secondary" size="lg">
@@ -197,7 +197,7 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className="border-t border-ground-line bg-ground-deep">
+    <footer className="band border-t border-ground-line bg-ground-deep">
       <Container className="flex flex-col gap-8 py-12 text-sm text-ground-soft sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-md">
           <Link to="/" className="mb-3 inline-flex items-center gap-2 text-ground-ink">
@@ -210,20 +210,20 @@ function Footer() {
           </p>
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-3" aria-label="Footer">
-          <Link className="font-medium text-ground-ink underline-offset-4 hover:text-lime hover:underline" to="/browse">
+          <Link className="font-medium text-ground-ink underline-offset-4 hover:text-accent hover:underline" to="/browse">
             Find food
           </Link>
-          <Link className="font-medium text-ground-ink underline-offset-4 hover:text-lime hover:underline" to="/impact">
+          <Link className="font-medium text-ground-ink underline-offset-4 hover:text-accent hover:underline" to="/impact">
             Impact
           </Link>
           <Link
-            className="font-medium text-ground-ink underline-offset-4 hover:text-lime hover:underline"
+            className="font-medium text-ground-ink underline-offset-4 hover:text-accent hover:underline"
             to="/register?role=donor"
           >
             Donate food
           </Link>
           <a
-            className="font-medium text-ground-ink underline-offset-4 hover:text-lime hover:underline"
+            className="font-medium text-ground-ink underline-offset-4 hover:text-accent hover:underline"
             href={REPO_URL}
             target="_blank"
             rel="noreferrer"
@@ -261,7 +261,7 @@ export function Layout() {
     <div className="flex min-h-dvh flex-col bg-ground text-ground-ink">
       <a
         href="#main"
-        className="sr-only z-50 rounded-md bg-lime px-4 py-2 font-semibold text-on-lime focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-50 rounded-md bg-accent px-4 py-2 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to content
       </a>

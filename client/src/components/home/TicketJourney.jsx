@@ -22,7 +22,7 @@ function HeroHeader({ stats, user }) {
 
       <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
         <div className="flex flex-col gap-2.5 sm:flex-row">
-          <Button to="/browse" variant="lime" size="lg">
+          <Button to="/browse" variant="accent" size="lg">
             See food available now
           </Button>
           {user?.role === 'donor' ? (
@@ -88,7 +88,7 @@ function DesktopStageCopy({ stage, progress, active }) {
       </p>
       {isLast && (
         <div className="mt-7 flex flex-wrap gap-3">
-          <Button to="/browse" variant="lime" size="lg">
+          <Button to="/browse" variant="accent" size="lg">
             Browse live tickets
           </Button>
           <Button to="/register?role=receiver" variant="pass-secondary" size="lg">
@@ -176,8 +176,8 @@ function DesktopJourney({ listing, railListings, now, stats, user }) {
           >
             <Container className="flex justify-between border-b border-ground-line pb-2 text-sm font-semibold">
               <span className="text-tomato-bright">Under 1 hour</span>
-              <span className="text-amber-bright">1 to 3 hours</span>
-              <span className="text-lime">3 hours+</span>
+              <span className="text-soon-bright">1 to 3 hours</span>
+              <span className="text-accent">3 hours+</span>
             </Container>
           </motion.div>
 
@@ -195,9 +195,9 @@ function DesktopJourney({ listing, railListings, now, stats, user }) {
             aria-hidden
           >
             <Container>
-              <div className="flex items-center justify-between gap-6 border-t-2 border-dashed border-lime/70 pt-3 text-sm font-semibold text-ground-ink">
+              <div className="flex items-center justify-between gap-6 border-t-2 border-dashed border-accent/70 pt-3 text-sm font-semibold text-ground-ink">
                 <span>Kitchen</span>
-                <span className="inline-flex items-center gap-2 text-lime">
+                <span className="inline-flex items-center gap-2 text-accent">
                   <span>On the way</span>
                   <ArrowRight className="size-4" />
                 </span>
@@ -237,7 +237,7 @@ function DesktopJourney({ listing, railListings, now, stats, user }) {
                   onClick={() => jumpTo(stage.anchor)}
                   className={`border-b-2 pb-1 text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'border-lime text-ground-ink'
+                      ? 'border-accent text-ground-ink'
                       : 'border-transparent text-ground-soft hover:text-ground-ink'
                   }`}
                 >
@@ -279,7 +279,7 @@ function MobileStageText({ stage, progress, active }) {
       <p className="mt-2.5 text-[0.95rem] leading-snug text-ground-soft">{stage.body}</p>
       {isLast && (
         <div className="mt-4 flex flex-col gap-2">
-          <Button to="/browse" variant="lime" size="md">
+          <Button to="/browse" variant="accent" size="md">
             Browse live tickets
           </Button>
           <Button to="/register?role=receiver" variant="pass-secondary" size="md">
@@ -361,7 +361,7 @@ function MobileJourney({ listing, now, stats, user }) {
                   type="button"
                   onClick={() => jumpTo(stage.anchor)}
                   className={`border-b-2 pb-0.5 text-xs font-semibold transition-colors ${
-                    activeId === stage.id ? 'border-lime text-ground-ink' : 'border-transparent text-ground-soft'
+                    activeId === stage.id ? 'border-accent text-ground-ink' : 'border-transparent text-ground-soft'
                   }`}
                 >
                   {stage.label}

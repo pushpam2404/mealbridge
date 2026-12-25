@@ -14,7 +14,7 @@ export function ImpactBand({ stats, parcelId }) {
   const max = Math.max(1, ...weekly.map((w) => w.meals));
 
   return (
-    <section className="relative z-10 bg-ground-alt pt-28 pb-20 motion-safe:md:-mt-[100svh] sm:pb-28 md:pt-40 motion-safe:md:flex motion-safe:md:min-h-[100svh] motion-safe:md:flex-col motion-safe:md:justify-center motion-safe:md:pb-20" aria-labelledby="impact-heading">
+    <section className="band relative z-10 bg-ground-alt pt-28 pb-20 motion-safe:md:-mt-[100svh] sm:pb-28 md:pt-40 motion-safe:md:flex motion-safe:md:min-h-[100svh] motion-safe:md:flex-col motion-safe:md:justify-center motion-safe:md:pb-20" aria-labelledby="impact-heading">
       <div className="absolute inset-x-0 -top-4 h-4 bg-ground-alt" style={{ clipPath: `polygon(0% 100%,${TORN},100% 100%)` }} aria-hidden />
       <CarriedParcel listingId={parcelId} />
       <Container className="grid items-end gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
@@ -51,7 +51,7 @@ export function ImpactBand({ stats, parcelId }) {
                       {fmtNumber(w.meals)}
                     </span>
                     <motion.div
-                      className="w-full origin-bottom rounded-t-[3px] bg-lime transition-[filter] group-hover:brightness-90"
+                      className="w-full origin-bottom rounded-t-[3px] bg-accent transition-[filter] group-hover:brightness-90"
                       style={{ height: `${Math.max(4, (w.meals / max) * 100)}%` }}
                       initial={reduced ? false : { scaleY: 0 }}
                       whileInView={{ scaleY: 1 }}

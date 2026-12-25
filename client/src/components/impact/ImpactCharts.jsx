@@ -101,13 +101,13 @@ export function WeeklyMealsChart({ weekly, tokens }) {
               cursor={{ fill: tokens['ground-alt'], opacity: 0.7 }}
               content={<ChartTooltip surface="ground" labelFormatter={(l) => `Week of ${l}`} />}
             />
-            <Bar dataKey="meals" name="Meals" fill={tokens.lime} radius={[4, 4, 0, 0]} maxBarSize={42} />
+            <Bar dataKey="meals" name="Meals" fill={tokens.accent} radius={[4, 4, 0, 0]} maxBarSize={42} />
           </BarChart>
         </ResponsiveContainer>
       </div>
 
       <details className="mt-4 text-sm">
-        <summary className="inline-flex min-h-10 items-center font-semibold text-lime hover:underline">
+        <summary className="inline-flex min-h-10 items-center font-semibold text-accent hover:underline">
           Show as a table
         </summary>
         <div className="mt-2 overflow-x-auto rounded-md bg-ground-deep/70 px-4 py-2">
@@ -173,7 +173,7 @@ export function CategoryBreakdownChart({ categories, tokens }) {
       </div>
 
       <details className="mt-4 text-sm">
-        <summary className="inline-flex min-h-10 items-center font-semibold text-leaf hover:underline">
+        <summary className="inline-flex min-h-10 items-center font-semibold text-primary hover:underline">
           Show as a table
         </summary>
         <div className="mt-2 overflow-x-auto">

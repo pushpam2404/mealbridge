@@ -117,8 +117,8 @@ function ChoiceGroup({ name, value, onChange, options, error, columns = 'grid-co
           <label
             key={o.value}
             className={clsx(
-              'flex min-h-12 items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-semibold ring-inset transition-[box-shadow,background-color] has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-leaf',
-              value === o.value ? 'bg-lime text-on-lime ring-2 ring-leaf' : 'bg-surface ring-1 ring-line hover:ring-ink-soft',
+              'flex min-h-12 items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-semibold ring-inset transition-[box-shadow,background-color] has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-primary',
+              value === o.value ? 'bg-pick text-on-pick ring-2 ring-primary' : 'bg-surface ring-1 ring-control hover:ring-ink-soft',
             )}
           >
             <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="sr-only" />
@@ -235,7 +235,7 @@ export default function ListingEditor() {
         <EmptyState
           beside={<OpenTickets />}
           title={status ? `This listing is ${status === 'completed' ? 'already picked up' : status}` : 'You can’t edit this listing'}
-          action={<Button variant="lime" to="/dashboard">Back to my listings</Button>}
+          action={<Button variant="accent" to="/dashboard">Back to my listings</Button>}
         >
           {status ? 'Only listings that are still waiting for a claim can be edited.' : 'It doesn’t exist or belongs to another kitchen.'}
         </EmptyState>
@@ -312,8 +312,8 @@ export default function ListingEditor() {
                   <label
                     key={a}
                     className={clsx(
-                      'flex h-10 items-center rounded-full px-4 text-sm font-semibold capitalize ring-inset transition-colors has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-leaf',
-                      on ? 'bg-amber-soft text-amber ring-2 ring-amber' : 'ring-1 ring-line text-ink-soft hover:text-ink',
+                      'flex h-10 items-center rounded-full px-4 text-sm font-semibold capitalize ring-inset transition-colors has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-primary',
+                      on ? 'bg-soon-soft text-soon ring-2 ring-soon' : 'ring-1 ring-control text-ink-soft hover:text-ink',
                     )}
                   >
                     <input
@@ -362,7 +362,7 @@ export default function ListingEditor() {
               <button
                 key={p.label}
                 type="button"
-                className="inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-ink-soft ring-1 ring-line ring-inset hover:text-ink hover:ring-ink-soft"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-ink-soft ring-1 ring-control ring-inset hover:text-ink hover:ring-ink-soft"
                 onClick={() => {
                   setValues((v) => ({ ...v, ...presetTimes(p) }));
                   setErrors((e) => ({ ...e, pickupStart: undefined, pickupEnd: undefined, expiresAt: undefined }));

@@ -3,9 +3,9 @@ import { CircleCheck, CircleDot, Clock, Hourglass, Ban } from 'lucide-react';
 import { STATUS } from '../lib/constants';
 
 const tones = {
-  lime: 'bg-lime text-on-lime',
-  amber: 'bg-amber-soft text-amber',
-  leaf: 'bg-leaf text-on-leaf',
+  code: 'bg-code text-on-code',
+  soon: 'bg-soon-soft text-soon',
+  primary: 'bg-primary text-on-primary',
   muted: 'bg-ticket-2 text-ticket-soft',
 };
 

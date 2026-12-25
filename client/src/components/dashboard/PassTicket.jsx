@@ -12,7 +12,7 @@ import { Button } from '../ui';
 
 const urgencyTop = {
   urgent: 'bg-tomato text-white',
-  soon: 'bg-amber-soft text-amber',
+  soon: 'bg-soon-soft text-soon',
   fine: 'bg-ticket-2 text-ticket-soft',
   plenty: 'bg-ticket-2 text-ticket-soft',
   gone: 'bg-ticket-2 text-ticket-soft',
@@ -20,7 +20,7 @@ const urgencyTop = {
 
 const urgencyText = {
   urgent: 'text-tomato',
-  soon: 'text-amber',
+  soon: 'text-soon',
   fine: 'text-ticket-soft',
   plenty: 'text-ticket-soft',
   gone: 'text-ticket-soft',
@@ -38,7 +38,7 @@ function ContactDetails({ person, label }) {
         {person.phone && (
           <a
             href={`tel:${person.phone.replaceAll(/\s/g, '')}`}
-            className="inline-flex min-h-8 items-center gap-1.5 font-medium text-leaf hover:underline"
+            className="inline-flex min-h-8 items-center gap-1.5 font-medium text-primary hover:underline"
           >
             <Phone className="size-3.5 shrink-0" aria-hidden />
             <span className="num">{person.phone}</span>
@@ -47,7 +47,7 @@ function ContactDetails({ person, label }) {
         {person.email && (
           <a
             href={`mailto:${person.email}`}
-            className="inline-flex min-h-8 items-center gap-1.5 font-medium text-leaf hover:underline"
+            className="inline-flex min-h-8 items-center gap-1.5 font-medium text-primary hover:underline"
           >
             <Mail className="size-3.5 shrink-0" aria-hidden />
             <span>Email</span>
@@ -74,22 +74,22 @@ function PickupCodeStrip({ id }) {
   };
 
   return (
-    <div className="flex items-center justify-between gap-3 bg-ticket-2 px-4 py-2.5">
+    <div className="flex items-center justify-between gap-3 bg-code px-4 text-on-code py-2.5">
       <div>
-        <p className="text-xs font-medium text-ticket-soft">Pickup code</p>
-        <p className="num font-mono text-2xl leading-tight font-semibold tracking-[0.14em] text-ticket-ink">
+        <p className="text-xs font-medium">Pickup code</p>
+        <p className="num font-mono text-2xl leading-tight font-semibold tracking-[0.14em]">
           {code}
         </p>
       </div>
       <button
         type="button"
         onClick={() => void copy()}
-        className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-3 text-xs font-semibold text-ticket-ink ring-1 ring-inset ring-ticket-line transition-colors hover:bg-ticket hover:ring-ticket-ink"
+        className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-3 text-xs font-semibold ring-1 ring-inset ring-on-code/70 transition-colors hover:bg-on-code hover:text-code focus-visible:outline-on-code"
         aria-label={`Copy pickup code ${code}`}
       >
         {copied ? (
           <>
-            <Check className="size-3.5 text-leaf" aria-hidden />
+            <Check className="size-3.5" aria-hidden />
             Copied
           </>
         ) : (
@@ -133,7 +133,7 @@ export function PassTicket({ listing, role, now, onAction, baseRotate = 0, clipC
         <div
           className={clsx(
             'flex items-center justify-between gap-2 px-4 py-2 text-xs font-semibold',
-            isClaimed ? 'bg-amber-soft text-amber' : urgencyTop[life.tier],
+            isClaimed ? 'bg-soon-soft text-soon' : urgencyTop[life.tier],
           )}
         >
           <span className="inline-flex min-w-0 items-center gap-1.5">
@@ -147,7 +147,7 @@ export function PassTicket({ listing, role, now, onAction, baseRotate = 0, clipC
           <h3 className="display-mid text-[1.25rem] leading-[1.15] text-ticket-ink">
             <Link
               to={`/listings/${listing._id}`}
-              className="hover:text-leaf hover:underline focus-visible:outline-none"
+              className="hover:text-primary hover:underline focus-visible:outline-none"
             >
               {listing.title}
             </Link>
@@ -195,7 +195,7 @@ export function PassTicket({ listing, role, now, onAction, baseRotate = 0, clipC
             <div className="ticket-tear" aria-hidden />
             <div className="mt-2.5">
               {listing.claimedAt && (
-                <p className="px-4 pb-2 text-sm font-semibold text-amber">Claimed {fmtStamp(listing.claimedAt, new Date(now))}</p>
+                <p className="px-4 pb-2 text-sm font-semibold text-soon">Claimed {fmtStamp(listing.claimedAt, new Date(now))}</p>
               )}
               <PickupCodeStrip id={listing._id} />
             </div>

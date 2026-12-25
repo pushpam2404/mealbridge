@@ -164,7 +164,7 @@ export default function AuthPage({ mode }) {
                     {isLogin ? (
                       <>
                         New here?{' '}
-                        <Link to="/register" className="font-semibold text-leaf hover:underline">
+                        <Link to="/register" className="font-semibold text-primary hover:underline">
                           Create an account
                         </Link>
                       </>
@@ -174,7 +174,7 @@ export default function AuthPage({ mode }) {
                         <Link
                           to="/login"
                           state={location.state}
-                          className="font-semibold text-leaf hover:underline"
+                          className="font-semibold text-primary hover:underline"
                         >
                           Sign in
                         </Link>
@@ -197,10 +197,10 @@ export default function AuthPage({ mode }) {
                             <label
                               key={r.value}
                               className={clsx(
-                                'flex gap-3 rounded-md p-4 ring-inset transition-[box-shadow,background-color] has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-leaf',
+                                'flex gap-3 rounded-md p-4 ring-inset transition-[box-shadow,background-color] has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-primary',
                                 values.role === r.value
-                                  ? 'bg-lime text-on-lime ring-2 ring-leaf'
-                                  : 'bg-ticket text-ticket-ink ring-1 ring-ticket-line hover:ring-ticket-ink',
+                                  ? 'bg-pick text-on-pick ring-2 ring-primary'
+                                  : 'bg-ticket text-ticket-ink ring-1 ring-control hover:ring-ticket-ink',
                               )}
                             >
                               <input
@@ -221,7 +221,7 @@ export default function AuthPage({ mode }) {
                                   className={clsx(
                                     'block text-xs',
                                     values.role === r.value
-                                      ? 'text-on-lime/80'
+                                      ? 'text-on-pick/80'
                                       : 'text-ticket-soft',
                                   )}
                                 >

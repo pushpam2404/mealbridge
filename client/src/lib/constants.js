@@ -22,9 +22,9 @@ export const UNITS = {
 };
 
 export const STATUS = {
-  available: { label: 'Available', tone: 'lime' },
-  claimed: { label: 'Claimed', tone: 'amber' },
-  completed: { label: 'Picked up', tone: 'leaf' },
+  available: { label: 'Available', tone: 'code' },
+  claimed: { label: 'Claimed', tone: 'soon' },
+  completed: { label: 'Picked up', tone: 'primary' },
   expired: { label: 'Expired', tone: 'muted' },
   cancelled: { label: 'Cancelled', tone: 'muted' },
 };

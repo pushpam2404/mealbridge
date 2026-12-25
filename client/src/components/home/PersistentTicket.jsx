@@ -137,7 +137,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
       />
 
       {/* Retained upper half of the ticket — light crease shadow so it never darkens the stub below */}
-      <div className="relative z-20 pt-1 shadow-[0_6px_14px_-8px_rgb(4_16_10/0.22)]">
+      <div className="relative z-20 pt-1 shadow-[0_6px_14px_-8px_rgb(42_16_48/0.22)]">
         <article
           className={`ticket relative overflow-hidden rounded-t-[5px] rounded-b-none text-ticket-ink ${freed ? 'torn-bottom' : ''}`}
           aria-label={`Live food pickup ticket: ${listing.title}`}
@@ -146,8 +146,8 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
           <div className={`relative flex ${compact ? 'h-9 px-3.5 text-xs' : 'h-12 px-6 text-sm'} items-center justify-between gap-2 font-semibold`}>
             <div className="absolute inset-0 bg-ticket-2" aria-hidden />
             <motion.div className="absolute inset-0 bg-tomato" style={{ opacity: urgentBandOpacity }} aria-hidden />
-            <motion.div className="absolute inset-0 bg-amber-soft" style={{ opacity: claimedBandOpacity }} aria-hidden />
-            <motion.div className="absolute inset-0 bg-leaf" style={{ opacity: doneBandOpacity }} aria-hidden />
+            <motion.div className="absolute inset-0 bg-soon-soft" style={{ opacity: claimedBandOpacity }} aria-hidden />
+            <motion.div className="absolute inset-0 bg-primary" style={{ opacity: doneBandOpacity }} aria-hidden />
 
             <span className="relative z-10 inline-flex h-5 items-center">
               <motion.span
@@ -173,10 +173,10 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
               <motion.span className="absolute right-0 text-ticket-soft" style={{ opacity: openTextOpacity }}>
                 Open
               </motion.span>
-              <motion.span className="absolute right-0 text-amber" style={{ opacity: claimedTextOpacity }}>
+              <motion.span className="absolute right-0 text-soon" style={{ opacity: claimedTextOpacity }}>
                 Claimed
               </motion.span>
-              <motion.span className="absolute right-0 text-on-leaf" style={{ opacity: doneTextOpacity }}>
+              <motion.span className="absolute right-0 text-on-primary" style={{ opacity: doneTextOpacity }}>
                 Collected
               </motion.span>
             </span>
@@ -191,7 +191,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
               {!listing.isExample && listing._id ? (
                 <Link
                   to={`/listings/${listing._id}`}
-                  className="hover:text-leaf focus-visible:outline-3 focus-visible:outline-leaf"
+                  className="hover:text-primary focus-visible:outline-3 focus-visible:outline-primary"
                 >
                   {listing.title}
                 </Link>
@@ -215,14 +215,14 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <FoodMark type={listing.foodType} />
                 {!compact && listing.allergens?.length > 0 && (
-                  <span className="text-sm font-medium text-amber">
+                  <span className="text-sm font-medium text-soon">
                     Contains {listing.allergens.join(', ')}
                   </span>
                 )}
               </div>
 
               <motion.span
-                className="pointer-events-none shrink-0 text-leaf"
+                className="pointer-events-none shrink-0 text-primary"
                 style={{ opacity: stampOpacity, scale: stampScale, rotate: stampRotate }}
               >
                 <span
@@ -248,7 +248,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
       {/* Pickup code tab sits right below the perforation; lower stub covers it flush until tearing */}
       <div className="relative -mt-[1px]">
         <motion.div
-          className={`relative z-10 overflow-hidden rounded-b-[5px] bg-lime text-on-lime shadow-sm ${
+          className={`relative z-10 overflow-hidden rounded-b-[5px] bg-code text-on-code shadow-sm ${
             compact ? 'px-4 py-2.5' : 'px-6 py-4'
           }`}
           style={{ opacity: codeOpacity, y: codeY }}
@@ -260,7 +260,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
             </span>
           </div>
           <motion.div
-            className="mt-1.5 flex items-center justify-between gap-2 border-t border-on-lime/20 pt-1.5 text-xs font-semibold sm:text-sm"
+            className="mt-1.5 flex items-center justify-between gap-2 border-t border-on-code/20 pt-1.5 text-xs font-semibold sm:text-sm"
             style={{ opacity: transitBadgeOpacity }}
           >
             <span className="truncate">{listing.donor?.organization || 'Kitchen'}</span>
@@ -286,7 +286,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
             }`}
           >
             <motion.p
-              className="mb-2 flex items-center gap-1.5 border-b border-ticket-line pb-2 text-xs font-semibold text-leaf"
+              className="mb-2 flex items-center gap-1.5 border-b border-ticket-line pb-2 text-xs font-semibold text-primary"
               style={{ opacity: transitBadgeOpacity }}
             >
               <span>Claimed pickup for shelter</span>
@@ -349,9 +349,9 @@ export function StaticTicketCard({ listing, now, state = 'available', clipClass 
     state === 'urgent'
       ? 'bg-tomato text-white'
       : state === 'claimed'
-        ? 'bg-amber-soft text-amber'
+        ? 'bg-soon-soft text-soon'
         : state === 'collected'
-          ? 'bg-leaf text-on-leaf'
+          ? 'bg-primary text-on-primary'
           : 'bg-ticket-2 text-ticket-soft';
 
   return (
@@ -388,7 +388,7 @@ export function StaticTicketCard({ listing, now, state = 'available', clipClass 
           <div className="mt-2.5 flex items-center justify-between gap-3">
             <FoodMark type={listing.foodType} />
             {state === 'collected' ? (
-              <span className="kitchen-stamp text-xs text-leaf">
+              <span className="kitchen-stamp text-xs text-primary">
                 <CheckCircle2 className="size-3.5" aria-hidden />
                 PICKED UP
               </span>

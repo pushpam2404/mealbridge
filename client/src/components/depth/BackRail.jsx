@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ticketLife } from '../../lib/format';
 
-const BAND = { urgent: 'bg-tomato-bright', soon: 'bg-amber-bright', gone: 'bg-ground-line' };
+const BAND = { urgent: 'bg-tomato-bright', soon: 'bg-soon-bright', gone: 'bg-ground-line' };
 const PITCH = 108; // one silhouette plus its gap, in px
 const COVER = 3000; // px that must stay filled while one period slides past
 
@@ -32,7 +32,7 @@ export function BackRail({ listings, now, className }) {
               className="torn-bottom w-20 bg-ground-deep"
               style={{ height: 44 + life.stubPad * 1.5 }}
             >
-              <div className={clsx('h-1.5 opacity-60', BAND[life.urgency] ?? 'bg-lime')} />
+              <div className={clsx('h-1.5 opacity-60', BAND[life.urgency] ?? 'bg-accent')} />
               <div className="mx-2.5 mt-3 h-1 rounded-full bg-ground-line" />
               <div className="mx-2.5 mt-2 h-1 w-9 rounded-full bg-ground-line" />
             </div>

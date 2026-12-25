@@ -17,7 +17,7 @@ export function Tiffin({ listingId, className }) {
         </g>
       ))}
       <path d="M36 84V222M164 84V222" stroke="var(--steel-bot)" strokeWidth="7" />
-      <path d="M140 30Q188 44 178 102" fill="none" stroke="var(--lime)" strokeWidth="3" />
+      <path d="M140 30Q188 44 178 102" fill="none" stroke="var(--accent)" strokeWidth="3" />
       <g transform="rotate(7 178 130)">
         <path
           d="M134 106l8-7 9 7 9-7 9 7 9-7 9 7 9-7 9 7 9-7 8 7v62h-88z"

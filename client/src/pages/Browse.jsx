@@ -38,14 +38,14 @@ function FilterChip({ active, onClick, children, group }) {
       className={clsx(
         'relative h-9 shrink-0 rounded-md px-3.5 text-sm font-semibold whitespace-nowrap transition-colors',
         active
-          ? 'text-on-lime'
+          ? 'text-on-accent'
           : 'text-ground-soft ring-1 ring-inset ring-ground-line hover:bg-ground-alt hover:text-ground-ink',
       )}
     >
       {active && (
         <motion.span
           layoutId={`chip-${group}`}
-          className="absolute inset-0 rounded-md bg-lime"
+          className="absolute inset-0 rounded-md bg-accent"
           transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.24 }}
         />
       )}
@@ -283,11 +283,11 @@ export default function Browse() {
               title={filtered ? 'Nothing matches these filters' : 'No food is waiting right now'}
               action={
                 filtered ? (
-                  <Button variant="lime" onClick={() => setParams({}, { replace: true })}>
+                  <Button variant="accent" onClick={() => setParams({}, { replace: true })}>
                     Clear all filters
                   </Button>
                 ) : (
-                  <Button variant="lime" to="/register?role=donor">
+                  <Button variant="accent" to="/register?role=donor">
                     Post surplus food
                   </Button>
                 )

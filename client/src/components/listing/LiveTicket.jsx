@@ -8,7 +8,7 @@ import '../stub/torn.css';
 
 const bandTone = {
   urgent: 'bg-tomato text-white',
-  soon: 'bg-amber-soft text-amber',
+  soon: 'bg-soon-soft text-soon',
 };
 
 // The form holds '' for a cleared date and a string for every number, so nothing is formatted before this.
@@ -62,7 +62,7 @@ export function LiveTicket({ values, organization, now }) {
           <p className="text-sm text-ticket-soft">{place || <Blank label="Address" className="w-40" />}</p>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             {values.foodType ? <FoodMark type={values.foodType} /> : <Blank label="Food type" className="w-16" />}
-            {values.allergens.length > 0 && <span className="font-semibold text-amber">Contains {values.allergens.join(', ')}</span>}
+            {values.allergens.length > 0 && <span className="font-semibold text-soon">Contains {values.allergens.join(', ')}</span>}
           </p>
           {values.description.trim() && <p className="line-clamp-3 text-sm text-ticket-soft">{values.description}</p>}
         </div>
@@ -79,7 +79,7 @@ export function LiveTicket({ values, organization, now }) {
             <span>{quantity ? `${quantity} ${UNITS[values.unit]}` : <Blank label="Quantity" className="w-16" />}</span>
             <span>Feeds {servings ?? <Blank label="Number of people" className="w-10" />}</span>
           </p>
-          <p className={clsx('num border-t border-ticket-line pt-2 text-sm font-semibold', life?.tier === 'urgent' ? 'text-tomato' : life?.tier === 'soon' ? 'text-amber' : 'text-ticket-soft')}>
+          <p className={clsx('num border-t border-ticket-line pt-2 text-sm font-semibold', life?.tier === 'urgent' ? 'text-tomato' : life?.tier === 'soon' ? 'text-soon' : 'text-ticket-soft')}>
             {bestBefore}
           </p>
         </div>

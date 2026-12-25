@@ -73,14 +73,14 @@ function PassTab({ active, onClick, id, count, children }) {
       className={clsx(
         'relative inline-flex h-9 shrink-0 items-center gap-2 rounded-md px-3.5 text-sm font-semibold whitespace-nowrap transition-colors',
         active
-          ? 'text-on-lime'
+          ? 'text-on-accent'
           : 'text-ground-soft ring-1 ring-inset ring-ground-line hover:bg-ground-alt hover:text-ground-ink',
       )}
     >
       {active && (
         <motion.span
           layoutId="dash-tab-pill"
-          className="absolute inset-0 rounded-md bg-lime"
+          className="absolute inset-0 rounded-md bg-accent"
           transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.24 }}
         />
       )}
@@ -88,7 +88,7 @@ function PassTab({ active, onClick, id, count, children }) {
       <span
         className={clsx(
           'num relative rounded-full px-1.5 py-0.5 text-xs leading-none font-semibold',
-          active ? 'bg-on-lime/15 text-on-lime' : 'bg-ground-alt text-ground-soft',
+          active ? 'bg-on-accent/15 text-on-accent' : 'bg-ground-alt text-ground-soft',
         )}
       >
         {count}
@@ -214,12 +214,12 @@ export default function Dashboard() {
             action={
               isDonor ? (
                 tab !== 'history' && (
-                  <Button variant="lime" to="/listings/new">
+                  <Button variant="accent" to="/listings/new">
                     Post surplus food
                   </Button>
                 )
               ) : (
-                <Button variant="lime" to="/browse">
+                <Button variant="accent" to="/browse">
                   Browse open listings
                 </Button>
               )
@@ -329,12 +329,12 @@ export default function Dashboard() {
             <ImpactLine role={user.role} />
           </div>
           {isDonor ? (
-            <Button to="/listings/new" variant="lime" size="lg" className="self-start sm:self-auto">
+            <Button to="/listings/new" variant="accent" size="lg" className="self-start sm:self-auto">
               <Plus className="size-5" aria-hidden />
               Post surplus food
             </Button>
           ) : (
-            <Button to="/browse" variant="lime" size="lg" className="self-start sm:self-auto">
+            <Button to="/browse" variant="accent" size="lg" className="self-start sm:self-auto">
               Find food to collect
             </Button>
           )}

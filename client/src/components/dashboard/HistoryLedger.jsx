@@ -37,7 +37,7 @@ export function HistoryLedger({ items, total = items.length, role, now, onAction
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
                     to={`/listings/${listing._id}`}
-                    className="font-semibold text-ticket-ink hover:text-leaf hover:underline"
+                    className="font-semibold text-ticket-ink hover:text-primary hover:underline"
                   >
                     {listing.title}
                   </Link>

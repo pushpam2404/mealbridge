@@ -19,15 +19,15 @@ export function TicketRail({
 }) {
   const toneText = {
     urgent: 'text-tomato-bright',
-    soon: 'text-amber-bright',
-    fine: 'text-lime',
+    soon: 'text-soon-bright',
+    fine: 'text-accent',
     default: 'text-ground-ink',
   }[tone];
 
   const toneRule = {
     urgent: 'bg-tomato-bright',
-    soon: 'bg-amber-bright',
-    fine: 'bg-lime',
+    soon: 'bg-soon-bright',
+    fine: 'bg-accent',
     default: 'bg-ground-line',
   }[tone];
   const rail = useRailThrow();

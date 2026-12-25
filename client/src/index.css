@@ -4,40 +4,47 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 :root {
-  /* Deep kitchen green ground — full wall behind the stainless steel pass */
-  --ground: #154e38;
-  --ground-alt: #1d6045;
-  --ground-deep: #0e3727;
-  --ground-ink: #f4f7f4;
-  --ground-soft: #c3d9cc;
-  --ground-line: #337057;
+  /* Turmeric wall, brinjal ink */
+  --ground: #f4b41a;
+  --ground-alt: #ffc533;
+  --ground-deep: #e5a20a;
+  --ground-ink: #2a1030;
+  --ground-soft: #4e2154;
+  --ground-line: #7a3a6e;
+  --accent: #2a1030;
+  --accent-hover: #4d1d58;
+  --on-accent: #ffc533;
 
-  /* Crisp thermal-paper white pickup tickets */
+  /* White pickup tickets */
   --ticket: #ffffff;
-  --ticket-2: #edf2ee;
-  --ticket-ink: #112119;
-  --ticket-soft: #485b51;
-  --ticket-line: #cfdad3;
+  --ticket-2: #f2edf4;
+  --ticket-ink: #2a1030;
+  --ticket-soft: #5d4664;
+  --ticket-line: #dacfde;
+  --control: #8b7593;
 
-  /* Action & status signals */
-  --leaf: #165e3b;
-  --leaf-hover: #0f462c;
-  --on-leaf: #ffffff;
-  --lime: #ceee59;
-  --lime-hover: #bee241;
-  --on-lime: #0e2218;
-  --tomato: #c8321e;
-  --tomato-bright: #ff856e;
-  --tomato-soft: #fce6e2;
-  --amber: #8a5306;
-  --amber-bright: #f4c66a;
-  --amber-soft: #fdf0d5;
+  /* Actions on a ticket, the pickup code strip, a picked option */
+  --primary: #4b1859;
+  --primary-hover: #34103f;
+  --on-primary: #ffffff;
+  --code: #2a1030;
+  --on-code: #f4b41a;
+  --pick: #f4b41a;
+  --on-pick: #2a1030;
+
+  /* Urgent is chilli red, soon is red-onion magenta, later is brinjal */
+  --tomato: #bd1a14;
+  --tomato-bright: #8a0006;
+  --tomato-soft: #fde3e0;
+  --soon: #8a0f66;
+  --soon-bright: #7c0d70;
+  --soon-soft: #ffd8ee;
 
   /* Food marks */
   --veg: #188136;
   --nonveg: #9a3216;
-  --chart: #ceee59;
-  --chart-on-ticket: #165e3b;
+  --chart: #2a1030;
+  --chart-on-ticket: #7d2b75;
 
   /* Legacy alias tokens mapped cleanly for consistency */
   --paper: var(--ground);
@@ -46,63 +53,85 @@
   --ink: var(--ticket-ink);
   --ink-soft: var(--ticket-soft);
   --line: var(--ticket-line);
-  --rail: #091d14;
+  --rail: #17041d;
 
   /* Brushed stainless steel rail */
-  --steel-top: #e8eeea;
-  --steel-mid: #9aa8a0;
-  --steel-bot: #4f5d56;
-  --steel-lip: #2b3530;
+  --steel-top: #efebf1;
+  --steel-hi: #d9d2dd;
+  --steel-mid: #a59baa;
+  --steel-bot: #594f5f;
+  --steel-lip: #332b38;
 
-  --shadow-ticket: 0 2px 4px rgb(4 15 10 / 0.24), 0 18px 34px -16px rgb(4 15 10 / 0.56);
+  --pass-field: #ffffff;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232a1030' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --shadow-ticket: 0 2px 4px rgb(42 16 48 / 0.22), 0 18px 34px -16px rgb(42 16 48 / 0.5);
   --shadow-clip: 0 3px 6px rgb(0 0 0 / 0.42);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --ground: #0c2e22;
-    --ground-alt: #123d2d;
-    --ground-deep: #082118;
-    --ground-ink: #edf4ef;
-    --ground-soft: #a9c2b4;
-    --ground-line: #245743;
-    --ticket: #e8eee9;
-    --ticket-2: #d8e1db;
-    --ticket-ink: #0d1b14;
-    --ticket-soft: #3e5247;
-    --ticket-line: #b9c5be;
-    --lime: #c8e850;
-    --lime-hover: #b8da3a;
-    --steel-top: #c0cbc4;
-    --steel-mid: #7a8780;
-    --steel-bot: #404c46;
-    --steel-lip: #212a25;
-    --shadow-ticket: 0 2px 6px rgb(0 0 0 / 0.36), 0 18px 34px -16px rgb(0 0 0 / 0.55);
+    --ground: #22092a;
+    --ground-alt: #31123b;
+    --ground-deep: #17041d;
+    --ground-ink: #f9effa;
+    --ground-soft: #d0b6d6;
+    --ground-line: #8d6398;
+    --accent: #f4b41a;
+    --accent-hover: #ffc84d;
+    --on-accent: #22092a;
+    --tomato-bright: #ff8a78;
+    --soon-bright: #ff9cda;
+    --chart: #f4b41a;
+    --pass-field: #17041d;
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d0b6d6' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     color-scheme: dark;
+    --ticket: #f4eff5;
+    --ticket-2: #e8e0ea;
+    --ticket-line: #cbbfd0;
+    --steel-top: #c9c1ce;
+    --steel-hi: #b5acbb;
+    --steel-mid: #857a8b;
+    --steel-bot: #473e4d;
+    --steel-lip: #2a232e;
+    --shadow-ticket: 0 2px 6px rgb(0 0 0 / 0.36), 0 18px 34px -16px rgb(0 0 0 / 0.55);
   }
 }
 
-:root[data-theme='dark'] {
-  --ground: #0c2e22;
-  --ground-alt: #123d2d;
-  --ground-deep: #082118;
-  --ground-ink: #edf4ef;
-  --ground-soft: #a9c2b4;
-  --ground-line: #245743;
-  --ticket: #e8eee9;
-  --ticket-2: #d8e1db;
-  --ticket-ink: #0d1b14;
-  --ticket-soft: #3e5247;
-  --ticket-line: #b9c5be;
-  --lime: #c8e850;
-  --lime-hover: #b8da3a;
-  --steel-top: #c0cbc4;
-  --steel-mid: #7a8780;
-  --steel-bot: #404c46;
-  --steel-lip: #212a25;
-  --shadow-ticket: 0 2px 6px rgb(0 0 0 / 0.36), 0 18px 34px -16px rgb(0 0 0 / 0.55);
+/* Brinjal is the night theme, and the header, footer and impact band by day */
+:root[data-theme='dark'],
+.band {
+  --ground: #22092a;
+  --ground-alt: #31123b;
+  --ground-deep: #17041d;
+  --ground-ink: #f9effa;
+  --ground-soft: #d0b6d6;
+  --ground-line: #8d6398;
+  --accent: #f4b41a;
+  --accent-hover: #ffc84d;
+  --on-accent: #22092a;
+  --tomato-bright: #ff8a78;
+  --soon-bright: #ff9cda;
+  --chart: #f4b41a;
+  --pass-field: #17041d;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d0b6d6' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   color-scheme: dark;
+}
+
+.band {
+  color: var(--ground-ink);
+}
+
+:root[data-theme='dark'] {
+  --ticket: #f4eff5;
+  --ticket-2: #e8e0ea;
+  --ticket-line: #cbbfd0;
+  --steel-top: #c9c1ce;
+  --steel-hi: #b5acbb;
+  --steel-mid: #857a8b;
+  --steel-bot: #473e4d;
+  --steel-lip: #2a232e;
+  --shadow-ticket: 0 2px 6px rgb(0 0 0 / 0.36), 0 18px 34px -16px rgb(0 0 0 / 0.55);
 }
 
 @theme inline {
@@ -129,21 +158,26 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-line: var(--line);
-  --color-leaf: var(--leaf);
-  --color-leaf-hover: var(--leaf-hover);
-  --color-on-leaf: var(--on-leaf);
-  --color-lime: var(--lime);
-  --color-lime-hover: var(--lime-hover);
-  --color-on-lime: var(--on-lime);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
   --color-tomato: var(--tomato);
   --color-tomato-bright: var(--tomato-bright);
   --color-tomato-soft: var(--tomato-soft);
-  --color-amber: var(--amber);
-  --color-amber-bright: var(--amber-bright);
-  --color-amber-soft: var(--amber-soft);
+  --color-soon: var(--soon);
+  --color-soon-bright: var(--soon-bright);
+  --color-soon-soft: var(--soon-soft);
   --color-rail: var(--rail);
   --color-veg: var(--veg);
   --color-nonveg: var(--nonveg);
+  --color-control: var(--control);
+  --color-code: var(--code);
+  --color-on-code: var(--on-code);
+  --color-pick: var(--pick);
+  --color-on-pick: var(--on-pick);
   --color-chart: var(--chart);
   --color-chart-on-ticket: var(--chart-on-ticket);
   --shadow-ticket: var(--shadow-ticket);
@@ -180,12 +214,12 @@
     text-underline-offset: 0.2em;
   }
   :focus-visible {
-    outline: 3px solid var(--lime);
+    outline: 3px solid var(--accent);
     outline-offset: 2px;
     border-radius: 3px;
   }
   .ticket :focus-visible {
-    outline-color: var(--leaf);
+    outline-color: var(--primary);
   }
   button,
   [role='button'],
@@ -203,11 +237,11 @@
   select,
   textarea {
     font: inherit;
-    caret-color: var(--leaf);
+    caret-color: var(--primary);
   }
   ::selection {
-    background: var(--lime);
-    color: var(--on-lime);
+    background: var(--accent);
+    color: var(--on-accent);
   }
 }
 
@@ -238,7 +272,7 @@
     background: linear-gradient(
       180deg,
       var(--steel-top) 0%,
-      #d1dad4 18%,
+      var(--steel-hi) 18%,
       var(--steel-mid) 52%,
       var(--steel-bot) 88%,
       var(--steel-lip) 100%
@@ -265,9 +299,9 @@
     border-radius: 3px 3px 2px 2px;
     background: linear-gradient(
       180deg,
-      #eef2ef 0%,
-      #b7c3bc 45%,
-      #63706a 100%
+      #f1eef3 0%,
+      #c0b6c5 45%,
+      #6d6273 100%
     );
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.75),
@@ -282,7 +316,7 @@
     bottom: 4px;
     height: 3px;
     border-radius: 999px;
-    background: rgb(17 33 25 / 0.45);
+    background: rgb(42 16 48 / 0.45);
   }
 
   /* Crisp white thermal-paper pickup ticket */
@@ -328,7 +362,7 @@
 
   /* Soft drop shadow wrapper for clip-pathed serrated tickets */
   .ticket-shadow {
-    filter: drop-shadow(0 14px 18px rgb(4 16 10 / 0.42)) drop-shadow(0 2px 3px rgb(4 16 10 / 0.25));
+    filter: drop-shadow(0 14px 18px rgb(42 16 48 / 0.42)) drop-shadow(0 2px 3px rgb(42 16 48 / 0.25));
   }
 
   /* Perforated tear seam inside a ticket */
@@ -385,43 +419,43 @@
     width: 100%;
     min-height: 46px;
     border-radius: 6px;
-    border: 1.5px solid var(--ticket-line);
+    border: 1.5px solid var(--control);
     background: var(--ticket);
     padding: 0.6rem 0.85rem;
     color: var(--ticket-ink);
     transition: border-color 150ms ease, box-shadow 150ms ease;
   }
   .field::placeholder {
-    color: color-mix(in oklab, var(--ticket-soft) 78%, transparent);
+    color: color-mix(in oklab, var(--ticket-soft) 88%, transparent);
   }
   .field:hover {
-    border-color: color-mix(in oklab, var(--ticket-soft) 60%, var(--ticket-line));
+    border-color: color-mix(in oklab, var(--ticket-ink) 45%, var(--control));
   }
   .field:focus {
     outline: none;
-    border-color: var(--leaf);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--leaf) 24%, transparent);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 24%, transparent);
   }
   .field[aria-invalid='true'] {
     border-color: var(--tomato);
   }
 
-  /* Input field placed directly on the deep kitchen green ground */
+  /* Input field placed directly on the ground */
   .field-pass {
     width: 100%;
     min-height: 44px;
     border-radius: 6px;
     border: 1.5px solid var(--ground-line);
-    background: var(--ground-deep);
+    background-color: var(--pass-field);
     padding: 0.55rem 0.85rem;
     color: var(--ground-ink);
-    caret-color: var(--lime);
+    caret-color: var(--accent);
     transition: border-color 150ms ease, box-shadow 150ms ease;
   }
   select.field-pass {
     appearance: none;
     padding-right: 2.4rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23bfd4c8' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: var(--chevron);
     background-repeat: no-repeat;
     background-position: right 0.7rem center;
   }
@@ -433,8 +467,8 @@
   }
   .field-pass:focus {
     outline: none;
-    border-color: var(--lime);
-    box-shadow: 0 0 0 2px color-mix(in oklab, var(--lime) 30%, transparent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 30%, transparent);
   }
 
   .skeleton {
@@ -451,6 +485,13 @@
     scrollbar-width: thin;
     scrollbar-color: var(--ground-line) transparent;
   }
+}
+
+/* Success toasts print like tickets; the toast library's own are green */
+html [data-sonner-toaster][data-sonner-theme] {
+  --success-bg: var(--ticket);
+  --success-border: var(--control);
+  --success-text: var(--primary);
 }
 
 @media (prefers-reduced-motion: reduce) {

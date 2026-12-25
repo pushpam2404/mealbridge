@@ -57,7 +57,7 @@ function ImpactReceipt({ data, loading }) {
                   <dd
                     className={
                       row.strong
-                        ? 'display num mt-1 text-4xl text-leaf'
+                        ? 'display num mt-1 text-4xl text-primary'
                         : 'num text-lg font-bold text-ticket-ink'
                     }
                   >
@@ -175,7 +175,7 @@ export default function Impact() {
               gone to landfill.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button to="/browse" variant="lime" size="lg">
+              <Button to="/browse" variant="accent" size="lg">
                 Find food to collect
               </Button>
               <Button to="/register?role=donor" variant="pass-secondary" size="lg">

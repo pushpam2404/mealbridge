@@ -19,15 +19,15 @@ import { useTitle } from '../hooks/useTitle';
 
 const bandTone = {
   urgent: 'bg-tomato text-white',
-  soon: 'bg-amber-soft text-amber',
+  soon: 'bg-soon-soft text-soon',
   fine: 'bg-ticket-2 text-ticket-ink',
   plenty: 'bg-ticket-2 text-ticket-ink',
   gone: 'bg-ticket-2 text-ticket-soft',
 };
 
 const stampTone = {
-  claimed: 'text-amber',
-  completed: 'text-leaf',
+  claimed: 'text-soon',
+  completed: 'text-primary',
   expired: 'text-ticket-soft',
   cancelled: 'text-tomato',
 };
@@ -88,7 +88,7 @@ function Order({ listing, now }) {
         {listing.description && <p className="mt-3 max-w-prose text-ticket-soft">{listing.description}</p>}
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5">
           <FoodMark type={listing.foodType} />
-          {listing.allergens.length > 0 && <span className="text-sm font-semibold text-amber">Contains {listing.allergens.join(', ')}</span>}
+          {listing.allergens.length > 0 && <span className="text-sm font-semibold text-soon">Contains {listing.allergens.join(', ')}</span>}
         </div>
       </div>
 
@@ -99,7 +99,7 @@ function Order({ listing, now }) {
         </Fact>
         <Fact label="Pickup address">
           {listing.pickupAddress}, {listing.city}
-          <a href={mapsUrl} target="_blank" rel="noreferrer" className="flex min-h-9 w-fit items-center gap-1 text-sm font-semibold text-leaf hover:underline">
+          <a href={mapsUrl} target="_blank" rel="noreferrer" className="flex min-h-9 w-fit items-center gap-1 text-sm font-semibold text-primary hover:underline">
             Open in Maps
             <ExternalLink className="size-3.5" aria-hidden />
           </a>
@@ -137,7 +137,7 @@ export default function ListingDetail() {
     return (
       <Container className="py-12">
         {error.status === 404 || error.status === 400 ? (
-          <EmptyState beside={<OpenTickets exclude={id} />} title="This listing doesn’t exist" action={<Button variant="lime" to="/browse">Browse open listings</Button>}>
+          <EmptyState beside={<OpenTickets exclude={id} />} title="This listing doesn’t exist" action={<Button variant="accent" to="/browse">Browse open listings</Button>}>
             It may have been deleted by the donor.
           </EmptyState>
         ) : (

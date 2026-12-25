@@ -4,9 +4,9 @@ import clsx from 'clsx';
 import { LoaderCircle } from 'lucide-react';
 
 const variants = {
-  primary: 'bg-leaf text-on-leaf hover:bg-leaf-hover',
-  lime: 'bg-lime text-on-lime hover:bg-lime-hover',
-  secondary: 'bg-ticket text-ticket-ink ring-1 ring-inset ring-ticket-line hover:ring-ticket-ink',
+  primary: 'bg-primary text-on-primary hover:bg-primary-hover',
+  accent: 'bg-accent text-on-accent hover:bg-accent-hover',
+  secondary: 'bg-ticket text-ticket-ink ring-1 ring-inset ring-control hover:ring-ticket-ink',
   'pass-secondary': 'bg-transparent text-ground-ink ring-1 ring-inset ring-ground-line hover:ring-ground-ink hover:bg-ground-alt',
   ghost: 'text-ticket-ink hover:bg-ticket-2',
   'pass-ghost': 'text-ground-ink hover:bg-ground-alt',

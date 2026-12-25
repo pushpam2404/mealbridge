@@ -69,7 +69,7 @@ export default function NotFound() {
           </div>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Button to="/browse" variant="lime" size="lg">
+            <Button to="/browse" variant="accent" size="lg">
               Browse open listings
             </Button>
             <Button to="/" variant="pass-secondary" size="lg">

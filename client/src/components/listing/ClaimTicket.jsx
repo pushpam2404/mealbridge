@@ -15,7 +15,7 @@ import '../stub/torn.css';
 
 function Contact({ title, person }) {
   if (!person?.email) { return null; }
-  const link = 'inline-flex min-h-9 items-center gap-2 font-semibold text-leaf hover:underline';
+  const link = 'inline-flex min-h-9 items-center gap-2 font-semibold text-primary hover:underline';
   return (
     <div className="mt-4">
       <p className="text-sm text-ticket-soft">{title}</p>
@@ -75,7 +75,7 @@ function stubContent({ listing, user, location, request, claiming }) {
           </Button>
           <p className="text-center text-sm text-ticket-soft">
             New here?{' '}
-            <Link to="/register?role=receiver" className="font-semibold text-leaf hover:underline">
+            <Link to="/register?role=receiver" className="font-semibold text-primary hover:underline">
               Create a receiver account
             </Link>
           </p>
@@ -177,7 +177,7 @@ function PullTab({ handlers, claiming }) {
         {...handlers}
         data-pull-tab
         className={clsx(
-          'flex h-14 w-44 shrink-0 cursor-grab touch-pan-y items-center justify-between gap-2 rounded-md bg-lime px-4 font-semibold text-on-lime select-none active:cursor-grabbing',
+          'flex h-14 w-44 shrink-0 cursor-grab touch-pan-y items-center justify-between gap-2 rounded-md bg-code px-4 font-semibold text-on-code select-none active:cursor-grabbing',
           claiming && 'pointer-events-none opacity-70',
         )}
       >
@@ -300,7 +300,7 @@ export function ClaimTicket({ listing, stubPad, onChange, children }) {
         <div className="mt-6">
           <div className="mb-2 flex items-baseline justify-between gap-3">
             <p className="display-mid text-xl text-ground-ink">Your pass</p>
-            <Link to="/dashboard" className="text-sm font-semibold text-lime hover:underline">
+            <Link to="/dashboard" className="text-sm font-semibold text-accent hover:underline">
               See it in My pickups
             </Link>
           </div>
