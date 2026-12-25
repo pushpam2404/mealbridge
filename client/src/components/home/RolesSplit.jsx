@@ -1,5 +1,6 @@
 import { Store, Truck } from 'lucide-react';
 import { Button, Container } from '../ui';
+import { Crate } from '../depth/Crate';
 
 export function RolesSplit() {
   return (
@@ -104,6 +105,10 @@ export function RolesSplit() {
                 </Button>
               </div>
             </article>
+          </div>
+
+          <div className="relative z-10 flex justify-center md:col-span-2 md:-mt-8 md:-mb-10">
+            <Crate className="w-[35rem]" />
           </div>
         </Container>
       </div>

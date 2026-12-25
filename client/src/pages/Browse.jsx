@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { LayoutGroup, motion } from 'motion/react';
 import clsx from 'clsx';
-import { ChevronLeft, ChevronRight, Search, SearchX, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { api } from '../lib/api';
 import { CATEGORIES, FOOD_TYPES } from '../lib/constants';
 import { freshness } from '../lib/format';
@@ -13,6 +13,7 @@ import { useNow } from '../hooks/useNow';
 import { travelStyle, useTravel } from '../components/browse/useTravel';
 import { Ticket, TicketSkeleton } from '../components/Ticket';
 import { TicketRail } from '../components/TicketRail';
+import { Crate } from '../components/depth/Crate';
 import { Button, Container, EmptyState, ErrorState } from '../components/ui';
 import { useTitle } from '../hooks/useTitle';
 
@@ -279,7 +280,7 @@ export default function Browse() {
           <Container className="w-full py-4">
             <EmptyState
               beside={filtered && <OpenTickets label="Open without your filters" />}
-              icon={SearchX}
+              art={<Crate empty className="mb-5 w-60" />}
               title={filtered ? 'Nothing matches these filters' : 'No food is waiting right now'}
               action={
                 filtered ? (

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Tiffin } from './Tiffin';
+import { Tiffin, tiffinReady } from './Tiffin';
 import { COLLECTED_EVENT } from '../../lib/events';
 
 /** When a pickup is confirmed, its parcel crosses the screen once. */
@@ -9,7 +9,9 @@ export function HandoverMoment() {
   const [listingId, setListingId] = useState(null);
 
   useEffect(() => {
-    const onCollected = (event) => setListingId(event.detail);
+    const onCollected = (event) => {
+      void tiffinReady().then(() => setListingId(event.detail));
+    };
     window.addEventListener(COLLECTED_EVENT, onCollected);
     return () => window.removeEventListener(COLLECTED_EVENT, onCollected);
   }, []);

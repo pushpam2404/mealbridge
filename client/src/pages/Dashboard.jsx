@@ -3,7 +3,7 @@ import { firstRowOnly, REST_ANGLES, TICKET_COLS } from '../lib/columns';
 import { useMemo, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import clsx from 'clsx';
-import { ClipboardList, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { api } from '../lib/api';
 import { fmtNumber } from '../lib/format';
 import { useAsync } from '../hooks/useAsync';
@@ -11,6 +11,7 @@ import { useListingActions } from '../hooks/useListingActions';
 import { useNow } from '../hooks/useNow';
 import { useAuth } from '../context/AuthContext';
 import { TicketRail } from '../components/TicketRail';
+import { Crate } from '../components/depth/Crate';
 import { TicketSkeleton } from '../components/Ticket';
 import { PassTicket } from '../components/dashboard/PassTicket';
 import { HistoryLedger } from '../components/dashboard/HistoryLedger';
@@ -201,7 +202,7 @@ export default function Dashboard() {
         <Container className="py-4">
           <EmptyState
             beside={<OpenTickets />}
-            icon={ClipboardList}
+            art={<Crate empty className="mb-5 w-60" />}
             title={
               isDonor
                 ? tab === 'history'

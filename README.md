@@ -290,6 +290,12 @@ GitHub Actions runs lint, the tests and the production build on every push and p
 - **CO₂e avoided** is 2.5 kg per kg of food kept out of landfill.
 - Only **completed** pickups count. Expired and cancelled listings are excluded.
 
+## The pictures
+
+The steel tiffin and the bread crate are rendered by a small C++ path tracer in `tools/scenery` (macOS on Apple silicon). `make -C tools/scenery all` downloads what it needs, renders and encodes; the result in `client/src/assets/art` is committed, so the site never needs it. The last step needs Python with Pillow 11.3 or newer.
+
+The tiffin, its string and its tag are modelled in code. The crate, bananas, croissants, bread rolls, apples, onions and sweet potatoes are CC0 scans from [Poly Haven](https://polyhaven.com), as is the photo studio that lights them. [Intel Open Image Denoise](https://www.openimagedenoise.org) removes the last of the grain, and [cgltf](https://github.com/jkuhlmann/cgltf) and [stb](https://github.com/nothings/stb) read the files.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

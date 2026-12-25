@@ -87,9 +87,10 @@ export function EmptyState({ beside, ...props }) {
   );
 }
 
-function EmptyBox({ icon: Icon, title, children, action }) {
+function EmptyBox({ icon: Icon, art, title, children, action }) {
   return (
     <div className="flex flex-col items-center rounded-md border-2 border-dashed border-ground-line px-6 py-14 text-center">
+      {art}
       {Icon && <Icon className="mb-4 size-10 text-ground-soft" strokeWidth={1.5} aria-hidden />}
       <h3 className="display-mid text-2xl text-ground-ink">{title}</h3>
       {children && <p className="mt-2 max-w-md text-ground-soft">{children}</p>}
