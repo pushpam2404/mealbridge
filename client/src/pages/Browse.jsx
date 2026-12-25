@@ -254,7 +254,7 @@ export default function Browse() {
             <ErrorState error={error} onRetry={reload} />
           </Container>
         ) : loading && !data ? (
-          <TicketRail label="Loading pass rail" tone="default" scroll>
+          <TicketRail label="Loading open food" tone="default" scroll>
             {Array.from({ length: 4 }, (_, i) => (
               <div key={i} className="w-[292px] shrink-0 sm:w-[316px]">
                 <TicketSkeleton height={275 + (i % 2) * 32} />
@@ -289,7 +289,7 @@ export default function Browse() {
               key={rail.key}
               id={`rail-${rail.key}`}
               label={rail.label}
-              meta={`${rail.items.length} ticket${rail.items.length === 1 ? '' : 's'} on this rail`}
+              meta={`${rail.items.length} listing${rail.items.length === 1 ? '' : 's'}`}
               tone={rail.tone}
               scroll
             >
@@ -303,7 +303,7 @@ export default function Browse() {
         ) : (
           <TicketRail
             label={SORTS[sort]}
-            meta={`${items.length} ticket${items.length === 1 ? '' : 's'} shown`}
+            meta={`${items.length} listing${items.length === 1 ? '' : 's'} shown`}
             tone="fine"
             scroll={false}
           >

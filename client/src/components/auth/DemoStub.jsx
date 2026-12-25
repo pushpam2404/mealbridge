@@ -34,7 +34,7 @@ export function DemoStub({ busy, onDemo }) {
             Just looking around?
           </h2>
           <p className="mt-1.5 text-sm text-ticket-soft">
-            Jump straight onto the pass with a sample account. Both use the password{' '}
+            Try MealBridge right away with a sample account. Both use the password{' '}
             <strong className="font-semibold text-ticket-ink">demo1234</strong>.
           </p>
 

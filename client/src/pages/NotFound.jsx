@@ -46,7 +46,7 @@ export default function NotFound() {
                   This page isn’t on the menu
                 </h1>
                 <p className="mt-2 text-sm text-ticket-soft sm:text-base">
-                  The link may be old, or the listing may have already been torn off the rail.
+                  The link may be old, or the listing may have already been removed.
                 </p>
               </div>
             </div>

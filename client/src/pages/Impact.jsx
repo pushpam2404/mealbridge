@@ -77,7 +77,7 @@ function ImpactReceipt({ data, loading }) {
                 <strong className="num font-semibold text-ticket-ink">
                   {fmtNumber(data.availableNow)}
                 </strong>{' '}
-                open right now ·{' '}
+                open right now,{' '}
                 <strong className="num font-semibold text-ticket-ink">
                   {fmtNumber(data.inTransit)}
                 </strong>{' '}

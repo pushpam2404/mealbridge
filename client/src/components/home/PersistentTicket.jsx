@@ -49,12 +49,13 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
   const clipOpacity = useTransform(progress, [0.82, 0.88], [1, 0]);
   const clipY = useTransform(progress, [0.82, 0.88], [0, -16]);
 
-  // Top thermal band shifts colour cleanly with non-overlapping label fades
-  const urgentBandOpacity = useTransform(progress, [0.0, 0.12, 0.22, 0.35, 0.48, 0.54], [1, 0, 0, 1, 1, 0]);
+  // Top thermal band shifts colour cleanly with ZERO ghost overlap before entering Posted (0.16)
+  const urgentBandOpacity = useTransform(progress, [0.0, 0.08, 0.13, 0.34, 0.48, 0.54], [1, 1, 0, 0, 1, 0]);
   const claimedBandOpacity = useTransform(progress, [0.54, 0.59, 0.84, 0.89], [0, 1, 1, 0]);
   const doneBandOpacity = useTransform(progress, [0.89, 0.94], [0, 1]);
 
-  const urgentTextOpacity = useTransform(progress, [0.0, 0.10, 0.22, 0.35, 0.48, 0.52], [1, 0, 0, 1, 1, 0]);
+  const urgentTextOpacity = useTransform(progress, [0.0, 0.06, 0.10, 0.36, 0.48, 0.52], [1, 1, 0, 0, 1, 0]);
+  const openTextOpacity = useTransform(progress, [0.13, 0.17, 0.30, 0.34], [0, 1, 1, 0]);
   const claimedTextOpacity = useTransform(progress, [0.55, 0.60, 0.83, 0.87], [0, 1, 1, 0]);
   const doneTextOpacity = useTransform(progress, [0.89, 0.94], [0, 1]);
 
@@ -117,8 +118,8 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
         aria-hidden
       />
 
-      {/* Retained upper half of the ticket */}
-      <div className="ticket-shadow relative z-20 pt-1">
+      {/* Retained upper half of the ticket — light crease shadow so it never darkens the stub below */}
+      <div className="relative z-20 pt-1 shadow-[0_6px_14px_-8px_rgb(4_16_10/0.22)]">
         <article
           className="ticket relative overflow-hidden rounded-t-[5px] rounded-b-none text-ticket-ink"
           aria-label={`Live food pickup ticket: ${listing.title}`}
@@ -150,6 +151,9 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
             <span className="relative z-10 flex h-5 items-center text-right whitespace-nowrap">
               <motion.span className="text-white" style={{ opacity: urgentTextOpacity }}>
                 {listing.isExample ? 'Demo ticket' : 'Expiring soon'}
+              </motion.span>
+              <motion.span className="absolute right-0 text-ticket-soft" style={{ opacity: openTextOpacity }}>
+                Open
               </motion.span>
               <motion.span className="absolute right-0 text-amber" style={{ opacity: claimedTextOpacity }}>
                 Claimed
@@ -263,7 +267,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
               className="mb-2 flex items-center gap-1.5 border-b border-ticket-line pb-2 text-xs font-semibold text-leaf"
               style={{ opacity: transitBadgeOpacity }}
             >
-              <span>Claim stub to partner shelter</span>
+              <span>Claimed pickup for shelter</span>
               <ArrowRight className="size-3.5" aria-hidden />
               <span className="ml-auto font-mono">{code}</span>
             </motion.p>
@@ -316,7 +320,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
 /**
  * Clean still version rendered when prefers-reduced-motion is enabled.
  */
-export function StaticTicketCard({ listing, now, state = 'available' }) {
+export function StaticTicketCard({ listing, now, state = 'available', clipClass = 'block' }) {
   const Category = CATEGORIES[listing.category] ?? CATEGORIES.cooked;
   const code = pickupCode(listing._id) || 'MB4201';
   const bandClass =
@@ -331,7 +335,10 @@ export function StaticTicketCard({ listing, now, state = 'available' }) {
   return (
     <div className="ticket-shadow relative pt-1">
       {state !== 'collected' && (
-        <span className="rail-clip pointer-events-none absolute -top-3.5 left-1/2 z-20 -translate-x-1/2" aria-hidden />
+        <span
+          className={`rail-clip pointer-events-none absolute -top-3.5 left-1/2 z-20 -translate-x-1/2 ${clipClass}`}
+          aria-hidden
+        />
       )}
       <article className="ticket ticket-serrated overflow-hidden text-ticket-ink">
         <div className={`flex items-center justify-between gap-2 px-4 py-2 text-xs font-semibold ${bandClass}`}>

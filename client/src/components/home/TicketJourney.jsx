@@ -125,9 +125,9 @@ function DesktopJourney({ listing, railListings, now, stats, user }) {
   const heroOpacity = useTransform(smooth, [0, 0.11, 0.16], [1, 1, 0]);
   const heroY = useTransform(smooth, [0, 0.11, 0.16], [0, 0, -24]);
 
-  // Rail drops smoothly from y=322 (clear below hero copy) to top pass positions for every stage
+  // Rail drops smoothly from y=322 (clear below hero copy) and fades completely away once the ticket is collected
   const railY = useTransform(smooth, [0, 0.16, 0.245, 0.42, 0.60, 0.77, 0.95], [322, 112, 112, 134, 96, 290, 148]);
-  const railOpacity = useTransform(smooth, [0, 0.84, 0.92], [1, 1, 0.16]);
+  const railOpacity = useTransform(smooth, [0, 0.82, 0.88], [1, 1, 0]);
 
   const markersOpacity = useTransform(smooth, [0.32, 0.38, 0.49, 0.54], [0, 1, 1, 0]);
   const routeOpacity = useTransform(smooth, [0.69, 0.74, 0.83, 0.87], [0, 1, 1, 0]);
@@ -184,17 +184,17 @@ function DesktopJourney({ listing, railListings, now, stats, user }) {
             <HeroRailExtras listings={railListings} now={now} progress={smooth} />
           </div>
 
-          {/* Full-width pass travel path during "To the shelter" */}
+          {/* Full-width pass travel path sits cleanly below both tickets during "To the shelter" */}
           <motion.div
-            className="pointer-events-none absolute inset-x-0 top-[292px] z-0"
+            className="pointer-events-none absolute inset-x-0 top-[425px] z-0"
             style={{ opacity: routeOpacity }}
             aria-hidden
           >
             <Container>
-              <div className="flex items-center justify-between gap-6 border-t-2 border-dashed border-lime/65 pt-2.5 text-sm font-semibold text-ground-ink">
-                <span>Kitchen pass</span>
+              <div className="flex items-center justify-between gap-6 border-t-2 border-dashed border-lime/70 pt-3 text-sm font-semibold text-ground-ink">
+                <span>Kitchen</span>
                 <span className="inline-flex items-center gap-2 text-lime">
-                  <span>Stub in transit</span>
+                  <span>On the way</span>
                   <ArrowRight className="size-4" />
                 </span>
                 <span>Partner shelter</span>
@@ -339,10 +339,10 @@ function MobileJourney({ listing, now, stats, user }) {
                 style={{ opacity: heroOpacity, pointerEvents: activeId === 'hero' ? 'auto' : 'none' }}
               >
                 <p className="text-base font-semibold text-ground-ink">
-                  Scroll to follow this ticket down the pass
+                  Scroll to see what happens next
                 </p>
                 <p className="mt-1 text-sm text-ground-soft">
-                  Posted, sorted by time left, torn on claim, carried to the shelter, and stamped picked up.
+                  Posted, sorted by time left, claimed with a code, collected, and marked done.
                 </p>
               </motion.div>
               {STAGES.map((stage) => (
@@ -388,24 +388,35 @@ function ReducedMotionJourney({ listing, railListings, now, stats, user }) {
           <HeroHeader stats={stats} user={user} />
         </Container>
         <div className="steel-rail relative z-10 mt-10" aria-hidden />
-        <Container className="relative z-20 -mt-1 grid gap-6 pt-0 sm:grid-cols-2 lg:grid-cols-4">
+        <Container className="relative z-20 -mt-1 grid gap-8 pt-0 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {heroRow.map((item, i) => (
-            <StaticTicketCard key={item._id ?? i} listing={item} now={now} state={i === 0 ? 'urgent' : 'available'} />
+            <StaticTicketCard
+              key={item._id ?? i}
+              listing={item}
+              now={now}
+              state={i === 0 ? 'urgent' : 'available'}
+              clipClass={i === 0 ? 'block' : i === 1 ? 'hidden sm:block' : 'hidden lg:block'}
+            />
           ))}
         </Container>
       </section>
 
-      <section className="border-t border-ground-line py-16 sm:py-20" aria-label="How a food pickup ticket moves across the pass">
+      <section className="border-t border-ground-line py-16 sm:py-20" aria-label="How a food pickup works">
         <Container>
           <h2 className="display text-4xl text-ground-ink sm:text-5xl">
-            From kitchen pass to collected
+            From posted to collected
           </h2>
         </Container>
         <div className="steel-rail relative z-10 mt-8" aria-hidden />
         <Container className="relative z-20 -mt-1 grid gap-8 pt-0 sm:grid-cols-2 lg:grid-cols-4">
-          {staticStates.map(({ stage, state }) => (
+          {staticStates.map(({ stage, state }, i) => (
             <div key={stage.id} className="space-y-4">
-              <StaticTicketCard listing={listing} now={now} state={state} />
+              <StaticTicketCard
+                listing={listing}
+                now={now}
+                state={state}
+                clipClass={i === 0 ? 'block' : i === 1 ? 'hidden sm:block' : 'hidden lg:block'}
+              />
               <div>
                 <h3 className="display-mid text-2xl text-ground-ink">{stage.heading}</h3>
                 <p className="mt-1.5 text-sm text-ground-soft">{stage.body}</p>

@@ -20,9 +20,7 @@ const REST_ANGLES = [-0.9, 0.6, -0.4, 0.8, -0.6, 0.4];
 
 const TABS = {
   donor: [
-    { key: 'active', label: 'Active pass', statuses: ['claimed', 'available'] },
-    { key: 'claimed', label: 'Hand over next', statuses: ['claimed'] },
-    { key: 'open', label: 'Waiting for a claim', statuses: ['available'] },
+    { key: 'active', label: 'Active', statuses: ['claimed', 'available'] },
     { key: 'history', label: 'History', statuses: ['completed', 'expired', 'cancelled'] },
   ],
   receiver: [
@@ -194,7 +192,7 @@ export default function Dashboard() {
 
     if (loading && !data) {
       return (
-        <TicketRail label="Loading your pass" tone="default" scroll={false}>
+        <TicketRail label="Loading your listings" tone="default" scroll={false}>
           <Container>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: 3 }, (_, i) => (
@@ -215,9 +213,7 @@ export default function Dashboard() {
               isDonor
                 ? tab === 'history'
                   ? 'No past listings yet'
-                  : tab === 'claimed'
-                    ? 'No pickups in progress'
-                    : 'Nothing on your pass right now'
+                  : 'No open listings right now'
                 : tab === 'claimed'
                   ? 'No pickups to collect'
                   : 'No collections yet'
@@ -239,12 +235,10 @@ export default function Dashboard() {
             {isDonor
               ? tab === 'history'
                 ? 'Completed, expired and cancelled listings are kept here for reference.'
-                : tab === 'claimed'
-                  ? 'Listings move to the front rail with a pickup code once an NGO claims them.'
-                  : 'Post what’s left after service and it appears on the live board straight away.'
+                : 'Post what is left after service and it shows up on Find food right away.'
               : tab === 'claimed'
-                ? 'Claim a listing from the board and it will hang here with its pickup code and kitchen contact.'
-                : 'Completed pickups will be logged here once either side confirms collection.'}
+                ? 'Claim a listing from Find food and it will show up here with its pickup code and kitchen contact.'
+                : 'Completed pickups appear here once either side confirms collection.'}
           </EmptyState>
         </Container>
       );
@@ -265,7 +259,7 @@ export default function Dashboard() {
             <TicketRail
               id="rail-handover"
               label="Hand over next"
-              meta={`${buckets.claimed.length} claimed ticket${buckets.claimed.length === 1 ? '' : 's'} · check the pickup code`}
+              meta={`${buckets.claimed.length} claimed, check the pickup code`}
               tone="soon"
               scroll={false}
             >
@@ -276,7 +270,7 @@ export default function Dashboard() {
             <TicketRail
               id="rail-waiting"
               label="Waiting for a claim"
-              meta={`${buckets.open.length} live listing${buckets.open.length === 1 ? '' : 's'} · soonest expiring first`}
+              meta={`${buckets.open.length} open listing${buckets.open.length === 1 ? '' : 's'}, soonest expiring first`}
               tone="fine"
               scroll={false}
             >
@@ -291,12 +285,12 @@ export default function Dashboard() {
       tab === 'claimed'
         ? {
             label: isDonor ? 'Hand over next' : 'To collect now',
-            meta: `${buckets.claimed.length} ticket${buckets.claimed.length === 1 ? '' : 's'} · show or confirm the 6-character code`,
+            meta: `${buckets.claimed.length} pickup${buckets.claimed.length === 1 ? '' : 's'}, show or confirm the 6-character code`,
             tone: 'soon',
           }
         : {
             label: 'Waiting for a claim',
-            meta: `${buckets.open.length} live listing${buckets.open.length === 1 ? '' : 's'} · soonest expiring first`,
+            meta: `${buckets.open.length} open listing${buckets.open.length === 1 ? '' : 's'}, soonest expiring first`,
             tone: 'fine',
           };
 

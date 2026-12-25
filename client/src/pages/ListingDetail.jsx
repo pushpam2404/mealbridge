@@ -9,7 +9,6 @@ import { useAsync } from '../hooks/useAsync';
 import { useNow } from '../hooks/useNow';
 import { useAuth } from '../context/AuthContext';
 import { FoodMark } from '../components/FoodMark';
-import { StatusStamp } from '../components/StatusStamp';
 import { TicketRail } from '../components/TicketRail';
 import { TicketSkeleton } from '../components/Ticket';
 import { ClaimTicket } from '../components/listing/ClaimTicket';
@@ -41,9 +40,7 @@ function Band({ listing, life, now }) {
         {live && <span className="display num block text-4xl sm:text-5xl">{life.label}</span>}
         <span className="num text-sm font-semibold">{bestBefore}</span>
       </p>
-      {status === 'available' ? (
-        <StatusStamp status={status} />
-      ) : (
+      {status !== 'available' && (
         <motion.span
           key={status}
           initial={{ scale: 1.6, opacity: 0 }}

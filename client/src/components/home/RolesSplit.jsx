@@ -7,7 +7,7 @@ export function RolesSplit() {
       <Container>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <h2 id="roles-heading" className="display max-w-2xl text-[clamp(2.8rem,5.8vw,4.5rem)] leading-[0.92] text-ground-ink">
-            Pick your ticket on the rail
+            Donate or collect food
           </h2>
           <p className="max-w-xs text-base text-ground-soft">
             One account posts surplus food. The other claims and collects it.
@@ -32,7 +32,7 @@ export function RolesSplit() {
 
               <div className="p-6 sm:p-8">
                 <h3 className="display text-[clamp(2.2rem,4vw,3.1rem)] leading-[0.94] text-ticket-ink">
-                  Put tonight’s leftover food on the rail
+                  Post leftover food
                 </h3>
                 <p className="mt-3 max-w-md text-base text-ticket-soft">
                   Restaurants, hostels, bakeries and caterers list what is left after service with a pickup window and
@@ -79,8 +79,8 @@ export function RolesSplit() {
                   Claim food closest to its deadline
                 </h3>
                 <p className="mt-3 max-w-md text-base text-ticket-soft">
-                  Shelters, community kitchens and volunteer teams browse soonest-expiring tickets first and tear the
-                  stub to lock a pickup.
+                  Shelters, community kitchens and volunteer teams see food expiring soonest first and claim a pickup in
+                  one step.
                 </p>
 
                 <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-ticket-line pt-4 text-sm">
@@ -90,7 +90,7 @@ export function RolesSplit() {
                   </div>
                   <div>
                     <dt className="text-ticket-soft">If plans change</dt>
-                    <dd className="mt-0.5 font-semibold text-ticket-ink">Release back to the rail</dd>
+                    <dd className="mt-0.5 font-semibold text-ticket-ink">Release it for someone else</dd>
                   </div>
                 </dl>
               </div>

@@ -82,7 +82,7 @@ function stubContent({ listing, user, location, request }) {
   }
   if (user?.role === 'receiver' && status === 'available') {
     return {
-      ...note('Tear off this stub', 'Claim it if you can collect during the pickup window.'),
+      ...note('Claim this pickup', 'Lock it in if you can collect during the pickup window.'),
       actions: (
         <Button size="lg" className="w-full" onClick={() => request('claim', listing)}>
           Claim this pickup
@@ -114,7 +114,7 @@ function stubContent({ listing, user, location, request }) {
   }
   if (isOwner && status === 'available') {
     return {
-      ...note('Waiting on the rail', 'Waiting for an NGO to claim it. You can still make changes.'),
+      ...note('Open for pickup', 'Waiting for an NGO to claim it. You can still make changes.'),
       actions: (
         <>
           <Button to={`/listings/${listing._id}/edit`} size="lg" className="w-full">
@@ -163,7 +163,7 @@ function stubContent({ listing, user, location, request }) {
   if (status === 'claimed') { return note('Spoken for', 'Another organisation has claimed this and is on the way.'); }
   if (status === 'expired') { return note('Time ran out', 'The best-before time passed before anyone could collect it.'); }
   if (status === 'cancelled') { return note('Called off', 'The donor cancelled this listing.'); }
-  return note('On the rail', 'Only NGO and volunteer accounts can claim food.');
+  return note('Open for pickup', 'Only NGO and volunteer accounts can claim food.');
 }
 
 /**
