@@ -25,9 +25,9 @@ const SORTS = {
 
 
 const URGENCY_RAILS = [
-  { key: 'urgent', label: 'Urgent, under 1 hour', tone: 'urgent' },
-  { key: 'soon', label: 'Soon, 1 to 3 hours', tone: 'soon' },
-  { key: 'fine', label: 'Later today and beyond', tone: 'fine' },
+  { key: 'urgent', label: 'Less than 1 hour left', tone: 'urgent' },
+  { key: 'soon', label: '1 to 3 hours left', tone: 'soon' },
+  { key: 'fine', label: 'More than 3 hours left', tone: 'fine' },
 ];
 
 function FilterChip({ active, onClick, children, group }) {
@@ -69,17 +69,12 @@ function RailTicket({ listing, now, index }) {
   );
 }
 
-function countLine({ total, sort, filtered, city }, all) {
-  const order = `sorted by ${SORTS[sort].toLowerCase()}`;
+function countLine({ total, filtered, city }, all) {
   const where = city ? ` in ${city}` : '';
   if (filtered && all > total) {
-    const aside = `${all - total} set aside.`;
-    return total === 0
-      ? `No open listings match these filters. ${aside}`
-      : `${total} of ${all} open listing${all === 1 ? '' : 's'} match${where}, ${order}. ${aside}`;
+    return `${total} of ${all} open listing${all === 1 ? '' : 's'} match your filters.`;
   }
-  if (total === 0) { return 'No open listings match these filters.'; }
-  return `${total} open listing${total === 1 ? '' : 's'}${where}, ${order}.`;
+  return `${total} open listing${total === 1 ? '' : 's'}${where}.`;
 }
 
 export default function Browse() {
@@ -223,7 +218,7 @@ export default function Browse() {
             <LayoutGroup id="category">
               <div className="flex shrink-0 items-center gap-1.5" role="group" aria-label="Category">
                 <FilterChip group="category" active={!category} onClick={() => update({ category: '' })}>
-                  Everything
+                  All
                 </FilterChip>
                 {Object.entries(CATEGORIES).map(([key, c]) => (
                   <FilterChip
@@ -269,7 +264,7 @@ export default function Browse() {
             <ErrorState error={error} onRetry={reload} />
           </Container>
         ) : !view ? (
-          <TicketRail label="Loading open food" tone="default" scroll>
+          <TicketRail label="Loading listings" tone="default" scroll>
             {Array.from({ length: 4 }, (_, i) => (
               <div key={i} className="w-[292px] shrink-0 sm:w-[316px]">
                 <TicketSkeleton height={275 + (i % 2) * 32} />
@@ -279,24 +274,24 @@ export default function Browse() {
         ) : items.length === 0 ? (
           <Container className="w-full py-4">
             <EmptyState
-              beside={filtered && <OpenTickets label="Open without your filters" />}
+              beside={filtered && <OpenTickets label="Other open listings" />}
               art={<Crate empty className="mb-5 w-60" />}
-              title={filtered ? 'Nothing matches these filters' : 'No food is waiting right now'}
+              title={filtered ? 'No listings match these filters' : 'No open listings right now'}
               action={
                 filtered ? (
                   <Button variant="accent" onClick={() => setParams({}, { replace: true })}>
-                    Clear all filters
+                    Clear filters
                   </Button>
                 ) : (
                   <Button variant="accent" to="/register?role=donor">
-                    Post surplus food
+                    Post food
                   </Button>
                 )
               }
             >
               {filtered
-                ? 'Try another city or category, or search for something broader.'
-                : 'Kitchens usually post after lunch and dinner service. Check back then.'}
+                ? 'Try another city or category.'
+                : 'Check again after lunch or dinner, when kitchens close service.'}
             </EmptyState>
           </Container>
         ) : order === 'expiring' ? (

@@ -1,4 +1,5 @@
 import { BackRail } from '../depth/BackRail';
+import { Streets } from '../backdrop/Streets';
 import { useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
@@ -13,34 +14,34 @@ function HeroHeader({ stats, user }) {
     <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
       <div className="min-w-0 max-w-3xl xl:max-w-[66rem]">
         <h1 className="display text-[clamp(2.2rem,3.9vw,4.25rem)] leading-[1.02] text-ground-ink">
-          Tonight’s leftovers can be someone’s dinner
+          Extra food from kitchens, free for NGOs to collect
         </h1>
         <p className="mt-3.5 max-w-[56ch] text-base text-ground-soft sm:text-lg xl:max-w-[88ch]">
-          Restaurants, hostels and caterers post surplus food. Nearby NGOs claim it and pick it up before it spoils.
+          If your restaurant, hostel or catering job has food left over, post it here and an NGO nearby can claim it.
         </p>
       </div>
 
       <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
         <div className="flex flex-col gap-2.5 sm:flex-row">
           <Button to="/browse" variant="accent" size="lg">
-            See food available now
+            Find food
           </Button>
           {user?.role === 'donor' ? (
             <Button to="/listings/new" variant="pass-secondary" size="lg">
-              Post surplus food
+              Post food
             </Button>
           ) : (
             <Button to="/register?role=donor" variant="pass-secondary" size="lg">
-              Donate surplus food
+              Post food
             </Button>
           )}
         </div>
         {stats && (
           <p className="text-sm text-ground-soft lg:text-right">
-            <strong className="num font-semibold text-ground-ink">{fmtNumber(stats.availableNow)}</strong> open listings
-            right now from <strong className="num font-semibold text-ground-ink">{stats.community.donors}</strong>{' '}
-            kitchens feeding <strong className="num font-semibold text-ground-ink">{stats.community.receivers}</strong>{' '}
-            partner organisations
+            <strong className="num font-semibold text-ground-ink">{fmtNumber(stats.availableNow)}</strong> listings open
+            now. <strong className="num font-semibold text-ground-ink">{stats.community.donors}</strong>{' '}
+            kitchens and <strong className="num font-semibold text-ground-ink">{stats.community.receivers}</strong>{' '}
+            NGOs have signed up.
           </p>
         )}
       </div>
@@ -53,7 +54,7 @@ const STAGE_SLOTS = {
   posted: 'right-10 top-[210px] w-[420px] text-left',
   rail: 'right-10 bottom-60 w-[440px] text-left',
   claimed: 'right-10 top-[240px] w-[400px] text-left',
-  shelter: 'left-10 right-10 top-[56px] flex items-end justify-between gap-10 text-left',
+  shelter: 'left-10 top-[44px] max-w-[56rem] text-left',
   collected: 'left-10 top-[240px] w-[460px] text-left',
 };
 
@@ -80,19 +81,19 @@ function DesktopStageCopy({ stage, progress, active }) {
       style={{ opacity, y, pointerEvents: active ? 'auto' : 'none' }}
       aria-hidden={!active}
     >
-      <h2 className={`display text-[clamp(2.1rem,3.6vw,3.9rem)] leading-[1.05] text-ground-ink ${stage.id === 'shelter' ? 'max-w-xl' : ''}`}>
+      <h2 className={`display text-[clamp(2.1rem,3.6vw,3.9rem)] leading-[1.05] text-ground-ink`}>
         {stage.heading}
       </h2>
-      <p className={`${stage.id === 'shelter' ? 'max-w-md' : 'mt-4 max-w-[38ch]'} text-lg text-ground-soft`}>
+      <p className={`mt-4 text-lg text-ground-soft ${stage.id === 'shelter' ? 'max-w-[58ch]' : 'max-w-[38ch]'}`}>
         {stage.body}
       </p>
       {isLast && (
         <div className="mt-7 flex flex-wrap gap-3">
           <Button to="/browse" variant="accent" size="lg">
-            Browse live tickets
+            Find food
           </Button>
           <Button to="/register?role=receiver" variant="pass-secondary" size="lg">
-            Join as an NGO
+            Sign up as an NGO
           </Button>
         </div>
       )}
@@ -147,7 +148,7 @@ function DesktopJourney({ listing, railListings, now, stats, user }) {
     <section
       ref={trackRef}
       className="relative hidden h-[600svh] md:block"
-      aria-label="How a food pickup ticket moves across the kitchen pass"
+      aria-label="How a pickup works"
     >
       <div className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden bg-ground">
         {/* Subtle ground shifts across stages */}
@@ -155,6 +156,7 @@ function DesktopJourney({ listing, railListings, now, stats, user }) {
         <motion.div className="pointer-events-none absolute inset-0 bg-ground-alt" style={{ opacity: railBg }} aria-hidden />
         <motion.div className="pointer-events-none absolute inset-0 bg-ground" style={{ opacity: heroBg }} aria-hidden />
 
+        <Streets />
         <BackRail listings={[listing, ...railListings]} now={now} className="absolute inset-x-0 bottom-16 h-40" />
 
         {/* Top hero headline & both buttons stay completely clear above the crowded rail */}
@@ -201,7 +203,7 @@ function DesktopJourney({ listing, railListings, now, stats, user }) {
                   <span>On the way</span>
                   <ArrowRight className="size-4" />
                 </span>
-                <span>Partner shelter</span>
+                <span>Shelter</span>
               </div>
             </Container>
           </motion.div>
@@ -223,7 +225,7 @@ function DesktopJourney({ listing, railListings, now, stats, user }) {
 
         {/* Persistent quiet stage jump links */}
         <motion.nav
-          aria-label="Ticket journey stages"
+          aria-label="Steps of a pickup"
           className="absolute inset-x-0 bottom-5 z-40"
           style={{ opacity: stageNavOpacity }}
         >
@@ -257,16 +259,17 @@ function MobileStageText({ stage, progress, active }) {
   const fadeIn = Math.min(end - 0.01, start + 0.03);
   const fadeOut = Math.max(fadeIn + 0.01, end - 0.03);
   const isLast = stage.id === 'collected';
+  const before = stage.id === 'posted' ? 1 : 0;
 
   const opacity = useTransform(
     progress,
     isLast ? [start, fadeIn, 1] : [start, fadeIn, fadeOut, end],
-    isLast ? [0, 1, 1] : [0, 1, 1, 0],
+    isLast ? [0, 1, 1] : [before, 1, 1, 0],
   );
   const y = useTransform(
     progress,
     isLast ? [start, fadeIn, 1] : [start, fadeIn, fadeOut, end],
-    isLast ? [10, 0, 0] : [10, 0, 0, -8],
+    isLast ? [10, 0, 0] : [before ? 0 : 10, 0, 0, -8],
   );
 
   return (
@@ -280,10 +283,10 @@ function MobileStageText({ stage, progress, active }) {
       {isLast && (
         <div className="mt-4 flex flex-col gap-2">
           <Button to="/browse" variant="accent" size="md">
-            Browse live tickets
+            Find food
           </Button>
           <Button to="/register?role=receiver" variant="pass-secondary" size="md">
-            Join as an NGO
+            Sign up as an NGO
           </Button>
         </div>
       )}
@@ -298,18 +301,12 @@ function MobileJourney({ listing, now, stats, user }) {
     offset: ['start start', 'end end'],
   });
   const smooth = useSpring(scrollYProgress, { stiffness: 180, damping: 28, mass: 0.45 });
-  const [activeId, setActiveId] = useState('hero');
+  const [activeId, setActiveId] = useState(STAGES[0].id);
 
   useMotionValueEvent(smooth, 'change', (v) => {
-    if (v < STAGES[0].range[0]) {
-      setActiveId('hero');
-      return;
-    }
-    const found = STAGES.find((s) => v >= s.range[0] && v < s.range[1]) ?? STAGES.at(-1);
+    const found = STAGES.find((s) => v < s.range[1]) ?? STAGES.at(-1);
     setActiveId(found.id);
   });
-
-  const heroOpacity = useTransform(smooth, [0, 0.11, 0.16], [1, 1, 0]);
 
   const jumpTo = (anchor) => {
     if (!trackRef.current) { return; }
@@ -320,7 +317,8 @@ function MobileJourney({ listing, now, stats, user }) {
   };
 
   return (
-    <div className="md:hidden">
+    <div className="relative isolate md:hidden">
+      <Streets className="-z-10" />
       {/* First screen hero: headline + buttons + live count completely clear */}
       <section className="pt-7 pb-6">
         <Container>
@@ -329,32 +327,23 @@ function MobileJourney({ listing, now, stats, user }) {
       </section>
 
       {/* Locked sticky ticket + matched text stage: ZERO gap, ZERO mismatch */}
-      <section ref={trackRef} className="relative h-[380svh]" aria-label="How a food pickup ticket moves across the pass">
+      <section ref={trackRef} className="relative h-[380svh]" aria-label="How a pickup works">
         <div className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col overflow-hidden bg-ground pt-4">
+          <Streets />
           <div className="steel-rail relative z-10 shrink-0" aria-hidden />
           <div className="relative z-20 -mt-1 shrink-0 px-4">
             <PersistentTicket listing={listing} now={now} progress={smooth} compact />
           </div>
 
           <Container className="relative z-30 mt-auto flex flex-col justify-end border-t border-ground-line/70 bg-ground pt-4 pb-5">
+            <Streets className="-z-10" />
             <div className="grid min-h-[155px] items-start">
-              <motion.div
-                className="col-start-1 row-start-1"
-                style={{ opacity: heroOpacity, pointerEvents: activeId === 'hero' ? 'auto' : 'none' }}
-              >
-                <p className="text-base font-semibold text-ground-ink">
-                  Scroll to see what happens next
-                </p>
-                <p className="mt-1 text-sm text-ground-soft">
-                  Posted, sorted by time left, claimed with a code, collected, and marked done.
-                </p>
-              </motion.div>
               {STAGES.map((stage) => (
                 <MobileStageText key={stage.id} stage={stage} progress={smooth} active={activeId === stage.id} />
               ))}
             </div>
 
-            <nav aria-label="Ticket journey stages" className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-ground-line/60 pt-3">
+            <nav aria-label="Steps of a pickup" className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-ground-line/60 pt-3">
               {STAGES.map((stage) => (
                 <button
                   key={stage.id}
@@ -386,7 +375,8 @@ function ReducedMotionJourney({ listing, railListings, now, stats, user }) {
   const heroRow = [listing, ...railListings.slice(0, 3)];
 
   return (
-    <div>
+    <div className="relative isolate">
+      <Streets className="-z-10" />
       <section className="pt-10 pb-12 sm:pt-14">
         <Container>
           <HeroHeader stats={stats} user={user} />
@@ -405,10 +395,10 @@ function ReducedMotionJourney({ listing, railListings, now, stats, user }) {
         </Container>
       </section>
 
-      <section className="border-t border-ground-line py-16 sm:py-20" aria-label="How a food pickup works">
+      <section className="border-t border-ground-line py-16 sm:py-20" aria-label="How a pickup works">
         <Container>
           <h2 className="display text-3xl text-ground-ink sm:text-4xl">
-            From posted to collected
+            How a pickup works
           </h2>
         </Container>
         <div className="steel-rail relative z-10 mt-8" aria-hidden />

@@ -59,7 +59,7 @@ function DraggableNeighbor({ listing, now, xOffset, angle, depth, sweepDir, prog
         transformOrigin: '50% -18px',
       }}
       className="ticket-shadow absolute top-0 w-[285px] cursor-grab pt-1 select-none"
-      aria-label={`Draggable food ticket: ${listing.title}`}
+      aria-label={`${listing.title}`}
     >
       <span
         className="rail-clip pointer-events-none absolute -top-3.5 left-1/2 z-20 -translate-x-1/2"

@@ -11,6 +11,11 @@
   --ground-ink: #2a1030;
   --ground-soft: #4e2154;
   --ground-line: #7a3a6e;
+
+  /* The pickup route drawn behind the page: roads, roofs, linework */
+  --lane: #ffcf58;
+  --roof: #eba90f;
+  --trace: #c98704;
   --accent: #2a1030;
   --accent-hover: #4d1d58;
   --on-accent: #ffc533;
@@ -37,7 +42,7 @@
   --tomato-bright: #8a0006;
   --tomato-soft: #fde3e0;
   --soon: #4a0f78;
-  --soon-bright: #6a1cb0;
+  --soon-bright: #6118a4;
   --soon-soft: #d9b8f4;
 
   /* Food marks */
@@ -77,6 +82,9 @@
     --ground-ink: #f9effa;
     --ground-soft: #d0b6d6;
     --ground-line: #8d6398;
+    --lane: #3d1a49;
+    --roof: #2f1239;
+    --trace: #6d4579;
     --accent: #f4b41a;
     --accent-hover: #ffc84d;
     --on-accent: #22092a;
@@ -109,6 +117,9 @@
   --ground-ink: #f9effa;
   --ground-soft: #d0b6d6;
   --ground-line: #8d6398;
+  --lane: #3d1a49;
+  --roof: #2f1239;
+  --trace: #6d4579;
   --accent: #f4b41a;
   --accent-hover: #ffc84d;
   --on-accent: #22092a;
@@ -121,6 +132,9 @@
 }
 
 .band {
+  --lane: #4a2357;
+  --roof: #270c30;
+  --trace: #7d5489;
   color: var(--ground-ink);
 }
 
@@ -149,6 +163,9 @@
   --color-ground-ink: var(--ground-ink);
   --color-ground-soft: var(--ground-soft);
   --color-ground-line: var(--ground-line);
+  --color-lane: var(--lane);
+  --color-roof: var(--roof);
+  --color-trace: var(--trace);
 
   --color-ticket: var(--ticket);
   --color-ticket-2: var(--ticket-2);

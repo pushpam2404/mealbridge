@@ -139,7 +139,7 @@ function ChoiceGroup({ name, value, onChange, options, error, columns = 'grid-co
 export default function ListingEditor() {
   const { id } = useParams();
   const editing = Boolean(id);
-  useTitle(editing ? 'Edit listing' : 'Post surplus food');
+  useTitle(editing ? 'Edit listing' : 'Post food');
   const { user } = useAuth();
   const navigate = useNavigate();
   const now = useNow();
@@ -207,7 +207,7 @@ export default function ListingEditor() {
     };
     try {
       const { listing } = editing ? await api.updateListing(id, body) : await api.createListing(body);
-      toast.success(editing ? 'Changes saved.' : 'Listing posted. Nearby NGOs can see it now.');
+      toast.success(editing ? 'Changes saved.' : 'Posted. It’s on Find food now.');
       void navigate(`/listings/${listing._id}`);
     } catch (error) {
       if (error.fields && Object.keys(error.fields).length) {
@@ -237,7 +237,7 @@ export default function ListingEditor() {
           title={status ? `This listing is ${status === 'completed' ? 'already picked up' : status}` : 'You can’t edit this listing'}
           action={<Button variant="accent" to="/dashboard">Back to my listings</Button>}
         >
-          {status ? 'Only listings that are still waiting for a claim can be edited.' : 'It doesn’t exist or belongs to another kitchen.'}
+          {status ? 'You can only edit a listing before it’s claimed.' : 'It doesn’t exist or belongs to another kitchen.'}
         </EmptyState>
       </Container>
     );
@@ -252,12 +252,7 @@ export default function ListingEditor() {
           <ArrowLeft className="size-4" aria-hidden />
           {editing ? 'Back to listing' : 'My listings'}
         </Link>
-        <h1 className="display mt-2 text-[clamp(2.1rem,4vw,3.4rem)] text-ground-ink">{editing ? 'Edit listing' : 'Post surplus food'}</h1>
-        <p className="mt-2 max-w-xl text-ground-soft">
-          {editing
-            ? 'Changes show up on the board straight away.'
-            : 'It goes on the live board as soon as you post it. NGOs nearby see the soonest-expiring food first.'}
-        </p>
+        <h1 className="display mt-2 text-[clamp(2.1rem,4vw,3.4rem)] text-ground-ink">{editing ? 'Edit listing' : 'Post food'}</h1>
       </Container>
       <div className="steel-rail z-20 lg:sticky! lg:top-16" aria-hidden />
 
@@ -269,7 +264,7 @@ export default function ListingEditor() {
             noValidate
             className="ticket xl:grid xl:grid-cols-2 xl:items-start min-[131rem]:grid-cols-3 [&_input]:scroll-mb-28 [&_select]:scroll-mb-28 [&_textarea]:scroll-mb-28"
           >
-        <Section className="xl:row-span-2 min-[131rem]:row-span-1" title="What’s the food?" hint="A clear title helps NGOs decide quickly.">
+        <Section className="xl:row-span-2 min-[131rem]:row-span-1" title="What’s the food?">
           <Field label="Title" required error={shown('title')}>
             {(a) => <input {...a} name="title" className="field" maxLength={100} placeholder="e.g. Veg biryani, 3 hotel pans" {...bind('title')} />}
           </Field>
@@ -300,7 +295,7 @@ export default function ListingEditor() {
               options={Object.entries(FOOD_TYPES).map(([value]) => ({ value, label: <FoodMark type={value} /> }))}
             />
           </div>
-          <Field label="Description" hint="How it’s packed, how it was stored, anything the collector should bring.">
+          <Field label="Description" hint="How it’s packed and stored, and anything the NGO should bring.">
             {(a) => <textarea {...a} name="description" rows={3} maxLength={1000} className="field resize-y" {...bind('description')} />}
           </Field>
           <div>
@@ -332,7 +327,7 @@ export default function ListingEditor() {
 
         <div className="ticket-tear xl:hidden" aria-hidden />
 
-        <Section title="How much is there?" hint="A rough count is fine. It drives the meals-saved total.">
+        <Section title="How much is there?" hint="A rough count is fine.">
           <div className="grid grid-cols-[1fr_8rem] gap-3">
             <Field label="Quantity" required error={shown('quantity')}>
               {(a) => <input {...a} name="quantity" type="number" inputMode="decimal" min="0" step="any" className="field num" {...bind('quantity')} />}
@@ -356,7 +351,7 @@ export default function ListingEditor() {
 
         <div className="ticket-tear xl:hidden" aria-hidden />
 
-        <Section title="When and where?" hint="The listing comes off the board automatically after its best-before time.">
+        <Section title="When and where?" hint="It’s taken off Find food after the best-before time.">
           <div className="flex flex-wrap gap-2">
             {PRESETS.map((p) => (
               <button
@@ -381,7 +376,7 @@ export default function ListingEditor() {
               {(a) => <input {...a} name="pickupEnd" type="datetime-local" className="field num" {...bind('pickupEnd')} />}
             </Field>
           </div>
-          <Field label="Safe to eat until" required hint="Be conservative. Receivers plan their distribution around this." error={shown('expiresAt')}>
+          <Field label="Safe to eat until" required hint="If you’re not sure, pick the earlier time." error={shown('expiresAt')}>
             {(a) => <input {...a} name="expiresAt" type="datetime-local" className="field num" {...bind('expiresAt')} />}
           </Field>
           <Field label="Pickup address" required error={shown('pickupAddress')}>

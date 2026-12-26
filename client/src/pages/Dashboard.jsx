@@ -43,8 +43,8 @@ function ImpactLine({ role }) {
 
   const { meals, kg, co2, pickups } = data.impact;
   const parts = [
-    { value: fmtNumber(meals), label: role === 'donor' ? 'meals donated' : 'meals collected' },
-    { value: `${fmtNumber(kg)} kg`, label: 'rescued' },
+    { value: fmtNumber(meals), label: role === 'donor' ? 'meals given' : 'meals collected' },
+    { value: `${fmtNumber(kg)} kg`, label: 'of food' },
     { value: `${fmtNumber(Math.round(co2))} kg`, label: 'CO₂e avoided' },
     { value: fmtNumber(pickups), label: pickups === 1 ? 'pickup' : 'pickups' },
   ];
@@ -209,30 +209,30 @@ export default function Dashboard() {
                   ? 'No past listings yet'
                   : 'No open listings right now'
                 : tab === 'claimed'
-                  ? 'No pickups to collect'
-                  : 'No collections yet'
+                  ? 'You haven’t claimed anything'
+                  : 'Nothing collected yet'
             }
             action={
               isDonor ? (
                 tab !== 'history' && (
                   <Button variant="accent" to="/listings/new">
-                    Post surplus food
+                    Post food
                   </Button>
                 )
               ) : (
                 <Button variant="accent" to="/browse">
-                  Browse open listings
+                  Find food
                 </Button>
               )
             }
           >
             {isDonor
               ? tab === 'history'
-                ? 'Completed, expired and cancelled listings are kept here for reference.'
-                : 'Post what is left after service and it shows up on Find food right away.'
+                ? 'Listings move here once they’re picked up, expired or cancelled.'
+                : 'Anything you post shows up here and on Find food.'
               : tab === 'claimed'
-                ? 'Claim a listing from Find food and it will show up here with its pickup code and kitchen contact.'
-                : 'Completed pickups appear here once either side confirms collection.'}
+                ? 'When you claim a listing, its pickup code and the kitchen’s contact details show up here.'
+                : 'Pickups move here once you or the kitchen marks them picked up.'}
           </EmptyState>
         </Container>
       );
@@ -252,8 +252,8 @@ export default function Dashboard() {
           {buckets.claimed.length > 0 && (
             <TicketRail
               id="rail-handover"
-              label="Hand over next"
-              meta={`${buckets.claimed.length} claimed, check the pickup code`}
+              label="Claimed"
+              meta={`${buckets.claimed.length} to hand over`}
               tone="soon"
               scroll={false}
               style={share(buckets.claimed)}
@@ -265,7 +265,7 @@ export default function Dashboard() {
             <TicketRail
               id="rail-waiting"
               label="Waiting for a claim"
-              meta={`${buckets.open.length} open listing${buckets.open.length === 1 ? '' : 's'}, soonest expiring first`}
+              meta={`${buckets.open.length} open listing${buckets.open.length === 1 ? '' : 's'}`}
               tone="fine"
               scroll={false}
               style={share(buckets.open)}
@@ -280,13 +280,13 @@ export default function Dashboard() {
     const railMeta =
       tab === 'claimed'
         ? {
-            label: isDonor ? 'Hand over next' : 'To collect now',
-            meta: `${buckets.claimed.length} pickup${buckets.claimed.length === 1 ? '' : 's'}, show or confirm the 6-character code`,
+            label: isDonor ? 'Claimed' : 'To collect',
+            meta: `${buckets.claimed.length} pickup${buckets.claimed.length === 1 ? '' : 's'}`,
             tone: 'soon',
           }
         : {
             label: 'Waiting for a claim',
-            meta: `${buckets.open.length} open listing${buckets.open.length === 1 ? '' : 's'}, soonest expiring first`,
+            meta: `${buckets.open.length} open listing${buckets.open.length === 1 ? '' : 's'}`,
             tone: 'fine',
           };
 
@@ -332,11 +332,11 @@ export default function Dashboard() {
           {isDonor ? (
             <Button to="/listings/new" variant="accent" size="lg" className="self-start sm:self-auto">
               <Plus className="size-5" aria-hidden />
-              Post surplus food
+              Post food
             </Button>
           ) : (
             <Button to="/browse" variant="accent" size="lg" className="self-start sm:self-auto">
-              Find food to collect
+              Find food
             </Button>
           )}
         </Container>

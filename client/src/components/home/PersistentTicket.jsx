@@ -14,7 +14,7 @@ import '../stub/torn.css';
  * The ONE persistent ticket that commands the hero rail and transforms through all 5 stages:
  * Hero (front of crowded rail) -> Posted (big left) -> On the rail (slides hard left to urgent end)
  * -> Claimed (huge close-up perforation tear) -> To the shelter (torn stub travels ACROSS screen)
- * -> Collected (centered, oversized PICKED UP stamp slams down).
+ * -> Collected (centered, oversized Picked up stamp slams down).
  */
 export function PersistentTicket({ listing, now, progress, compact = false }) {
   const Category = CATEGORIES[listing.category] ?? CATEGORIES.cooked;
@@ -169,7 +169,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
 
             <span className="relative z-10 flex h-5 items-center text-right whitespace-nowrap">
               <motion.span className="text-white" style={{ opacity: urgentTextOpacity }}>
-                {listing.isExample ? 'Demo ticket' : 'Expiring first'}
+                {listing.isExample ? 'Sample' : 'Expiring first'}
               </motion.span>
               <motion.span className="absolute right-0 text-ticket-soft" style={{ opacity: openTextOpacity }}>
                 Open
@@ -204,7 +204,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
             <div className={`mt-2.5 space-y-1 text-ticket-soft ${compact ? 'text-sm' : 'text-base'}`}>
               <p className="flex items-center gap-2">
                 <Store className={compact ? 'size-3.5 shrink-0' : 'size-4 shrink-0'} aria-hidden />
-                <span className="truncate">{listing.donor?.organization || 'Local kitchen'}</span>
+                <span className="truncate">{listing.donor?.organization || 'Kitchen'}</span>
               </p>
               <p className="flex items-center gap-2">
                 <MapPin className={compact ? 'size-3.5 shrink-0' : 'size-4 shrink-0'} aria-hidden />
@@ -232,7 +232,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
                   }`}
                 >
                   <CheckCircle2 className={compact ? 'size-3.5' : 'size-6'} aria-hidden strokeWidth={2.5} />
-                  PICKED UP
+                  Picked up
                 </span>
               </motion.span>
             </div>
@@ -266,7 +266,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
           >
             <span className="truncate">{listing.donor?.organization || 'Kitchen'}</span>
             <ArrowRight className="size-4 shrink-0" aria-hidden />
-            <span>Partner shelter</span>
+            <span>Shelter</span>
           </motion.div>
         </motion.div>
 
@@ -290,7 +290,7 @@ export function PersistentTicket({ listing, now, progress, compact = false }) {
               className="mb-2 flex items-center gap-1.5 border-b border-ticket-line pb-2 text-xs font-semibold text-primary"
               style={{ opacity: transitBadgeOpacity }}
             >
-              <span>Claimed pickup for shelter</span>
+              <span>Claimed by an NGO</span>
               <ArrowRight className="size-3.5" aria-hidden />
               <span className="ml-auto font-mono">{code}</span>
             </motion.p>
@@ -378,21 +378,21 @@ export function StaticTicketCard({ listing, now, state = 'available', clipClass 
                 : state === 'collected'
                   ? 'Collected'
                   : listing.isExample
-                    ? 'Demo ticket'
+                    ? 'Sample'
                     : 'Open'}
           </span>
         </div>
         <div className="p-4">
           <h3 className="display-mid text-xl text-ticket-ink">{listing.title}</h3>
           <p className="mt-1 text-sm text-ticket-soft">
-            {listing.donor?.organization || 'Local kitchen'}, {listing.city}
+            {listing.donor?.organization || 'Kitchen'}, {listing.city}
           </p>
           <div className="mt-2.5 flex items-center justify-between gap-3">
             <FoodMark type={listing.foodType} />
             {state === 'collected' ? (
               <span className="kitchen-stamp text-xs text-primary">
                 <CheckCircle2 className="size-3.5" aria-hidden />
-                PICKED UP
+                Picked up
               </span>
             ) : (
               <span className="num text-sm font-semibold">Feeds {fmtNumber(listing.estServings)}</span>

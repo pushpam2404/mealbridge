@@ -1,3 +1,5 @@
+import { Streets } from '../backdrop/Streets';
+import { River } from '../backdrop/River';
 import { CarriedParcel } from '../depth/CarriedParcel';
 import { motion, useReducedMotion } from 'motion/react';
 import { fmtNumber } from '../../lib/format';
@@ -14,25 +16,24 @@ export function ImpactBand({ stats, parcelId }) {
   const max = Math.max(1, ...weekly.map((w) => w.meals));
 
   return (
-    <section className="band relative z-10 bg-ground-alt pt-28 pb-20 motion-safe:md:-mt-[100svh] sm:pb-28 md:pt-40 motion-safe:md:flex motion-safe:md:min-h-[100svh] motion-safe:md:flex-col motion-safe:md:justify-center motion-safe:md:pb-20" aria-labelledby="impact-heading">
+    <section className="band relative z-10 bg-ground-alt pt-28 pb-64 motion-safe:md:-mt-[100svh] md:pt-40 motion-safe:md:flex motion-safe:md:min-h-[100svh] motion-safe:md:flex-col motion-safe:md:justify-center motion-safe:md:pb-52" aria-labelledby="impact-heading">
       <div className="absolute inset-x-0 -top-4 h-4 bg-ground-alt" style={{ clipPath: `polygon(0% 100%,${TORN},100% 100%)` }} aria-hidden />
+      <Streets />
+      <River />
       <CarriedParcel listingId={parcelId} />
-      <Container className="grid items-end gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+      <Container className="relative grid items-end gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <div>
           <h2 id="impact-heading" className="display text-[clamp(2.1rem,4.2vw,4rem)] leading-[1.04] text-ground-ink">
-            {stats ? `${fmtNumber(stats.totals.meals)} meals that didn’t end up in a bin` : 'Every confirmed pickup is counted'}
+            {stats ? `${fmtNumber(stats.totals.meals)} meals picked up so far` : 'Meals picked up so far'}
           </h2>
           <p className="mt-5 max-w-md text-lg text-ground-soft">
             {stats
-              ? `That is ${fmtNumber(stats.totals.kg)} kg of food across ${fmtNumber(stats.totals.pickups)} confirmed pickups, and roughly ${fmtNumber(Math.round(stats.totals.co2))} kg of CO₂e kept out of landfill.`
-              : 'Meals, kilograms and emissions avoided are tallied from pickups marked done by either side. Expired and cancelled listings are left out.'}
-          </p>
-          <p className="mt-3 max-w-md text-sm font-medium text-ground-ink/90">
-            On this demo, totals include sample pickups.
+              ? `That’s ${fmtNumber(stats.totals.kg)} kg of food from ${fmtNumber(stats.totals.pickups)} pickups, including the sample ones added for this demo.`
+              : 'A pickup counts once the kitchen or the NGO marks it done.'}
           </p>
           <div className="mt-8">
             <Button to="/impact" variant="pass-secondary" size="lg">
-              See the full impact report
+              See all the numbers
             </Button>
           </div>
         </div>
@@ -43,7 +44,7 @@ export function ImpactBand({ stats, parcelId }) {
               <div
                 className="flex h-56 md:h-[40svh] items-end gap-1.5 border-b border-ground-line pb-2 sm:gap-2.5"
                 role="img"
-                aria-label="Meals rescued per week over the last twelve weeks"
+                aria-label="Bar chart of meals picked up in each of the last twelve weeks"
               >
                 {weekly.map((w, i) => (
                   <div key={w.week} className="group flex h-full flex-1 flex-col items-center justify-end gap-1.5">
@@ -64,13 +65,13 @@ export function ImpactBand({ stats, parcelId }) {
               </div>
               <figcaption className="mt-3 flex justify-between text-sm text-ground-soft">
                 <span>{weekLabel.format(new Date(weekly[0].week))}</span>
-                <span>Meals rescued each week</span>
+                <span>Meals picked up each week</span>
                 <span>{weekLabel.format(new Date(weekly.at(-1).week))}</span>
               </figcaption>
             </>
           ) : (
             <div className="flex h-44 items-center justify-center border border-dashed border-ground-line text-sm text-ground-soft">
-              Weekly pickup chart appears once confirmed pickups are recorded.
+              The weekly chart shows up after the first pickup.
             </div>
           )}
         </figure>

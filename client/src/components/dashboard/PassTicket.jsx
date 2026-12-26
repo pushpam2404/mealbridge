@@ -202,7 +202,7 @@ export function PassTicket({ listing, role, now, onAction, baseRotate = 0, clipC
             <div className="px-4 pt-3 pb-2">
               <ContactDetails
                 person={contact}
-                label={isDonor ? 'Collector coming for pickup' : 'Kitchen contact'}
+                label={isDonor ? 'Collecting it' : 'Kitchen'}
               />
             </div>
           </>

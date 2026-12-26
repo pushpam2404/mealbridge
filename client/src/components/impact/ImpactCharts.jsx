@@ -83,14 +83,14 @@ export function WeeklyMealsChart({ weekly, tokens }) {
   return (
     <figure className="min-w-0">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="display-mid text-2xl text-ground-ink">Meals rescued each week</h2>
-        <p className="text-sm text-ground-soft">Last twelve weeks, confirmed pickups only</p>
+        <h2 className="display-mid text-2xl text-ground-ink">Meals each week</h2>
+        <p className="text-sm text-ground-soft">Last twelve weeks</p>
       </div>
 
       <div
         className="mt-5 h-72 w-full sm:h-80"
         role="img"
-        aria-label={`Bar chart of meals rescued per week. Highest week: ${fmtNumber(peak)} meals.`}
+        aria-label={`Bar chart of meals picked up each week. Highest week: ${fmtNumber(peak)} meals.`}
       >
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={weekly} margin={{ top: 12, right: 8, bottom: 0, left: -12 }} barCategoryGap={6}>
@@ -132,9 +132,9 @@ export function CategoryBreakdownChart({ categories, tokens }) {
 
   return (
     <figure className="ticket overflow-hidden p-5 text-ticket-ink sm:p-7">
-      <h2 className="display-mid text-2xl text-ticket-ink">What gets rescued</h2>
+      <h2 className="display-mid text-2xl text-ticket-ink">Meals by category</h2>
       <p className="mt-1 text-sm text-ticket-soft">
-        All confirmed pickups so far, grouped by food category.
+        All pickups so far
       </p>
 
       <div

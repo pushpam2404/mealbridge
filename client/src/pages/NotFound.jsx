@@ -37,18 +37,13 @@ export default function NotFound() {
               className="ticket overflow-hidden bg-ticket text-ticket-ink"
               style={{ clipPath: JAGGED_BOTTOM, borderRadius: '4px 4px 0 0' }}
             >
-              <div className="flex items-center justify-between gap-2 bg-tomato px-6 py-2.5 text-xs font-semibold text-white">
-                <span>Ticket torn off</span>
-                <span>Missing order</span>
-              </div>
-
               <div className="px-7 pt-7 pb-12 text-center">
                 <p className="display num text-7xl leading-none text-tomato">404</p>
                 <h1 className="display-mid mt-4 text-2xl text-ticket-ink">
-                  This page isn’t on the menu
+                  This page doesn’t exist
                 </h1>
                 <p className="mt-2 text-sm text-ticket-soft sm:text-base">
-                  The link may be old, or the listing may have already been removed.
+                  The link may be old, or the listing was deleted.
                 </p>
               </div>
             </div>
@@ -70,7 +65,7 @@ export default function NotFound() {
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Button to="/browse" variant="accent" size="lg">
-              Browse open listings
+              Find food
             </Button>
             <Button to="/" variant="pass-secondary" size="lg">
               Go home

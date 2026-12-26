@@ -67,7 +67,7 @@ function stubContent({ listing, user, location, request, claiming }) {
   const { status } = listing;
   if (!user && status === 'available') {
     return {
-      ...note('Can you collect it?', 'Sign in as an NGO or volunteer to claim this pickup.'),
+      ...note('Claim this food', 'You need an NGO account to claim it.'),
       actions: (
         <>
           <Button to="/login" state={{ from: location.pathname }} size="lg" className="w-full">
@@ -76,7 +76,7 @@ function stubContent({ listing, user, location, request, claiming }) {
           <p className="text-center text-sm text-ticket-soft">
             New here?{' '}
             <Link to="/register?role=receiver" className="font-semibold text-primary hover:underline">
-              Create a receiver account
+              Create an NGO account
             </Link>
           </p>
         </>
@@ -85,10 +85,10 @@ function stubContent({ listing, user, location, request, claiming }) {
   }
   if (user?.role === 'receiver' && status === 'available') {
     return {
-      ...note('Claim this pickup', 'Lock it in if you can collect during the pickup window.'),
+      ...note('Claim this food', 'Only claim it if you can get there during the pickup time.'),
       actions: (
         <Button size="lg" className="w-full" loading={claiming} onClick={() => request('claim', listing)}>
-          Claim this pickup
+          Claim pickup
         </Button>
       ),
     };
@@ -99,7 +99,7 @@ function stubContent({ listing, user, location, request, claiming }) {
         <>
           <Heading>Your pickup code</Heading>
           <Code id={listing._id} />
-          <p className="mt-1 text-ticket-soft">Show this to the donor when you collect.</p>
+          <p className="mt-1 text-ticket-soft">Show this at the kitchen.</p>
           <Contact title="Collect from" person={listing.donor} />
         </>
       ),
@@ -117,7 +117,7 @@ function stubContent({ listing, user, location, request, claiming }) {
   }
   if (isOwner && status === 'available') {
     return {
-      ...note('Open for pickup', 'Waiting for an NGO to claim it. You can still make changes.'),
+      ...note('Not claimed yet', 'You can edit it until an NGO claims it.'),
       actions: (
         <>
           <Button to={`/listings/${listing._id}/edit`} size="lg" className="w-full">
@@ -160,13 +160,13 @@ function stubContent({ listing, user, location, request, claiming }) {
   if (status === 'completed') {
     return note(
       'Collected',
-      `Picked up ${fmtDayInline(listing.completedAt)} at ${fmtTime(listing.completedAt)}. ${fmtNumber(listing.estServings)} people were fed from this listing.`,
+      `Picked up ${fmtDayInline(listing.completedAt)} at ${fmtTime(listing.completedAt)}. Enough for about ${fmtNumber(listing.estServings)} people.`,
     );
   }
-  if (status === 'claimed') { return note('Spoken for', 'Another organisation has claimed this and is on the way.'); }
-  if (status === 'expired') { return note('Time ran out', 'The best-before time passed before anyone could collect it.'); }
-  if (status === 'cancelled') { return note('Called off', 'The donor cancelled this listing.'); }
-  return note('Open for pickup', 'Only NGO and volunteer accounts can claim food.');
+  if (status === 'claimed') { return note('Already claimed', 'Another NGO is collecting this one.'); }
+  if (status === 'expired') { return note('Expired', 'Nobody collected it before the best-before time.'); }
+  if (status === 'cancelled') { return note('Cancelled', 'The kitchen cancelled this listing.'); }
+  return note('Open for pickup', 'Only NGO accounts can claim food.');
 }
 
 // The grab tab for pulling the stub off. Pointer only: the button beside it does the same for everyone else.
@@ -185,7 +185,7 @@ function PullTab({ handlers, claiming }) {
         <ChevronsRight className="size-5" />
       </div>
       <p className="text-sm text-ticket-soft">
-        Pull sideways. Once it comes off, you have committed to the pickup window and the donor sees your contact details.
+        Pull the ticket sideways to claim it. The kitchen will see your contact details.
       </p>
     </div>
   );
@@ -299,7 +299,7 @@ export function ClaimTicket({ listing, stubPad, onChange, children }) {
       {torn ? (
         <div className="mt-6">
           <div className="mb-2 flex items-baseline justify-between gap-3">
-            <p className="display-mid text-xl text-ground-ink">Your pass</p>
+            <p className="display-mid text-xl text-ground-ink">Your half of the ticket</p>
             <Link to="/dashboard" className="text-sm font-semibold text-accent hover:underline">
               See it in My pickups
             </Link>
@@ -320,7 +320,7 @@ export function ClaimTicket({ listing, stubPad, onChange, children }) {
             {!broken && <div className="ticket-tear" aria-hidden />}
             {canPull && <PullTab handlers={stub.tab} claiming={claiming} />}
             {reason && (
-              <p role="alert" className="mx-5 mt-4 border-l-4 border-tomato pl-3 font-semibold text-tomato sm:mx-8">
+              <p role="alert" className="mx-5 mt-4 font-semibold text-tomato sm:mx-8">
                 Not claimed: {reason}
               </p>
             )}

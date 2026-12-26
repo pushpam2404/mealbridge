@@ -13,11 +13,11 @@ export function HistoryLedger({ items, total = items.length, role, now, onAction
     <div className="ticket overflow-hidden text-ticket-ink">
       <div className="flex items-center justify-between gap-3 bg-ticket-2 px-5 py-3 text-sm">
         <span className="font-semibold text-ticket-ink">
-          {isDonor ? 'Past listings' : 'Past collections'}
+          {isDonor ? 'Past listings' : 'Past pickups'}
         </span>
         <span className="num text-ticket-soft">
           {total > items.length && `${items.length} of `}
-          {total} record{total === 1 ? '' : 's'}
+          {total}
         </span>
       </div>
 
@@ -45,14 +45,11 @@ export function HistoryLedger({ items, total = items.length, role, now, onAction
                 </div>
                 <p className="num text-sm text-ticket-soft">
                   {fmtWindow(listing.pickupStart, listing.pickupEnd, new Date(now))}
-                  <span aria-hidden> · </span>
+                  <br />
                   {fmtNumber(listing.quantity)} {UNITS[listing.unit] ?? listing.unit}, feeds{' '}
                   {fmtNumber(listing.estServings)}
                   {!isDonor && listing.donor?.organization && (
-                    <>
-                      <span aria-hidden> · </span>
-                      From {listing.donor.organization}
-                    </>
+                    <>, from {listing.donor.organization}</>
                   )}
                 </p>
               </div>

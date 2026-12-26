@@ -47,7 +47,7 @@ function PasswordInput(props) {
 
 export default function AuthPage({ mode }) {
   const isLogin = mode === 'login';
-  useTitle(isLogin ? 'Sign in' : 'Join');
+  useTitle(isLogin ? 'Sign in' : 'Sign up');
   const { login, register } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -116,7 +116,7 @@ export default function AuthPage({ mode }) {
       const user = isLogin
         ? await login({ email: values.email, password: values.password })
         : await register(values);
-      finish(user, isLogin ? 'Welcome back' : 'Welcome to MealBridge');
+      finish(user, isLogin ? 'Signed in' : 'Account created');
     } catch (error) {
       setErrors(error.fields ?? {});
       toast.error(error.message);
@@ -128,7 +128,7 @@ export default function AuthPage({ mode }) {
   const demo = async (role) => {
     setBusy(role);
     try {
-      finish(await login(DEMO[role]), 'Signed in to the demo');
+      finish(await login(DEMO[role]), 'Signed in');
     } catch (error) {
       toast.error(error.message);
     } finally {
@@ -152,13 +152,9 @@ export default function AuthPage({ mode }) {
                 className="ticket overflow-hidden text-ticket-ink"
                 style={{ clipPath: FINE_SERRATION, borderRadius: '4px 4px 0 0' }}
               >
-                <div className="flex items-center justify-between gap-2 bg-ticket-2 px-6 py-2.5 text-xs font-semibold text-ticket-soft sm:px-8">
-                  <span>{isLogin ? 'Sign in' : 'Create account'}</span>
-                </div>
-
                 <div className="px-6 pt-6 pb-9 sm:px-8 sm:pt-7 sm:pb-10">
                   <h1 className="display text-[clamp(2rem,3.6vw,2.9rem)] text-ticket-ink">
-                    {isLogin ? 'Sign in to MealBridge' : 'Join MealBridge'}
+                    {isLogin ? 'Sign in to MealBridge' : 'Create an account'}
                   </h1>
                   <p className="mt-2 text-sm text-ticket-soft sm:text-base">
                     {isLogin ? (
@@ -302,7 +298,7 @@ export default function AuthPage({ mode }) {
                         </Field>
                         <Field
                           label="Phone"
-                          hint="Shared only with the other side of a pickup."
+                          hint="Shown only after a claim, to the other side."
                           error={errors.phone}
                         >
                           {(a) => (

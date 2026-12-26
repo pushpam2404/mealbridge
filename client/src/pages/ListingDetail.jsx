@@ -137,8 +137,8 @@ export default function ListingDetail() {
     return (
       <Container className="py-12">
         {error.status === 404 || error.status === 400 ? (
-          <EmptyState beside={<OpenTickets exclude={id} />} title="This listing doesn’t exist" action={<Button variant="accent" to="/browse">Browse open listings</Button>}>
-            It may have been deleted by the donor.
+          <EmptyState beside={<OpenTickets exclude={id} />} title="This listing doesn’t exist" action={<Button variant="accent" to="/browse">Find food</Button>}>
+            The kitchen may have deleted it.
           </EmptyState>
         ) : (
           <ErrorState error={error} onRetry={reload} />

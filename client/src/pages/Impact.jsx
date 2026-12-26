@@ -12,17 +12,17 @@ const weekLabel = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'sho
 function ImpactReceipt({ data, loading }) {
   const rows = data
     ? [
-        { label: 'Meals rescued', value: fmtNumber(data.totals.meals), strong: true },
-        { label: 'Food kept out of the bin', value: `${fmtNumber(data.totals.kg)} kg` },
+        { label: 'Meals', value: fmtNumber(data.totals.meals), strong: true },
+        { label: 'Food', value: `${fmtNumber(data.totals.kg)} kg` },
         { label: 'CO₂e avoided', value: `${fmtNumber(Math.round(data.totals.co2))} kg` },
-        { label: 'Completed pickups', value: fmtNumber(data.totals.pickups) },
+        { label: 'Pickups', value: fmtNumber(data.totals.pickups) },
       ]
     : [];
 
   return (
     <aside
       className="ticket-shadow relative self-start pt-1"
-      aria-label="Confirmed impact totals"
+      aria-label="Totals"
     >
       <span
         className="rail-clip pointer-events-none absolute -top-3.5 left-1/2 z-20 hidden -translate-x-1/2 lg:block"
@@ -31,7 +31,7 @@ function ImpactReceipt({ data, loading }) {
 
       <div className="ticket ticket-serrated overflow-hidden text-ticket-ink">
         <div className="flex items-center justify-between gap-2 bg-ticket-2 px-5 py-2.5 text-xs font-semibold text-ticket-soft">
-          <span>Confirmed totals</span>
+          <span>Totals</span>
         </div>
 
         <div className="px-5 py-5">
@@ -77,21 +77,21 @@ function ImpactReceipt({ data, loading }) {
                 <strong className="num font-semibold text-ticket-ink">
                   {fmtNumber(data.availableNow)}
                 </strong>{' '}
-                open right now,{' '}
+                open now,{' '}
                 <strong className="num font-semibold text-ticket-ink">
                   {fmtNumber(data.inTransit)}
                 </strong>{' '}
-                in transit
+                claimed
               </p>
               <p>
                 <strong className="num font-semibold text-ticket-ink">
                   {fmtNumber(data.community.donors)}
                 </strong>{' '}
-                donors and{' '}
+                kitchens and{' '}
                 <strong className="num font-semibold text-ticket-ink">
                   {fmtNumber(data.community.receivers)}
                 </strong>{' '}
-                receiving organisations
+                NGOs
               </p>
             </div>
           </>
@@ -128,11 +128,10 @@ export default function Impact() {
       <div className="pt-8 pb-7 sm:pt-11 sm:pb-9">
         <Container>
           <h1 className="display max-w-3xl text-[clamp(2.1rem,4.5vw,3.75rem)] text-ground-ink">
-            {data ? `${fmtNumber(data.totals.meals)} meals rescued` : 'Impact report'}
+            {data ? `${fmtNumber(data.totals.meals)} meals picked up` : 'Impact'}
           </h1>
           <p className="mt-3 max-w-2xl text-base text-ground-soft sm:text-lg">
-            A pickup counts once the donor or the collector confirms it. Food that expired or was
-            cancelled is left out. This demo&rsquo;s figures include sample pickups.
+            A pickup counts once the kitchen or the NGO marks it done. These figures include sample pickups.
           </p>
         </Container>
       </div>
@@ -166,20 +165,19 @@ export default function Impact() {
 
           <section className="pt-1 lg:pt-4" aria-labelledby="method">
             <h2 id="method" className="display-mid text-2xl text-ground-ink">
-              How these numbers are worked out
+              How we get these numbers
             </h2>
             <p className="mt-3 text-base leading-relaxed text-ground-soft">
-              Meals are the donor’s own estimate of how many people a listing feeds. Weight is the
-              listed weight when given in kilograms, otherwise 0.4 kg per serving. Emissions avoided
-              assume 2.5 kg of CO₂-equivalent for every kilogram of food that would otherwise have
-              gone to landfill.
+              Meals is how many people the kitchen said each listing would feed. Weight is what they entered in
+              kg, or 0.4 kg per serving if they used another unit. For CO₂e we count 2.5 kg for every kg of food
+              that didn’t go to landfill.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button to="/browse" variant="accent" size="lg">
-                Find food to collect
+                Find food
               </Button>
               <Button to="/register?role=donor" variant="pass-secondary" size="lg">
-                Post surplus food
+                Post food
               </Button>
             </div>
           </section>

@@ -3,6 +3,7 @@ import { useNow } from '../hooks/useNow';
 import { useAsync } from '../hooks/useAsync';
 import { HandoverMoment } from './depth/HandoverMoment';
 import { BackRail } from './depth/BackRail';
+import { Streets } from './backdrop/Streets';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
@@ -55,7 +56,7 @@ function ThemeToggle() {
       type="button"
       onClick={toggle}
       className="grid size-11 place-items-center rounded-md text-ground-soft transition-colors hover:bg-ground-alt hover:text-ground-ink"
-      aria-label={dark ? 'Switch to light kitchen theme' : 'Switch to night-shift dark theme'}
+      aria-label={dark ? 'Use light theme' : 'Use dark theme'}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
@@ -134,7 +135,7 @@ function Header() {
                 Sign in
               </Button>
               <Button to="/register" variant="accent" size="sm">
-                Join MealBridge
+                Sign up
               </Button>
             </div>
           )}
@@ -179,7 +180,7 @@ function Header() {
                 ) : (
                   <>
                     <Button to="/register" variant="accent" size="lg">
-                      Join MealBridge
+                      Sign up
                     </Button>
                     <Button to="/login" variant="pass-secondary" size="lg">
                       Sign in
@@ -205,8 +206,7 @@ function Footer() {
             <span className="display text-xl">MealBridge</span>
           </Link>
           <p className="leading-relaxed">
-            Built by Pushpam Raj Satyarthi for the Web Application Framework course. Impact figures use 0.4 kg per
-            serving and 2.5 kg CO₂e avoided per kg of food rescued.
+            Built by Pushpam Raj Satyarthi for the Web Application Framework course.
           </p>
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-3" aria-label="Footer">
@@ -220,7 +220,7 @@ function Footer() {
             className="font-medium text-ground-ink underline-offset-4 hover:text-accent hover:underline"
             to="/register?role=donor"
           >
-            Donate food
+            Post food
           </Link>
           <a
             className="font-medium text-ground-ink underline-offset-4 hover:text-accent hover:underline"
@@ -258,7 +258,7 @@ export function Layout() {
   }, [pathname]);
 
   return (
-    <div className="flex min-h-dvh flex-col bg-ground text-ground-ink">
+    <div className="isolate flex min-h-dvh flex-col bg-ground text-ground-ink">
       <a
         href="#main"
         className="sr-only z-50 rounded-md bg-accent px-4 py-2 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
@@ -266,7 +266,8 @@ export function Layout() {
         Skip to content
       </a>
       <Header />
-      <main id="main" ref={main} tabIndex={-1} className="flex flex-1 flex-col outline-none">
+      <main id="main" ref={main} tabIndex={-1} className="relative flex flex-1 flex-col outline-none">
+        {pathname !== '/' && <Streets quiet className="-z-10" />}
         <Outlet />
         {pathname !== '/' && <QuietRail />}
       </main>
