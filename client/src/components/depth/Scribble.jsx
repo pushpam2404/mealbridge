@@ -18,12 +18,13 @@ const WRITING = [
 
 const pen = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round' };
 
+const handTo = (turn, length) => `M9 9l${(Math.sin(turn * Math.PI * 2) * length).toFixed(1)} ${(-Math.cos(turn * Math.PI * 2) * length).toFixed(1)}`;
+
 /** Hands of a small clock, pointing at the time the pickup starts. */
 function hands(iso) {
   const start = new Date(iso);
   const minutes = start.getMinutes();
-  const at = (turn, length) => `M9 9l${(Math.sin(turn * Math.PI * 2) * length).toFixed(1)} ${(-Math.cos(turn * Math.PI * 2) * length).toFixed(1)}`;
-  return at(((start.getHours() % 12) + minutes / 60) / 12, 3.6) + at(minutes / 60, 5.6);
+  return handTo(((start.getHours() % 12) + minutes / 60) / 12, 3.6) + handTo(minutes / 60, 5.6);
 }
 
 export function Scribble({ listing, hand }) {
