@@ -1,14 +1,15 @@
 import clsx from 'clsx';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ticketLife } from '../../lib/format';
+import { Scribble } from './Scribble';
 
 const BAND = { urgent: 'bg-tomato-bright', soon: 'bg-soon-bright', gone: 'bg-ground-line' };
-const PITCH = 108; // one silhouette plus its gap, in px
+const PITCH = 124; // one silhouette plus its gap, in px
 const COVER = 3000; // px that must stay filled while one period slides past
 
 /**
- * A second pass rail further back: one blank ticket per open listing, as long as that food has left,
- * topped with its urgency colour. It slides with the page, slower than the tickets in front.
+ * A second pass rail further back: one scribbled ticket per open listing, topped with its
+ * urgency colour and longer the more time that food has left. It slides with the page, slower than the tickets in front.
  */
 export function BackRail({ listings, now, className }) {
   const reduced = useReducedMotion();
@@ -29,12 +30,11 @@ export function BackRail({ listings, now, className }) {
           return (
             <div
               key={`${listing._id}-${i}`}
-              className="torn-bottom w-20 bg-ground-deep"
-              style={{ height: 44 + life.stubPad * 1.5 }}
+              className="torn-bottom w-24 bg-ground-deep"
+              style={{ height: 118 + life.stubPad * 0.5 }}
             >
               <div className={clsx('h-1.5 opacity-60', BAND[life.urgency] ?? 'bg-accent')} />
-              <div className="mx-2.5 mt-3 h-1 rounded-full bg-ground-line" />
-              <div className="mx-2.5 mt-2 h-1 w-9 rounded-full bg-ground-line" />
+              <Scribble listing={listing} hand={i % listings.length} />
             </div>
           );
         })}

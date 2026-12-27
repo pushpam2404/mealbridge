@@ -240,7 +240,7 @@ function Footer() {
 function QuietRail() {
   const now = useNow();
   const { data } = useAsync(() => api.listings({ limit: 20 }), []);
-  return <BackRail listings={data?.items ?? []} now={now} className="mt-auto h-40 pt-8 opacity-80" />;
+  return <BackRail listings={data?.items ?? []} now={now} className="mt-auto h-48 pt-8 opacity-80" />;
 }
 
 export function Layout() {

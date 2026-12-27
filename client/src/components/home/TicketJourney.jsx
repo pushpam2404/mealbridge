@@ -157,7 +157,7 @@ function DesktopJourney({ listing, railListings, now, stats, user }) {
         <motion.div className="pointer-events-none absolute inset-0 bg-ground" style={{ opacity: heroBg }} aria-hidden />
 
         <Streets />
-        <BackRail listings={[listing, ...railListings]} now={now} className="absolute inset-x-0 bottom-16 h-40" />
+        <BackRail listings={[listing, ...railListings]} now={now} className="absolute inset-x-0 bottom-10 h-44" />
 
         {/* Top hero headline & both buttons stay completely clear above the crowded rail */}
         <motion.div
