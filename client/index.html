@@ -21,9 +21,24 @@
         document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
     </script>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MealBridge">
+    <meta property="og:title" content="MealBridge: surplus food from kitchens to NGOs">
+    <meta property="og:description" content="Restaurants, hostels and caterers post the food left after service, and NGOs nearby claim it and collect it. A student project with sample data.">
+    <meta property="og:image" content="https://mealbridge-app.vercel.app/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MealBridge front page with tickets for food waiting to be collected">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "name": "MealBridge", "url": "https://mealbridge-app.vercel.app/", "description": "Restaurants, hostels and caterers post the food left after service, and NGOs nearby claim it and collect it. A student project with sample data.", "image": "https://mealbridge-app.vercel.app/og.jpg", "@type": "WebApplication", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "author": {"@type": "Person", "@id": "https://pushpam-raj.vercel.app/#person", "name": "Pushpam Raj Satyarthi", "url": "https://pushpam-raj.vercel.app/"}, "sameAs": "https://github.com/pushpam2404/mealbridge"}</script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Extra food from kitchens, free for NGOs to collect</h1>
+      <p>If your restaurant, hostel or catering job has food left over, post it here and an NGO nearby can claim it.</p>
+      <p>This page needs JavaScript. <a href="https://github.com/pushpam2404/mealbridge">Source on GitHub</a></p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

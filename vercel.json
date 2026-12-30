@@ -12,7 +12,11 @@
       "destination": "/api"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/(browse|impact|login|register|dashboard)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/listings/:path*",
       "destination": "/index.html"
     }
   ],

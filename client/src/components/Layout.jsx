@@ -259,6 +259,7 @@ export function Layout() {
 
   return (
     <div className="isolate flex min-h-dvh flex-col bg-ground text-ground-ink">
+      <link rel="canonical" href={`https://mealbridge-app.vercel.app${pathname}`} />
       <a
         href="#main"
         className="sr-only z-50 rounded-md bg-accent px-4 py-2 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
